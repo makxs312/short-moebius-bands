@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+lean/.lake/
+review/*.npz
+paper/hexagon.zip
+.DS_Store

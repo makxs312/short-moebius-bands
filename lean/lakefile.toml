@@ -1,0 +1,8 @@
+name = "short_moebius"
+defaultTargets = ["Folding", "Bands", "Controls"]
+[[lean_lib]]
+name = "Folding"
+[[lean_lib]]
+name = "Bands"
+[[lean_lib]]
+name = "Controls"

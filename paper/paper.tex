@@ -1,0 +1,311 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=2.4cm,vmargin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\graphicspath{{figures/}{../figures/}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\newcommand{\half}{\tfrac12}
+% The public address of the code.
+\newcommand{\repository}{\url{https://github.com/makxs312/short-moebius-bands}}
+
+\title{Short paper Moebius bands with three, five and seven half-twists}
+\author{Maksym Yaromych}
+\address{Yaromych Discovery Lab}
+\urladdr{https://orcid.org/0009-0005-3299-6695}
+\subjclass[2020]{Primary 51M16; Secondary 57K10, 53A05}
+\keywords{paper Moebius band, aspect ratio, folded ribbon knot, half-twist}
+\date{26 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct smooth embedded paper Moebius bands with $3$, $5$ and $7$ half-twists whose aspect ratios are less than $2.9256$, $3.691$ and $4.720$. The first is a counterexample to a conjecture of Brown and Schwartz, that a paper Moebius band with knotted boundary has aspect ratio greater than $3$. The third shows that a conjecture of Denne and Patterson, that the infimal aspect ratio for $7$ or more half-twists is $3\sqrt3$, fails for $7$ half-twists. The bands are smoothings of explicit flat foldings with rational coordinates, and every condition on the foldings is checked in exact arithmetic. We give a complete proof, with an explicit estimate, that such foldings can be smoothed. We do not claim that our bands are the shortest.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Take a strip of paper of width $1$ and length $\lambda$, give it $n$ half-twists and join its ends. The paper may bend, but it may not stretch or pass through itself. How small can $\lambda$ be?
+
+For $\lambda>0$ let $M_\lambda$ be the flat Moebius band obtained from $[0,\lambda]\times[0,1]$ by identifying $(0,y)$ with $(\lambda,1-y)$. A \emph{smooth band} of aspect ratio $\lambda$ is the image of a $C^\infty$ isometric embedding $M_\lambda\to\R^3$. We do not insist on width $1$: a band of width $s$ and length $\ell$ has aspect ratio $\ell/s$. Let $K$ be the centre line of the band $B$, and orient the boundary $\partial B$ parallel to $K$, so that it runs around twice. The band has \emph{$n$ half-twists} if $\lk(K,\partial B)=\pm n$; this is the convention of \cite{H,DP}. It is \emph{multi-twisted} if $\partial B$ is a nontrivial knot \cite{BS}. For even $n$ one takes flat annuli instead, with $\lk(K,C)=\pm n/2$ for a boundary component $C$. Let $\lambda_n$ be the infimum of the aspect ratios of smooth bands with $n$ half-twists.
+
+\begin{table}[b]
+\caption{Upper bounds for the infimal aspect ratio $\lambda_n$. For even $n$ the band is an annulus.}\label{t:known}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$n$ & known before & source & here\\
+\midrule
+1 & $\sqrt3$, sharp & Schwartz \cite{S} & \\
+2 & $2$, sharp & Montgomery, Schwartz \cite{MS} & \\
+3 & $3$, conjectured sharp & Brown, Schwartz \cite{BS} & $2.9253$\\
+4, 6 & $4$ & Denne, Patterson \cite[Prop.~16]{DP} & \\
+5 & $5$ & Denne, Patterson \cite[Prop.~13]{DP} & $3.6883$\\
+7 & $3\sqrt3\approx5.1962$, conjectured sharp & Denne, Patterson \cite{DP} & $4.7175$\\
+every $n$ & $6$ & Hennessey \cite{H} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Schwartz \cite{S} proved $\lambda_1=\sqrt3$, and Montgomery and Schwartz \cite{MS} proved $\lambda_2=2$. Hennessey \cite{H} showed that $\lambda_n$ stays bounded as $n$ grows. For three half-twists Brown and Schwartz \cite{BS} found two beautiful limiting shapes of aspect ratio $3$, the crisscross and the cup, and conjectured that a smooth multi-twisted band always has aspect ratio greater than $3$ \cite[Conjecture~1.2]{BS}. Denne and Patterson \cite[Conjecture~14]{DP} conjectured that for $7$ or more half-twists the infimum is $3\sqrt3$. Earlier A.~Jain and M.~Jain \cite{JJ} had suggested that the infimum equals the number of half-twists. Table~\ref{t:known} collects the upper bounds.
+
+\begin{theorem}\label{t:main}
+For $n=3,5,7$ there is a smooth band with $n$ half-twists, unknotted centre line and boundary the torus knot $T(2,n)$, up to mirror image, of aspect ratio less than $2.9256$, $3.691$ and $4.720$ respectively. Moreover
+\[\lambda_3\le 2.9253,\qquad \lambda_5\le 3.6883,\qquad \lambda_7\le 4.7175 .\]
+\end{theorem}
+
+\begin{corollary}
+Conjecture~1.2 of \cite{BS} is false. Conjecture~14 of \cite{DP} is false for $7$ half-twists.
+\end{corollary}
+
+The second statement does not depend on whether the conjecture is read for each number of half-twists separately or for all bands with at least $7$ half-twists together. For $n\ge9$ we say nothing about $\lambda_n$.
+
+\begin{figure}[t]
+\includegraphics[width=.78\textwidth]{fig1_strips}
+\caption{Top: the strips with their fold lines. The dotted outlines show the shortest length published or conjectured before. Bottom: the folded bands from above. The two colours are the two sides of the strip; they meet along the seam where the strip was cut.}\label{f:strips}
+\end{figure}
+
+The bands come from flat foldings with $5$, $7$ and $9$ creases (Figure~\ref{f:strips}; the shorter foldings of Section~\ref{s:short} look almost the same). Section~\ref{s:fold} states the conditions on a folding. Section~\ref{s:lemma} proves that a folding that satisfies them can be smoothed at an arbitrarily small cost in length. Section~\ref{s:three} treats three half-twists in enough detail to be checked by hand, and Section~\ref{s:rest} the other two cases. Section~\ref{s:short} gives the shortest foldings that we have and finishes the proof of Theorem~\ref{t:main}. Observations that rest on floating-point computation are kept apart, in Section~\ref{s:num}. Section~\ref{s:check} explains how to repeat the checks and how AI was used.
+
+\section{Flat foldings}\label{s:fold}
+
+\subsection*{Data} Let $m\ge3$ be odd. We are given unit vectors $d_0,\dots,d_{m-1}$ in the plane, lengths $L_i>0$ with $\sum L_id_i=0$, and pairwise distinct heights $z_0,\dots,z_{m-1}$. Indices are taken modulo $m$, and we require $d_{i+1}\ne\pm d_i$. Let $V_0=0$, $V_{i+1}=V_i+L_id_i$, let $n_i$ be $d_i$ turned by $+90^\circ$, and let $\lambda=\sum L_i$. Let $\ell_i$ be the line through $V_{i+1}$ parallel to $d_i+d_{i+1}$. The \emph{crease} $c_i$ is the segment of $\ell_i$ inside the strip $\{V_i+sd_i+yn_i:|y|\le\half\}$, and the \emph{piece} $P_i$ is the part of this strip between $\ell_{i-1}$ and $\ell_i$.
+
+The reflection $\rho_i$ in $\ell_i$ fixes $V_{i+1}$ and takes $d_i$ to $d_{i+1}$ and $n_i$ to $-n_{i+1}$. So it carries the strip of piece $i$ to the strip of piece $i+1$, and $c_i$ is a common side of $P_i$ and $P_{i+1}$.
+
+\subsection*{Conditions} Let $I_i$ be the closed interval between $z_i$ and $z_{i+1}$.
+\begin{itemize}
+\item[(0)] For all $i$ and $|y|\le\half$ the line $\{V_i+sd_i+yn_i\}$ meets $\ell_{i-1}$ at a smaller $s$ than $\ell_i$. In other words, $P_i$ is a trapezoid whose two parallel sides are positive.
+\item[(a)] If $z_q$ lies strictly between $z_i$ and $z_{i+1}$, then $c_i\cap P_q=\emptyset$.
+\item[(b)] If $i\ne j$ and $I_i\cap I_j\neq\emptyset$, then $c_i\cap c_j=\emptyset$.
+\end{itemize}
+Condition (a) says that a crease does not cut through a layer that it has to go around. All sets are compact, so the distances in (a) and (b) are positive; let $g_a$ and $g_b$ be the smallest ones. Condition (b) follows from the other two: consecutive creases are disjoint by (0), and if $i,j$ are not consecutive and $I_i\cap I_j\ne\emptyset$, then an end of one interval, say $z_j$, lies strictly inside the other, and (a) applies because $c_j\subset P_j$. We list (b) because the smoothing needs the number $g_b$.
+
+\subsection*{The polygonal band} Let $M=\bigcup P_i\times\{z_i\}\cup\bigcup c_i\times I_i\subset\R^3$: the pieces at their heights, joined by vertical walls (Figure~\ref{f:layers}). By (a), (b) and the distinctness of the heights, a wall meets the pieces and the other walls only along the two creases where it is attached. Hence $M$ is an embedded polygonal Moebius band, because $m$ is odd and every crease reverses orientation. Its \emph{core} $K_M$ is the closed polygon with vertices $(V_0,z_0),(V_1,z_0),(V_1,z_1),(V_2,z_1),\dots,(V_0,z_{m-1})$. Its boundary $\partial M$ consists of the sides of the pieces parallel to $d_i$ and of the vertical segments over the ends of the creases.
+
+\begin{figure}[t]
+\includegraphics[width=.70\textwidth]{fig3_layers}
+\caption{The layers pulled apart. The vertical walls (grey) replace the creases. The numbers are the indices of the pieces.}\label{f:layers}
+\end{figure}
+
+\section{Smoothing a folding}\label{s:lemma}
+
+\begin{lemma}\label{l:smooth}
+Suppose a folding satisfies \textup{(0)}, \textup{(a)}, \textup{(b)}. Let $w>0$ satisfy $w<g_a$, $\frac32w<g_b$ and $W:=mw\le\frac18$. Then there is a smooth band $B$ of aspect ratio at most
+\[\frac{\lambda+W}{1-4W}\]
+with $\lk(K_B,\partial B)=\lk(K_M,\partial M)$ such that some orientation-preserving homeomorphism of $\R^3$ takes $K_B$ to $K_M$. If $K_M$ is unknotted, so is $K_B$.
+\end{lemma}
+
+As $w\to0$ the bound tends to $\lambda$. Statements of this kind appear in \cite{H} for a particular family and in \cite[Lemma~3]{DP} in general, there with an outline of the proof. We give a complete proof, because we need the explicit bound and because the corners of the pieces at the edge of the paper need some care.
+
+\subsection*{Unfolding} Let $X_i=L_0+\dots+L_{i-1}$, extended to $i\in\Z$ by $X_{i+m}=X_i+\lambda$, and let $A_i(X_i+s,y)=V_i+sd_i+(-1)^iyn_i$. By the properties of $\rho_i$ we have $A_{i+1}=\rho_i\circ A_i$, so $A_i$ and $A_{i+1}$ agree on $A_i^{-1}(\ell_i)$. Let $\kappa_i=A_i^{-1}(c_i)$, a segment that crosses the strip $\Sigma=\R\times[-\half,\half]$ from edge to edge, and $T_i=A_i^{-1}(P_i)$. By (0) the $\kappa_i$ are disjoint and ordered from left to right, so the trapezoids $T_i$ tile $\Sigma$. Since $m$ is odd, $A_{i+m}\circ g_0=A_i$ with $g_0(x,y)=(x+\lambda,-y)$. Thus $\Sigma/g_0$ is the unfolded paper, a flat Moebius band of length $\lambda$ and width $1$. Let $\hat\nu_i$ be the unit normal of $\kappa_i$ with positive first coordinate. The linear part of $A_i$ takes $\hat\nu_i$ to a unit normal $\nu_i$ of $c_i$ that points away from $P_i$, and the linear part of $A_{i+1}$ takes it to $-\nu_i$. So $P_i$ and $P_{i+1}$ lie on the same side of $\ell_i$, the side of $-\nu_i$.
+
+\subsection*{The profile of a fold} Let $k(u)=C\exp(-1/(u(1-u)))$ on $(0,1)$ and $k=0$ elsewhere, with $C$ chosen so that $\int k=\pi$. Put $\theta(u)=\int_0^uk$, $x(u)=\int_0^u\cos\theta$, $y(u)=\int_0^u\sin\theta$. This is a smooth curve parametrised by arc length (Figure~\ref{f:lemma}, left). Since $\theta(1-u)=\pi-\theta(u)$, we have $x(1)=0$ and $0\le x\le x(\half)\le\half$. Since $\sin\theta>0$ on $(0,1)$, the function $y$ increases strictly from $0$ to $\eta:=y(1)>0$. All derivatives of $\theta$ vanish at $0$ and $1$, so the curve continues smoothly by the straight lines $(u,0)$ for $u<0$ and $(1-u,\eta)$ for $u>1$.
+
+Let $\varepsilon_i$ be the sign of $z_{i+1}-z_i$. For $h>0$ let $w_i=h|z_{i+1}-z_i|/\eta$, and choose $h$ so that $\max w_i=w$. Let $W'=\sum_{i=0}^{m-1}w_i\le W$.
+
+\begin{figure}[t]
+\includegraphics[width=.92\textwidth]{fig5_lemma}
+\caption{Left: the profile that replaces a crease. Right: the unfolded paper after a rectangle has been inserted at every crease. The rectangles are perpendicular to the creases, so the edge becomes jagged. The part between the dashed lines is straight, and it is what we keep. The widths of the rectangles are exaggerated.}\label{f:lemma}
+\end{figure}
+
+\subsection*{The surface} Let $t_0=0$ and $t_{i+1}=t_i+w_i\hat\nu_i$ for $i\in\Z$, where $w_{i+m}=w_i$. In the plane we place the trapezoids $T_i^h=T_i+t_i$ and, between $T^h_i$ and $T^h_{i+1}$, the rectangles $R_i^h=\{p+t_i+u\hat\nu_i:p\in\kappa_i,\ 0\le u\le w_i\}$. Define $F$ into $\R^2\times\R$ by
+\begin{align*}
+F(p+t_i)&=(A_i(p),\,hz_i)&&\text{on }T_i^h,\\
+F(p+t_i+u\hat\nu_i)&=\bigl(A_i(p)+w_ix(u/w_i)\nu_i,\;hz_i+\varepsilon_iw_iy(u/w_i)\bigr)&&\text{on }R_i^h .
+\end{align*}
+On $T_i^h$ this is an isometry onto $P_i\times\{hz_i\}$. On $R_i^h$ it is an isometry onto a piece $U_i$ of a cylinder, because the profile is parametrised by arc length and is perpendicular to the crease. At $u=w_i$ the height is $hz_i+\varepsilon_iw_i\eta=hz_{i+1}$, and the two definitions agree on all common sides. Next to a common side the flat pieces are exactly the straight continuations of the profile, so $F$ is $C^\infty$ at every interior point of the union of the pieces.
+
+\subsection*{Embeddedness} Let $S=\bigcup P_i\times\{hz_i\}\cup\bigcup U_i$. On each single piece $F$ is injective, for $R_i^h$ because $y$ is strictly monotone. Two different pieces of $S$ meet only along a side where they are glued:
+\begin{itemize}
+\item $P_i$ and $P_j$ lie at different heights.
+\item $U_i$ and $P_q$: the interior of $U_i$ has heights strictly between $hz_i$ and $hz_{i+1}$. If $z_q$ lies strictly between $z_i$ and $z_{i+1}$, then the projection of $U_i$ stays within $w_i/2<g_a$ of $c_i$ and misses $P_q$. If $q\in\{i,i+1\}$, they share the glued side only. Otherwise they have no common height.
+\item $U_i$ and $U_j$: if they have a common height, their projections stay within $w_i/2$ and $w_j/2$ of $c_i$ and $c_j$, whose distance is at least $g_b>w$.
+\end{itemize}
+So $S$ is an embedded Moebius band that is smooth in its interior.
+
+\subsection*{The corners at the edge of the paper} The rectangle $R_i^h$ is perpendicular to the crease and not to the edge of the paper. Hence neighbouring trapezoids are also shifted against each other in the $y$-direction, and the edge of $S$ is jagged (Figure~\ref{f:lemma}, right). We trim it. Let $t_m=(a,b)$. The map $g(x,y)=(x+\lambda+a,-y+b)$ takes $T_i^h$ to $T_{i+m}^h$ and $R_i^h$ to $R_{i+m}^h$, and $F\circ g=F$. Moreover $0<a\le W'$ and $|b|\le W'$. We claim that the strip
+\[\tilde B=\{(x,y):|y-b/2|\le\half-2W'\}\]
+is invariant under $g$ and is tiled by the pieces $T_i^h$ and $R_i^h$.
+
+Invariance is clear. Let $|c-b/2|\le\half-2W'$, so that $|c|\le\half-\frac32W'$, and follow the line $y=c$. Let $\hat\ell_i$ be the line that contains $\kappa_i$. For $0\le i\le m$ we have $|t_i|\le W'$. Shifted by $-t_i$, the line $y=c$ becomes a horizontal line at a height of absolute value less than $\half$. By (0) it meets $\hat\ell_{i-1}$ to the left of $\hat\ell_i$, and the segment between them lies in $T_i$. So on $y=c$ the part between $\hat\ell_{i-1}+t_i$ and $\hat\ell_i+t_i$ lies in $T_i^h$. The line $\hat\ell_i+t_{i+1}$ lies to the right of $\hat\ell_i+t_i$. A point between them has the form $p_0+t_i+u\hat\nu_i$ with $p_0\in\hat\ell_i$ and $0\le u\le w_i$, and the second coordinate of $p_0$ differs from $c$ by at most $w_0+\dots+w_i\le W'$. Hence it is less than $\half$ in absolute value, so $p_0\in\kappa_i$ and the point lies in $R_i^h$. This is where the corners are avoided. We have covered the part of the line from $\hat\ell_{-1}+t_0$ to $\hat\ell_{m-1}+t_m$ by pieces in the correct order. The map $g$ takes the first of these lines to the last, and $y=c$ to $y=b-c$, which also lies in $\tilde B$. The powers of $g$ now give the whole line.
+
+The same argument works for a slightly wider strip, so $\tilde B$ lies in the interior of the union of the pieces, and $B=F(\tilde B)$ is a smooth band. The quotient $\tilde B/g$ is a flat Moebius band of length $\lambda+a$ and width $1-4W'$. So the aspect ratio of $B$ is $(\lambda+a)/(1-4W')\le(\lambda+W)/(1-4W)$.
+
+\subsection*{Topology, step 1: $S$ and $M$} For a height $\zeta$ between $hz_i$ and $hz_{i+1}$ let $\chi_i(\zeta)\in[0,w_i/2]$ be the displacement $w_ix$ of the profile at this height. It is continuous and vanishes at both ends. Let $N_i=\{p+r\nu_i:p\in c_i,\,0\le r\le w_i/2\}$. Choose $\delta>w/2$ with $\delta+w/2<g_a$ and $\delta+w<g_b$, and put $\beta_i(q)=\max(0,1-\dist(q,N_i)/\delta)$. Define
+\[\Phi_i(q,\zeta)=(q-\beta_i(q)\chi_i(\zeta)\nu_i,\ \zeta)\]
+for $\zeta$ between $hz_i$ and $hz_{i+1}$, and $\Phi_i=\mathrm{id}$ elsewhere. At each height this is the identity minus a map with Lipschitz constant at most $(w_i/2)/\delta<1$, hence a homeomorphism of the plane. So $\Phi_i$ is a homeomorphism of $\R^3$; replacing $\chi_i$ by $s\chi_i$, $0\le s\le1$, shows that it is isotopic to the identity. It straightens $U_i$ to the wall over $c_i$. It moves only points at distance less than $\delta+w_i/2$ from $c_i$ and at heights strictly between $hz_i$ and $hz_{i+1}$, so by the choice of $\delta$ it does not move any other piece, nor $U_j$ or the wall over $c_j$ for $j\neq i$. The composition of all $\Phi_i$, followed by $(q,\zeta)\mapsto(q,\zeta/h)$, is an orientation-preserving homeomorphism $\Phi$ with $\Phi(S)=M$ and $\Phi(\partial S)=\partial M$.
+
+\subsection*{Step 2: the centre line} In the unfolding, $K'=\Phi^{-1}(K_M)$ is the graph of a continuous function $f$ with $f(x+\lambda+a)=b-f(x)$. Over a period starting at $x=0$ we have $|f|\le W'$. The centre line $K_B$ is the image of $y=b/2$. The graphs of $f_s=(1-s)f+sb/2$ have the same symmetry, and $|f_s-b/2|\le\frac32W'<\half-2W'$ because $W'\le\frac18$. So they give an isotopy from $K'$ to $K_B$ through simple closed curves in the interior of $B$, which extends to an isotopy of $\R^3$ fixed near $\partial S$. Hence $(\R^3,K_B)\cong(\R^3,K_M)$ and $\lk(K_B,\partial S)=\lk(K_M,\partial M)$.
+
+\subsection*{Step 3: the boundary} Cut along $K_B$, the band $S$ becomes an annulus. In it $\partial B$ is homologous to $\partial S$, since $\partial B$ and the cut bound the annulus obtained from $B$. So $\lk(K_B,\partial B)=\lk(K_B,\partial S)=\lk(K_M,\partial M)$. Finally, if $K_M$ is unknotted, then the complement of the smooth knot $K_B$ has fundamental group $\Z$, and $K_B$ is unknotted by Dehn's lemma. This proves Lemma~\ref{l:smooth}.\qed
+
+\begin{remark}
+If $K_B$ is unknotted and $\lk(K_B,\partial B)=n$, then $\partial B$ is the torus knot $T(2,n)$. Indeed, $B$ can be narrowed to a thin band around $K_B$, which is determined up to isotopy by a field of normal lines along $K_B$. In the framing of linking number $0$ this is a map $S^1\to\R\mathrm P^1$ of degree $n$, and maps of equal degree are homotopic. The determinant of $T(2,n)$ is $|n|$, so the boundary is knotted for odd $|n|\ge3$.
+\end{remark}
+
+\section{Three half-twists}\label{s:three}
+
+We write a unit vector as $(\pm\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2})$ with rational $t$, and mark the minus sign by a bar over $t$. Then all points of a folding are rational. Two of the lengths are determined by $\sum L_id_i=0$ and have longer fractions. The folding in Figure~\ref{f:three} has $m=5$ and
+\[\begin{array}{r@{\;=\;}l}
+(t_0,\dots,t_4)&\bigl(0,\ \overline{\tfrac2{11}},\ \overline{-\tfrac8{13}},\ \tfrac{17}{22},\ -\tfrac{14}{15}\bigr),\\[4pt]
+(L_0,\dots,L_4)&\bigl(\tfrac{59377195369}{94557225000},\ \tfrac{13}{20},\ \tfrac{101}{200},\ \tfrac7{10},\ \tfrac{21579359927}{47278612500}\bigr),\\[4pt]
+\lambda&\tfrac{19852826257}{6754087500}=2.939379\ldots
+\end{array}\]
+From top to bottom the layers are $3,1,2,4,0$, so $(z_0,\dots,z_4)=(0,3,2,4,1)$.
+
+\begin{figure}[t]
+\includegraphics[width=.60\textwidth]{fig2_folded_three}
+\caption{The folding with three half-twists from above and from below.}\label{f:three}
+\end{figure}
+
+\begin{table}[t]
+\caption{The folding with three half-twists: vertices, ends of the creases (right and left edge of piece $i$), and the separating directions. In each row $\langle N,\cdot\rangle\le\max$ on the crease $c_i$ and $\ge\min$ on the other set. Decimals are rounded; the smallest gap is about $0.001$.}\label{t:three}
+\small
+\begin{tabular}[t]{@{}crr@{}}
+\toprule
+$i$ & \multicolumn{1}{c}{$V_i$} & \multicolumn{1}{c}{ends of $c_i$}\\
+\midrule
+0 & $(0,0)$ & $(0.53704,-0.5)$\\ & & $(0.71886,0.5)$\\
+1 & $(0.62795,0)$ & $(0.71692,0.50073)$\\ & & $(-0.67782,-0.04313)$\\
+2 & $(0.01955,0.22880)$ & $(-0.67840,-0.04429)$\\ & & $(0.26235,-0.39974)$\\
+3 & $(-0.20803,-0.22202)$ & $(0.47300,0.40828)$\\ & & $(-0.53588,0.50241)$\\
+4 & $(-0.03144,0.45535)$ & $(-0.53571,0.5)$\\ & & $(0.53571,-0.5)$\\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}llrrr@{}}
+\toprule
+ & pair & \multicolumn{1}{c}{$N$} & \multicolumn{1}{c}{$\max$} & \multicolumn{1}{c}{$\min$}\\
+\midrule
+(a) & $c_0,P_2$ & $(-2,1)$ & $-0.93772$ & $-0.93311$\\
+ & $c_0,P_4$ & $(-1,0)$ & $-0.53704$ & $-0.53571$\\
+ & $c_2,P_1$ & $(17,45)$ & $-13.52594$ & $-13.46376$\\
+ & $c_3,P_1$ & $(5,-13)$ & $-2.94259$ & $-2.92490$\\
+ & $c_3,P_2$ & $(5,-13)$ & $-2.94259$ & $-2.92490$\\
+(b) & $c_1,c_0$ & $(1,-1)$ & $0.21619$ & $0.21886$\\
+ & $c_2,c_0$ & $(1,0)$ & $0.26235$ & $0.53704$\\
+ & $c_2,c_1$ & $(0,1)$ & $-0.04429$ & $-0.04313$\\
+ & $c_3,c_0$ & $(1,-1)$ & $0.06472$ & $0.21886$\\
+ & $c_3,c_1$ & $(5,-13)$ & $-2.94259$ & $-2.92490$\\
+ & $c_3,c_2$ & $(0,-1)$ & $-0.40828$ & $0.04429$\\
+ & $c_4,c_0$ & $(1,0)$ & $0.53571$ & $0.53704$\\
+ & $c_4,c_3$ & $(1,2)$ & $0.46429$ & $0.46895$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Conditions} The ends of $c_i$ are $V_{i+1}\pm e/(2\langle e,n_i\rangle)$ with $e=d_i+d_{i+1}$. The parallel sides of the pieces are at least $0.0012$ long, which gives (0). The heights leave five pairs for (a) and eight pairs for (b). Table~\ref{t:three} gives for each pair a direction $N$ that separates the two sets; it is enough to compare vertices. With the best rational directions one gets the bounds $g_a,g_b>0.00129$.
+
+\subsection*{Half-twists} Project $K_M$ and $\partial M$ along a generic direction and add the signs of their crossings; half the sum is the linking number. The programs do this exactly and find $\pm3$. By hand there is a shorter way. Narrowing the band does not change $\lk(K_M,\partial M)$, and for a narrow band every fold contributes the sign of $\det(d_{\mathrm{over}},d_{\mathrm{under}})$ of the two pieces that it joins, while every crossing of the polygon $V_0\dots V_4$ with itself contributes twice its sign, which is given by the same determinant. The five folds contribute $-1,+1,+1,-1,+1$. The only crossing is that of the edges $2$ and $4$, and its sign is $+1$. The total is $1+2\cdot1=3$. For all foldings in this paper this count agrees with the exact computation.
+
+\subsection*{The core is unknotted} A vertex $Q$ of a polygon with neighbours $P$ and $R$ may be removed if the triangle $PQR$ meets the rest of the polygon in $P$ and $R$ only. The core has $10$ vertices. Seven such moves, each time removing the first vertex of the remaining list $(V_0,z_0),(V_1,z_0),(V_1,z_1),\dots$, leave a triangle. For every move and every other edge the programs exhibit a separating plane with rational coefficients.
+
+\subsection*{The boundary} By the remark in Section~\ref{s:lemma} the boundary is a trefoil. One can also see it directly: $14$ triangle moves turn $\partial M$, a polygon with $20$ edges, into the hexagon of Figure~\ref{f:edge}.
+
+\begin{figure}[t]
+\includegraphics[width=.66\textwidth]{fig4_edge}
+\caption{The boundary of the band with three half-twists. The moves were checked exactly. The hexagon is a trefoil: going around it, one passes alternately under and over at three crossings.}\label{f:edge}
+\end{figure}
+
+\subsection*{Conclusion for $n=3$} Take $w=\frac1{2000}$ in Lemma~\ref{l:smooth}. Then $\frac32w=0.00075<g_a,g_b$ and $W=\frac1{400}$, so there is a smooth band of aspect ratio at most $(\lambda+\frac1{400})/(1-\frac1{100})<2.972<3$ with three half-twists and a trefoil as boundary. This already contradicts \cite[Conjecture~1.2]{BS}.
+
+\section{Five and seven half-twists}\label{s:rest}
+
+Table~\ref{t:rest} gives a folding with $7$ creases and one with $9$ creases; Figures~\ref{f:strips}, \ref{f:layers} and~\ref{f:fs} show them. The checks are the same as in Section~\ref{s:three}, and the programs of Section~\ref{s:check} print a separating direction for every pair.
+
+\begin{table}[t]
+\caption{The foldings with five and seven half-twists. The lengths marked $*$ are determined by $\sum L_id_i=0$. The half-twists are counted as in Section~\ref{s:three}: fold signs plus twice the crossing signs.}\label{t:rest}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & five half-twists, $m=7$ & seven half-twists, $m=9$\\
+\midrule
+layers, top to bottom & $3,1,2,6,0,4,5$ & $2,1,4,3,0,5,7,8,6$\\
+$t_0,t_1,\dots$ & $0,\overline{-\frac5{46}},\overline{-\frac{26}{29}},\overline{\frac9{16}},-\frac29,\frac{26}{29},-\frac{26}{29}$ & $0,\overline{-\frac6{17}},\overline{\frac{13}{19}},-\frac3{10},\overline{-\frac57},\frac{15}{47},\overline{-\frac4{15}},\frac7{10},\overline{\frac4{11}}$\\
+$L_0,L_1,\dots$ & $\frac{253}{500},*,\frac{53}{100},\frac{163}{500},\frac{21}{100},\frac{493}{500},*$ & $\frac{59}{125},\frac{137}{250},*,\frac{203}{250},\frac{277}{500},\frac9{25},*,\frac{269}{500},\frac{269}{500}$\\
+$\lambda$ & $\frac{3604917376331}{971207292750}=3.711789\ldots$ & $4.833098\ldots$\\
+pairs in (a), (b) & $9$, $13$ & $11$, $17$\\
+$g_a,g_b>$ & $0.00112$ & $0.00406$\\
+half-twists & $5+2(1-1)=5$ & $7+2(2-2)=7$\\
+triangle moves & $11$ & $15$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With $w=\frac1{2000}$ Lemma~\ref{l:smooth} gives smooth bands with five and seven half-twists of aspect ratio at most
+\[\frac{\lambda+\frac7{2000}}{1-\frac{7}{500}}<3.769\qquad\text{and}\qquad\frac{\lambda+\frac9{2000}}{1-\frac{9}{500}}<4.927<3\sqrt3 .\]
+The second one already contradicts \cite[Conjecture~14]{DP} for $7$ half-twists.
+
+\begin{figure}[t]
+\includegraphics[width=.49\textwidth]{fig2_folded_five}\hfill\includegraphics[width=.49\textwidth]{fig2_folded_seven}
+\caption{The foldings with five (left) and seven (right) half-twists.}\label{f:fs}
+\end{figure}
+
+\section{Shorter foldings and the proof of Theorem \texorpdfstring{\ref{t:main}}{1}}\label{s:short}
+
+The three orders of layers admit shorter foldings with much smaller gaps. Table~\ref{t:short} gives one for each. All checks of Section~\ref{s:three} go through for them, with the same numbers of pairs, half-twists and triangle moves. The last rows give the $w$ that we use in Lemma~\ref{l:smooth} and the resulting bound for the smooth band. This gives the three bands of Theorem~\ref{t:main}. By the remark in Section~\ref{s:lemma} their boundaries are torus knots. Letting $w\to0$ we get $\lambda_n\le\lambda$, which proves the second part of the theorem. The corollary follows, because $2.9256<3$ and $4.720<3\sqrt3$.\qed
+
+\begin{table}[ht]
+\caption{Shorter foldings. The layers are ordered as before, and the lengths marked $*$ are determined by $\sum L_id_i=0$.}\label{t:short}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$n$ & $3$ & $5$ & $7$\\
+\midrule
+$t_0,t_1,\dots$ & $0,\overline{\frac{29}{161}},\overline{-\frac{80}{129}},$ & $0,\overline{-\frac{22}{201}},\overline{-\frac{225}{251}},\overline{\frac{67}{119}},$ & $0,\overline{-\frac{125}{368}},\overline{\frac{278}{391}},-\frac{66}{215},\overline{-\frac{225}{307}},$\\
+ & $\frac{513}{662},-\frac{639}{682}$ & $-\frac{64}{287},\frac{233}{260},-\frac{233}{260}$ & $\frac{114}{371},\overline{-\frac{93}{377}},\frac{136}{197},\overline{\frac{58}{153}}$\\
+$L_0,L_1,\dots$ & $*,\frac{5723}{8872},\frac{3677}{7314},$ & $\frac{155}{308},*,\frac{160}{303},\frac{125}{388},$ & $\frac{75}{176},\frac{43}{81},*,\frac{41}{49},\frac{53}{97},$\\
+ & $\frac{3077}{4395},*$ & $\frac{70}{339},\frac{276}{281},*$ & $\frac{25}{79},*,\frac{100}{187},\frac{100}{187}$\\
+$\lambda$ & $2.925276\ldots$ & $3.688229\ldots$ & $4.717417\ldots$\\
+$g_a,g_b>$ & $0.0000088$ & $0.000033$ & $0.000024$\\
+$w$ & $1/200000$ & $1/50000$ & $1/70000$\\
+smooth band & $<2.9256$ & $<3.691$ & $<4.720$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Numerical observations}\label{s:num}
+
+Nothing in this section is used in the proofs.
+
+\emph{The search.} The foldings were found by simulated annealing over closed polygons with a given number of sides. For each polygon the order of the layers was found by a search over the constraints (0), (a) and (b). The same search recovers the known values $\sqrt3$ and $2$ for one and two half-twists. The foldings of Section~\ref{s:short} come from a local descent that starts at those of Sections~\ref{s:three} and~\ref{s:rest} and keeps the order of the layers. We do not know whether it ended at a minimum.
+
+\emph{The crisscross.} Turned over, the crisscross of \cite{BS} has the same order of layers as our folding with three half-twists. In it two consecutive pieces turn by exactly $180^\circ$. Let this turn deviate from $180^\circ$ by a small angle $\delta$ and re-optimise the other data. Then the length drops at once, by about $0.355\,\delta$ with $\delta$ in radians. We followed this path through $62$ foldings, each checked exactly, down to $\lambda\approx2.9253$ at $\delta\approx20.4^\circ$. So the crisscross and our band belong to one family, in which the crisscross is not a local minimum.
+
+\emph{The smooth bands.} We also built the smooth bands of Lemma~\ref{l:smooth} numerically for the foldings of Sections~\ref{s:three} and~\ref{s:rest} and $w=\frac1{2000}$. Their aspect ratios are $2.9607$, $3.7372$ and $4.9015$. No self-intersections were found, and the Gauss integral gives $3$, $5$ and $7$.
+
+\emph{Real paper.} Paper of thickness $0.1$~mm needs more room at the creases. We estimate that for a strip $90$~mm wide the best ratio with this pattern is about $2.97$, still below $3$.
+
+\section{Questions}
+
+What are $\lambda_3$, $\lambda_5$ and $\lambda_7$? We have no lower bounds beyond the general bound $\sqrt3$ of \cite{S}, and we do not expect our foldings to be optimal. Is $\lambda_n<3\sqrt3$ for every $n$? Does $\lambda_n$ increase with $n$? What happens for foldings whose layers have no global order, as in the hexaflexagon?
+
+\section{How to check this paper, and how it was made}\label{s:check}
+
+All programs and data are public: \begin{center}\repository\end{center} The program \texttt{verify.py} needs only Python and its standard library. It uses exact fractions throughout, runs in about a second, first tests itself on known and on deliberately broken examples, and then checks the foldings of Sections~\ref{s:three}--\ref{s:short}: conditions (0), (a), (b), the half-twists in two projections, the triangle moves, and all inequalities for the aspect ratios. A printable A4 template with folding instructions and a 3D viewer are included.
+
+The finite part is also formalised in Lean~4, without additional axioms and without \texttt{sorry}. For the six foldings of Sections~\ref{s:three}--\ref{s:short} the Lean files prove (0), the bounds for $g_a$ and $g_b$ (for all rational points of the creases and pieces), the crossing sum $2n$, the reduction of the core to a triangle, and the resulting inequality for the aspect ratio. Lemma~\ref{l:smooth} and the topological facts it relies on are proved in this paper, not in Lean.
+
+\subsection*{Use of AI} The search programs, the exact checks, the Lean files, the proof of Lemma~\ref{l:smooth}, the figures and the text were produced with AI systems; the checks, the proof and the text with Claude (Anthropic, model Opus~5.6). A separate instance of the same model acted as a hostile referee of an earlier, longer version of the proof; it wrote its own checks from that text alone and found only minor gaps, which have been repaired. The author posed the problem, set the rules for the verification and takes responsibility for the paper. The author declares an understanding of some parts of it, not of all. No human expert has checked the paper so far.
+
+\subsection*{Acknowledgement} This note owes its existence to Brienne Brown, Richard Schwartz, Elizabeth Denne and Timi Patterson, who asked the questions and built the examples from which we started.
+
+\begin{thebibliography}{MS}
+\bibitem[BS]{BS} B.~E. Brown and R.~E. Schwartz, \emph{The crisscross and the cup: Two short 3-twist paper Moebius bands}, \href{https://arxiv.org/abs/2310.10000}{arXiv:2310.10000}.
+\bibitem[DP]{DP} E.~Denne and T.~Patterson, \emph{Bounded ribbonlength for knot families and multi-twist M\"obius bands}, \href{https://arxiv.org/abs/2509.18370v2}{arXiv:2509.18370v2}.
+\bibitem[H]{H} A.~Hennessey, \emph{Constructing many-twist M\"obius bands with small aspect ratios}, C.~R. Math. Acad. Sci. Paris \textbf{362} (2024), 1837--1845, \href{https://doi.org/10.5802/crmath.690}{doi:10.5802/crmath.690}.
+\bibitem[JJ]{JJ} A.~Jain and M.~Jain, \emph{The Jain conjecture for the minimum aspect ratio of a Mobius strip with multiple twists}, 2024, \href{https://drive.google.com/file/d/18N2fYFbTwWz0bStzACK7faz2b0BnYHc5/view}{manuscript}.
+\bibitem[MS]{MS} N.~Montgomery and R.~E. Schwartz, \emph{The optimal twisted paper cylinder}, \href{https://arxiv.org/abs/2309.14033}{arXiv:2309.14033}.
+\bibitem[S]{S} R.~E. Schwartz, \emph{The optimal paper Moebius band}, Ann. of Math. (2) \textbf{201} (2025), no.~1, 291--305, \href{https://arxiv.org/abs/2308.12641}{arXiv:2308.12641}.
+\end{thebibliography}
+\end{document}
