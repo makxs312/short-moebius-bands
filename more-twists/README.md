@@ -60,6 +60,6 @@ checks the nine bands in Lean 4 (4.37.1, no Mathlib, no `sorry`, standard axioms
 
 ## Use of AI
 
-The search programs, the checks, the Lean files, the proofs, the figures and the text were produced with Claude (Anthropic, Opus 5.6). The author posed the problem and set the rules for the verification, and declares an understanding of some parts of the work. No human expert has checked it so far. If you find a mistake, please open an issue.
+The search programs, the checks, the Lean files, the proofs, the figures and the text were produced with Claude (Anthropic), all of them with Opus 5.6 except the first version of the search program, which is older. The author posed the problem and set the rules for the verification, and declares an understanding of some parts of the work. No human expert has checked it so far. If you find a mistake, please open an issue.
 
 Licences as in the main folder: programs, Lean files and data [MIT](../LICENSE); article, figures and other texts [CC BY 4.0](../LICENSE-text.md).
