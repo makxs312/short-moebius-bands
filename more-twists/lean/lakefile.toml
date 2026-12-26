@@ -1,0 +1,10 @@
+name = "more_twists"
+defaultTargets = ["Folding", "Space", "Bands", "Controls"]
+[[lean_lib]]
+name = "Folding"
+[[lean_lib]]
+name = "Space"
+[[lean_lib]]
+name = "Bands"
+[[lean_lib]]
+name = "Controls"

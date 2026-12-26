@@ -2,6 +2,10 @@
 
 Data, exact checks, Lean proofs, figures and paper templates for the article [paper/paper.pdf](paper/paper.pdf) by Maksym Yaromych (Yaromych Discovery Lab, [ORCID 0009-0005-3299-6695](https://orcid.org/0009-0005-3299-6695)).
 
+The article is on Hexagon: [hexagon:2612.08299](https://hexagonmath.org/2612.08299).
+
+**Newer:** [more-twists/](more-twists/) has the second article, with shorter bands for 3 to 11 half-twists.
+
 Українською: [переклад статті](docs/paper_uk.pdf) і [пояснення для тих, хто не математик](docs/explanation_uk.pdf).
 
 ![The strips with their fold lines, and the folded bands](figures/fig1_strips.png)

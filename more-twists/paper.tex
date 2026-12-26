@@ -1,0 +1,289 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=2.4cm,vmargin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\graphicspath{{figures/}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Qh}{\hat Q}
+\newcommand{\sh}{\hat s}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\newcommand{\repository}{\url{https://github.com/makxs312/short-moebius-bands}}
+
+\title{Short paper bands with three to eleven half-twists}
+\author{Maksym Yaromych}
+\address{Yaromych Discovery Lab}
+\urladdr{https://orcid.org/0009-0005-3299-6695}
+\subjclass[2020]{Primary 51M16; Secondary 57K10, 53A05}
+\keywords{paper Moebius band, twisted cylinder, aspect ratio, flat folding, half-twist}
+\date{27 December 2026}
+
+\begin{document}
+\begin{abstract}
+Let $\lambda_n$ be the infimal aspect ratio of a smooth embedded paper band with $n$ half-twists and unknotted centre line, a Moebius band for odd $n$ and an annulus for even $n$. We give new upper bounds for $3\le n\le11$. In particular $\lambda_8\le4$ and $\lambda_{10}\le2+2\sqrt2$, and $\lambda_n<3\sqrt3$ for $n=7,9,11$, so a conjecture of Denne and Patterson fails for these three numbers of half-twists. The bands are smoothings of polygonal bands that lie over flat foldings. We prove that every embedded polygonal band of this kind can be smoothed at an arbitrarily small cost in length. This includes foldings whose layers have no global order, such as the closed flaps of a cardboard box, and it includes annuli. The polygonal bands are explicit, and every condition on them is checked in exact arithmetic. We do not claim that our bounds are sharp.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Take a strip of paper of width $1$ and length $\lambda$, give it $n$ half-twists and join its ends. The paper may bend, but it may not stretch or pass through itself. How small can $\lambda$ be?
+
+Let $M_\lambda$ be the flat Moebius band or the flat annulus obtained from $[0,\lambda]\times[0,1]$ by identifying $(0,y)$ with $(\lambda,1-y)$ or with $(\lambda,y)$. A \emph{smooth band} of aspect ratio $\lambda$ is the image $B$ of a $C^\infty$ isometric embedding $M_\lambda\to\R^3$; scaling does not change the aspect ratio. Let $K$ be its centre line, and orient the boundary $\partial B$ parallel to $K$. A Moebius band has \emph{$n$ half-twists} if $\lk(K,\partial B)=\pm n$, where $\partial B$ runs around twice. An annulus has $n$ half-twists if $\lk(K,C)=\pm n/2$ for each of its two boundary curves $C$, with the same sign. This is the convention of \cite{H,DP}. We also require that $K$ is unknotted. Let $\lambda_n$ be the infimum of the aspect ratios of smooth bands with $n$ half-twists.
+
+Schwartz \cite{S} proved $\lambda_1=\sqrt3$, and Montgomery and Schwartz \cite{MS} proved $\lambda_2=2$. Their theorems also give the only general lower bounds that we know: $\lambda_n\ge\sqrt3$ for odd $n$, and $\lambda_n\ge2$ for even $n\ge2$, because the two boundary curves are then linked. For three half-twists Brown and Schwartz \cite{BS} found two limiting shapes of aspect ratio $3$. Hennessey \cite{H} showed that $\lambda_n$ stays bounded, and Denne and Patterson \cite{DP} proved $\lambda_n\le3\sqrt3$ for all odd $n$ and conjectured that this is an equality for $n\ge7$ \cite[Corollary~12, Conjecture~14]{DP}. The author's first paper \cite{Y} gave shorter bands for $n=3,5,7$.
+
+\begin{theorem}\label{t:main}
+The infimal aspect ratios satisfy the bounds in the last column of Table~\ref{t:known}. In particular $\lambda_8\le4$ and $\lambda_{10}\le2+2\sqrt2$.
+\end{theorem}
+
+\begin{corollary}
+Conjecture~14 of \cite{DP} is false for $7$, $9$ and $11$ half-twists.
+\end{corollary}
+
+\begin{table}[t]
+\caption{Upper bounds for $\lambda_n$. The bound $5.38$ for all even $n$ is due to Hennessey; we quote it from \cite[Theorem~15]{DP}. For $n=7$ the corollary was already proved in \cite{Y}.}\label{t:known}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+$n$ & known before & in \cite{Y} & here\\
+\midrule
+3 & $3$ \cite{BS} & $2.9253$ & $2.8219$\\
+4 & $4$ \cite[Prop.~16]{DP} & & $3.0049$\\
+5 & $5$ \cite[Prop.~13]{DP} & $3.6883$ & $3.4343$\\
+6 & $4$ \cite[Prop.~16]{DP} & & $3.3375$\\
+7 & $3\sqrt3\approx5.1962$ \cite[Cor.~12]{DP} & $4.7175$ & $4.1484$\\
+8 & $5.38$ \cite{H,DP} & & $4$\\
+9 & $3\sqrt3$ \cite[Cor.~12]{DP} & & $5.0531$\\
+10 & $5.38$ \cite{H,DP} & & $2+2\sqrt2\approx4.8285$\\
+11 & $3\sqrt3$ \cite[Cor.~12]{DP} & & $5.1860$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=.80\textwidth]{fig1_all}
+\caption{The nine flat foldings from above, all at the same scale. The two colours are the two sides of the paper; for odd $n$ they meet along a seam in piece $0$. For $n=8$ and $n=10$ the picture shows a folding close to the limit.}\label{f:all}
+\end{figure}
+
+The bands come from flat foldings (Figures~\ref{f:all} and~\ref{f:strips}). In \cite{Y} the layers of a folding had to have a global order. Here we drop this condition. We lift the folding to space as a polygonal band with flat, slightly tilted pieces, and we only ask that the lifted band is embedded. Section~\ref{s:poly} defines these objects. Section~\ref{s:smooth} proves that they can be smoothed; the proof is independent of \cite{Y} and also covers annuli, where a new difficulty appears. Sections~\ref{s:eight} and~\ref{s:ten} treat eight and ten half-twists, where the bounds are limits of explicit families. Section~\ref{s:rest} gives the other seven bands. Observations that rest on floating-point computation are kept apart, in Section~\ref{s:num}. Section~\ref{s:check} explains how to repeat the checks and how AI was used.
+
+\begin{figure}[t]
+\includegraphics[width=.80\textwidth]{fig2_strips}
+\caption{The nine strips with their fold lines. Dashed lines are folded towards the viewer, solid lines away.}\label{f:strips}
+\end{figure}
+
+\section{Polygonal bands over flat foldings}\label{s:poly}
+
+\subsection*{Foldings} Let $m\ge3$. We are given unit vectors $d_0,\dots,d_{m-1}$ in the plane and lengths $L_i>0$ with $\sum L_id_i=0$ and $d_{i+1}\ne d_i$; indices of $d$ and $L$ are taken modulo $m$. Let $V_0=0$, $V_{i+1}=V_i+L_id_i$, let $n_i$ be $d_i$ turned by $+90^\circ$, and let $\lambda=\sum L_i$. Let $\ell_i$ be the line through $V_{i+1}$ orthogonal to $d_i-d_{i+1}$. The reflection $\rho_i$ in $\ell_i$ takes $d_i$ to $d_{i+1}$ and $n_i$ to $-n_{i+1}$. The \emph{crease} $c_i$ is the part of $\ell_i$ inside the strip $\{V_i+xd_i+yn_i:|y|\le\half\}$, and the \emph{piece} $P_i$ is the part of this strip between $\ell_{i-1}$ and $\ell_i$. The \emph{right} and the \emph{left} edge of piece $i$ are its sides on $y=-\half$ and on $y=\half$; at a crease they change places. We require
+\begin{itemize}
+\item[(0)] for all $i$ and $|y|\le\half$ the line $\{V_i+xd_i+yn_i:x\in\R\}$ meets $\ell_{i-1}$ at a smaller $x$ than $\ell_i$.
+\end{itemize}
+So $P_i$ is a trapezoid with two positive parallel sides on the edges of the paper, and $c_i$ is a common side of $P_i$ and $P_{i+1}$. We call these data a \emph{flat folding} of length $\lambda$.
+
+\subsection*{Cuts and heights} We may divide a piece by \emph{cuts}. These are segments from edge to edge of the strip, disjoint from each other and from the creases. The paper is not really cut; it will be bent a little along these lines. Let $Q_0,\dots,Q_{N-1}$ be the resulting \emph{parts}, numbered along the strip, with indices modulo $N$. They are convex quadrilaterals. The common side of $Q_j$ and $Q_{j+1}$ is a crease or a cut and is denoted by $s_j$. We may always assume $N\ge4$. A \emph{polygonal band} $M$ over the folding is given by affine functions $f_j:\R^2\to\R$ with $f_j=f_{j+1}$ on $s_j$. Let $\Qh_j=\{(p,f_j(p)):p\in Q_j\}$ and $\sh_j=\Qh_j\cap(s_j\times\R)$, and let $M=\bigcup\Qh_j$. We call $M$ \emph{embedded} if
+\begin{equation}\label{e:emb}
+\Qh_j\cap\Qh_{j+1}=\sh_j\ \text{ for all }j,\qquad \Qh_i\cap\Qh_j=\emptyset\ \text{ if $i,j$ are not consecutive.}
+\end{equation}
+Then $M$ is a polygonal Moebius band if $m$ is odd and an annulus if $m$ is even, because every crease reverses the orientation of the projected paper. The \emph{core} $K_M$ is the closed polygon through the midpoints of the segments $\sh_j$. The boundary $\partial M$ consists of the sides of the $\Qh_j$ that lie over the edges of the paper, oriented parallel to $K_M$. Half-twists of $M$ are defined as for smooth bands, with $K_M$ and $\partial M$ in place of $K$ and $\partial B$.
+
+\subsection*{Layers with a global order} A simple special case is the one of \cite{Y}, where every piece lies at its own height.
+
+\begin{lemma}\label{l:layers}
+Let a flat folding and pairwise distinct numbers $z_0,\dots,z_{m-1}$ be given such that
+\begin{itemize}
+\item[(a)] if $z_q$ lies strictly between $z_i$ and $z_{i+1}$, then $c_i\cap P_q=\emptyset$.
+\end{itemize}
+Then there is an embedded polygonal band over the folding, with one cut in every piece.
+\end{lemma}
+\begin{proof}
+Creases $c_i$ and $c_j$, $i\ne j$, are disjoint if the closed intervals $I_i=[z_i,z_{i+1}]$ and $I_j=[z_j,z_{j+1}]$ (in either order of the end points) meet: for consecutive creases this is (0), and otherwise an end of one interval lies strictly inside the other, and (a) applies. For small $\delta>0$ cut $P_{i+1}$ along the line parallel to $c_i$ at distance $\delta$. The part $R_i$ next to $c_i$ is a \emph{ramp}: its affine function is $z_i$ on $c_i$ and $z_{i+1}$ on the cut. The rest $P'_{i+1}$ of the piece lies at the height $z_{i+1}$ (Figure~\ref{f:lemma}, right). Off $c_i$ the ramp and $P_i'$ have different heights, and off the cut the ramp and $P'_{i+1}$ have different heights. Two different $P'_i$ have different heights. If $z_q\notin I_i$, then $R_i$ and $P'_q$ have no common height; if $z_q$ is strictly between $z_i$ and $z_{i+1}$, they are disjoint for small $\delta$ by (a). If $I_i\cap I_j=\emptyset$, then $R_i$ and $R_j$ have no common height, and otherwise they are disjoint for small $\delta$ because $c_i\cap c_j=\emptyset$. This is \eqref{e:emb}.
+\end{proof}
+
+\begin{figure}[t]
+\includegraphics[width=.74\textwidth]{fig4_lemma}
+\caption{Left: a cross-section orthogonal to a segment $\sh_j$. The corner is replaced by the smooth arc $C_w$ in the proof of Lemma~\ref{l:smooth}. Right: a cross-section of a folding with ordered layers. The ramp joins the layers $z_i$ and $z_{i+1}$ on its way around the layers in between.}\label{f:lemma}
+\end{figure}
+
+\subsection*{A motion of polygonal bands} If the data of an embedded polygonal band depend continuously on a parameter and it stays embedded, then the vertices of $K_M\cup\partial M$ move continuously and the polygons stay disjoint and simple. So the link type of $K_M\cup\partial M$ does not change.
+
+\section{Smoothing}\label{s:smooth}
+
+\begin{lemma}\label{l:smooth}
+Let $M$ be an embedded polygonal band over a flat folding of length $\lambda$. Then for every $\varepsilon>0$ there is a smooth band $B$ of aspect ratio less than $\lambda+\varepsilon$, a Moebius band or an annulus like $M$, with an orientation-preserving homeomorphism of $\R^3$ that takes $K_B$ to $K_M$, such that the linking numbers of $K_B$ with the components of $\partial B$ are those of $K_M$ with the components of $\partial M$. If $K_M$ is unknotted, so is $K_B$.
+\end{lemma}
+
+Statements that folded bands are limits of smooth ones appear in \cite{H} for a particular family and in \cite[Lemma~3]{DP}. We give a complete proof for our setting.
+
+\subsection*{Step 1: flattening} For $0<h\le1$ let $M_h$ be the image of $M$ under $(x,y,z)\mapsto(x,y,hz)$. It is an embedded polygonal band with the functions $hf_j$, and it has the same topology. Denote its parts by $\Qh^h_j$ and its folding segments by $\sh^h_j$. We unfold $M_h$ into the plane: starting with a copy $T_0^h$ of $\Qh_0^h$, we attach congruent copies $T_j^h$, $j\in\Z$, one after another along the segments that correspond to $\sh^h_j$, always on the other side of the segment. Let $g_h$ be the isometry of the plane that takes $T_j^h$ to $T_{j+N}^h$ for all $j$. It preserves the orientation exactly if $m$ is even.
+
+As $h\to0$ the sides and diagonals of $\Qh_j^h$ tend to those of $Q_j$. So, with the right choice of $T_0^h$, each $T_j^h$ tends to the corresponding quadrilateral $T_j$ of the unfolded paper. By (0) the $T_j$ tile the strip $\Sigma=\R\times[-\half,\half]$ from left to right, and $g_h$ tends to $g_0(x,y)=(x+\lambda,(-1)^my)$.
+
+\subsection*{Step 2: a straight strip} Suppose that $m$ is odd. Then $g_h$ is a glide reflection for small $h$. Its axis $a_h$ tends to the $x$-axis on bounded sets, and its translation length $\lambda_h$ tends to $\lambda$. If $m$ is even, suppose for the moment that
+\begin{equation}\label{e:trans}
+g_h\text{ is a translation.}
+\end{equation}
+Then its vector tends to $(\lambda,0)$; let $\lambda_h$ be its length and $a_h$ the line through $0$ in its direction. In both cases fix a small $\delta>0$ and let $\Sigma_h$ be the closed strip of width $1-2\delta$ with centre line $a_h$. It is invariant under $g_h$. On a bounded region that contains more than one period, the jagged edges of $\bigcup T_j^h$ tend to the lines $y=\pm\half$. So for small $h$ the strip $\Sigma_h$ lies in the interior of $\bigcup T_j^h$ there, and the segments between consecutive $T_j^h$ cross it from edge to edge, one after another. By invariance this holds everywhere. Folding $\Sigma_h/g_h$ back into $M_h$ gives an embedded band of length $\lambda_h$ and width $1-2\delta$, which is bent sharply along the segments $\sh_j^h$.
+
+\subsection*{Step 3: rounding} Now $h$ is fixed. Let $\psi_j$ be the angle between $\Qh^h_j$ and $\Qh^h_{j+1}$ at $\sh^h_j$. Then $\psi_j>0$, since otherwise the two parts would overlap. If $\psi_j=\pi$, there is nothing to do. Let $0<\psi_j<\pi$. In a plane orthogonal to $\sh_j^h$ the two parts appear as two rays from a point $O$. Let $C_1$ be a smooth convex arc in the triangle spanned by $O$ and the points at distance $1$ on the rays, which joins these two points and has contact of infinite order with the rays there. Its length is $2-\kappa_j$ with $0<\kappa_j<2$. For $w>0$ let $C_w=wC_1$ (Figure~\ref{f:lemma}, left). We remove from $\Qh_j^h$ and $\Qh_{j+1}^h$ all points at distance less than $w$ from the line of $\sh_j^h$ and insert a piece $U_j$ of a cylinder: the part of the product of the line of $\sh_j^h$ with $C_w$ that lies over the removed strips in the direction of the bisector of the two rays. Let $S_w$ be the resulting surface.
+
+For small $w$ it is embedded. The segments $\sh^h_j$ are pairwise disjoint, because the sides of the parts on the edges of the paper are positive, so the $U_j$ are pairwise disjoint. Since $N\ge4$, a part $\Qh_i^h$ with $i\ne j,j+1$ is not consecutive to at least one of $\Qh_j^h$ and $\Qh_{j+1}^h$, so it has a positive distance from $\sh_j^h$ and does not meet $U_j$. The trimmed parts $j$ and $j+1$ meet $U_j$ only along its two straight sides, and they do not meet each other.
+
+Unfold $S_w$. Compared with $\bigcup T_j^h$, at each segment a strip of width $2w$ has been replaced by one of width $(2-\kappa_j)w$. So all later parts are shifted by $\kappa_jw$ orthogonally to the segment and are not turned. The new holonomy differs from $g_h$ by a translation of length $O(w)$. It is again a glide reflection or, under \eqref{e:trans}, a translation, whose axis and translation length tend to $a_h$ and $\lambda_h$ as $w\to0$. As in Step~2, for small $w$ the strip of width $1-4\delta$ around the new axis lies in the interior of the unfolded surface; it avoids the ends of the segments, near which the edge is jagged. The unfolded surface is mapped to $S_w$ by an isometric map which is smooth in the interior, because of the contact of infinite order. The image $B$ of the straight strip is a smooth band. Its aspect ratio tends to $\lambda$ if first $w\to0$, then $h\to0$, then $\delta\to0$.
+
+\subsection*{Step 4: topology} In the plane orthogonal to $\sh_j^h$ take coordinates $(a,b)$ with the $b$-axis along the bisector of the angle. The corner and the arc $C_w$ are graphs of functions of $a$ that agree for $|a|\ge w\sin(\psi_j/2)$. Moving points parallel to the $b$-axis, by an amount that is multiplied by a cut-off function of $b$ and of the third coordinate, we get a homeomorphism of $\R^3$ that takes $U_j$ to the union of the two strips that were removed. For small $w$ its support meets no other part, and it does not move the trimmed parts. The composition of these homeomorphisms is isotopic to the identity and takes $S_w$ to $M_h$ and $\partial S_w$ to $\partial M_h$. Let $K'\subset S_w$ be the preimage of the core of $M_h$.
+
+The centre line $K_B$ and $K'$ are simple closed curves in the interior of $S_w$. Both cross each of the disjoint segments in $S_w$ that correspond to the $\sh_j^h$ exactly once, in the same order. Sliding the crossing points along these segments and then using that two arcs in a disk with the same ends on its boundary are isotopic, we find an isotopy from $K'$ to $K_B$ in the interior of $S_w$. It extends to an isotopy of $\R^3$ that is fixed near $\partial S_w$. Hence $(\R^3,K_B)\cong(\R^3,K_M)$, and $K_B$ has the same linking numbers with the components of $\partial S_w$ as $K_M$ with those of $\partial M$. In the complement of $K_B$ in $S_w$ each component of $\partial B$ is homologous to the corresponding component of $\partial S_w$. This gives the statement about linking numbers. If $K_M$ is unknotted, then the complement of the smooth knot $K_B$ has fundamental group $\Z$, and $K_B$ is unknotted by Dehn's lemma. For odd $m$ the proof of Lemma~\ref{l:smooth} is complete.
+
+\subsection*{Step 5: the holonomy of an annulus} Let $m$ be even. The isometry $g_h$ preserves the orientation, but it may turn the plane by a small angle $\alpha(h)$, and then there is no straight strip. We now arrange \eqref{e:trans}. Identify the plane with $\mathbf C$. For $a\in\mathbf C$ and a unit vector $e$ let
+\[\omega(a,e)=\langle a,e\rangle\langle a,ie\rangle=-\half\operatorname{Im}(\bar a^2e^2).\]
+Let $a_j$ be the gradient of $f_j$, let $e_j$ be a unit vector along $s_j$, and let $\sigma_j=(-1)^i$ if $Q_j\subset P_i$. The projection $\Qh_j^h\to Q_j$ pulls the metric of the plane back so that $\Qh^h_j$ becomes $Q_j$ with the metric $I+h^2a_ja_j^{T}$. The square root of this matrix is $I+\half h^2a_ja_j^T+O(h^4)$. It turns the direction $e$ by the angle $\half h^2\omega(a_j,e)+O(h^4)$. Let $u_j$ be the linear part of the isometry $Q_j\to T_j$. The linear part of the map $Q_j\to T_j^h$ is $r_{\varphi_j}\circ u_j\circ(I+h^2a_ja_j^T)^{1/2}$, where $r_\varphi$ is the rotation by $\varphi$; this defines a small angle $\varphi_j$, and $\alpha(h)=\varphi_N-\varphi_0$. Comparing the directions of the common side of $T_j^h$ and $T_{j+1}^h$ we get
+\[\varphi_{j+1}+\sigma_{j+1}\half h^2\omega(a_{j+1},e_j)=\varphi_j+\sigma_j\half h^2\omega(a_j,e_j)+O(h^4),\]
+since $u_j$ preserves the orientation if $\sigma_j=1$ and reverses it if $\sigma_j=-1$. Summing over one period,
+\begin{equation}\label{e:alpha}
+\alpha(h)=\half h^2A+O(h^4),\qquad A=\sum_{j}\sigma_j\bigl(\omega(a_j,e_j)-\omega(a_j,e_{j-1})\bigr).
+\end{equation}
+
+Now replace all $f_j$ by $f_j+\langle g,\cdot\rangle$ with the same $g\in\mathbf C$. This is a shear of $\R^3$, so $M$ stays embedded with the same topology. All $a_j$ become $a_j+g$, and $A$ becomes a quadratic polynomial $A(g)$. The terms of its quadratic part cancel at the cuts. At the crease $c_i$ the signs of the two sides are opposite, so the quadratic part is
+\[2\sum_i(-1)^i\omega(g,e_{c_i})=-\operatorname{Im}(\bar g^2S),\qquad S=\sum_{i=0}^{m-1}(-1)^id_id_{i+1}.\]
+Here we used that $e_{c_i}$ is orthogonal to $d_i-d_{i+1}$, and that $(d-d')^2/|d-d'|^2=-dd'$ for unit complex numbers $d\ne d'$.
+
+Suppose $S\ne0$. Then $-\operatorname{Im}(\bar g^2S)$ takes both signs, and there are $g_\pm$ with $A(g_-)<0<A(g_+)$. The error in \eqref{e:alpha} is uniform for $g$ on the segment from $g_-$ to $g_+$. So for every small $h$ the angle $\alpha(h)$ has different signs at its ends, and it vanishes for some $g=g(h)$ on the segment. For this $g(h)$ the isometry $g_h$ is a translation. The statements in Steps 1 and 2 hold uniformly for $g$ on the segment, and Steps 3 and 4 are done for one fixed $h$ and $g(h)$.
+
+\subsection*{Step 6: the case \texorpdfstring{$S=0$}{S=0}} We change the folding a little. Suppose first that $d_{i+1}\ne d_{i-1}$ for some $i$. In $S$ the vector $d_i$ occurs only in $(-1)^id_i(d_{i+1}-d_{i-1})$. Hence an arbitrarily small change of $d_i$ makes $S\ne0$. The $d_i$ are not all parallel, since otherwise $d_{i+1}=-d_i$, and hence $d_{i+1}=d_{i-1}$, for all $i$. So we can restore $\sum L_id_i=0$ by a small change of two lengths $L_p,L_q$ with $d_p,d_q$ not parallel. If $d_{i+1}=d_{i-1}$ for all $i$, then the $d_i$ alternate between two values. By $\sum L_id_i=0$ these are opposite, say $d_i=(-1)^i$. We replace $d_0$ by $e^{\mathrm i\alpha}$ and $d_1$ by $-e^{\mathrm i\beta}$ with small $\alpha,\beta\ne0$ and $L_0\sin\alpha=L_1\sin\beta$, and we restore $\sum L_id_i=0$ by a small change of $L_2$. Now $S=-(e^{\mathrm i\alpha}-1)(e^{\mathrm i\beta}-1)\ne0$. In both cases we keep the coordinates of the ends of the cuts in their pieces.
+
+It remains to change the $f_j$. Let $\ell^*_j$ be an affine function with gradient of length $1$ that vanishes on $s_j$. Then $f_{j+1}-f_j=\mu_j\ell_j^*$ with $\sum_j\mu_j\ell_j^*=0$, and conversely every solution $(\mu_j)$ of this equation, together with $f_0$, gives a polygonal band. Suppose that the $\ell_j^*$ span the three-dimensional space of affine functions. Then the linear map $(\mu_j)\mapsto\sum\mu_j\ell_j^*$ is onto, and it stays onto after a small change of the $\ell_j^*$. So the changed equation has a solution close to the old one, and we get functions close to the old $f_j$. If the $\ell_j^*$ do not span, then the lines of all $s_j$ pass through one point or are parallel. In this case we first add a cut whose line does not have this property, without changing the band.
+
+The new band is embedded if the change was small. Indeed, parts that are not consecutive keep a positive distance. Two consecutive parts are convex and lie in two half-planes bounded by the line of their common side; they meet only in this side as long as the angle between the half-planes is positive. By the last remark of Section~\ref{s:poly} the topology does not change, and the length $\lambda$ changes as little as we like. This proves Lemma~\ref{l:smooth}.\qed
+
+\begin{remark}
+The shear in Step 5 alone is not always enough. The bands of Section~\ref{s:eight} have a fourfold symmetry which forces $S=0$ and $A(g)=A(0)$, and there $A(0)\neq0$.
+\end{remark}
+
+\begin{corollary}\label{c:bound}
+If there is an embedded polygonal band with $n$ half-twists and unknotted core over a flat folding of length $\lambda$, then $\lambda_n\le\lambda$.
+\end{corollary}
+
+\section{Eight half-twists}\label{s:eight}
+
+Let $0<t<1$. All lengths are equal, and the folding has a fourfold symmetry (Figure~\ref{f:eight}). Let $m=8$,
+\[d_0=(1,0),\quad d_1=\Bigl(\frac{2t}{1+t^2},\frac{1-t^2}{1+t^2}\Bigr),\quad d_{i+2}=\varrho(d_i),\quad \varrho(x,y)=(y,-x),\qquad L_i=\frac{1+t^2}{2(1-t)}+t .\]
+Then $\sum L_id_i=0$. Put $k=\frac{1+t}{2(1-t)}$. In the coordinates $(x,y)$ of piece $i$, with $V_i$ as origin, the start crease of a piece with odd $i$ joins the points $(k,-\half)$ and $(-k,\half)$, and the end crease joins $(L_i+\frac t2,-\half)$ and $(L_i-\frac t2,\half)$. The sides of the piece on the edges of the paper have the lengths $t$ and $\frac{1+t}{1-t}$. We cut every piece with odd $i$ twice, along the segments
+\[\bigl(k+\tfrac t4,-\half\bigr)\ \text{to}\ \bigl(-k+\tfrac t4,\half\bigr)\qquad\text{and}\qquad\bigl(k+\tfrac t2,-\half\bigr)\ \text{to}\ \bigl(L_i-\tfrac{5t}2,\half\bigr).\]
+Pieces with even $i$ are not cut. This gives $N=16$ parts, four for each quarter turn. The folding is symmetric under the rotation by $-90^\circ$ about the point $c$ with $V_{i+2}-c=\varrho(V_i-c)$. We take $c$ as origin and define
+\[f_0(x,y)=-\bigl(\half-2t\bigr)x-\bigl(\tfrac32+4t\bigr)y,\qquad f_{j+4}=f_j\circ\varrho^{-1},\qquad f_3=f_4-\tfrac1t\,\langle n,\cdot-p\rangle,\]
+where $p$ and $q$ are the ends of the crease $c_1$ on the right and on the left edge of piece $1$ and $n$ is $q-p$ turned by $+90^\circ$. The functions $f_1$ and $f_2$ are determined by $f_{j+1}-f_j=\mu_j\ell^*_j$ for $j=0,1,2$, because the lines of $s_0,s_1,s_2$ are neither concurrent nor all parallel.
+
+\begin{proposition}\label{p:eight}
+For $0<t\le\frac1{200}$ this is an embedded polygonal band with unknotted core. The core has the same linking number $\pm4$ with both boundary curves. The length is
+\[\lambda(t)=\frac{4(1+2t-t^2)}{1-t}=4+12t+O(t^2).\]
+\end{proposition}
+\begin{proof}
+All coordinates are rational functions of $t$. By the symmetry it is enough to consider $54$ pairs of parts. For each of the $5$ consecutive pairs the program exhibits a plane through the common side that separates the two parts otherwise. For each of the other $49$ pairs it exhibits a plane that separates them strictly. The coefficients of the planes are rational functions of $t$, and the required inequalities at the vertices say that certain polynomials with rational coefficients are positive on $(0,\frac1{200}]$. This is checked with Sturm sequences. Since the band stays embedded, the topology does not depend on $t$. For $t=\frac1{1000}$ the linking numbers and a sequence of $13$ triangle moves that reduces the core to a triangle are computed exactly.
+\end{proof}
+
+With Corollary~\ref{c:bound} and $t\to0$ we get $\lambda_8\le4$. In the limit the strip has four orthogonal and four diagonal creases, all folded in the same direction, and it covers the unit square four times. On both sides one sees four triangular flaps, each lying over the next in a circle, like the closed flaps of a cardboard box. No global order of the layers exists.
+
+\begin{figure}[t]
+\includegraphics[width=.82\textwidth]{fig3_eight}
+\caption{Eight half-twists, here with $t=\frac1{15}$. Top: the strip with its creases (solid) and cuts (dotted). Bottom: the folding from above and from below, and the polygonal band in space with exaggerated heights. For $t\to0$ the hole in the middle closes and the outline becomes the unit square.}\label{f:eight}
+\end{figure}
+
+\section{Ten half-twists}\label{s:ten}
+
+Here the layers have a global order, and Lemma~\ref{l:layers} applies. Let $m=12$. For small $t>0$ let $d_i$ be the unit vector at the angle $45^\circ\cdot a_i+2\arctan(w_it/2)$, and let $L_i=L_i(0)+e_it$ for $i\ge2$. The lengths $L_0$ and $L_1$ are determined by $\sum L_id_i=0$. The data are in Table~\ref{t:ten}. The layers from top to bottom are
+\[3,5,11,9,7,6,4,2,8,10,0,1 .\]
+
+\begin{table}[ht]
+\caption{Ten half-twists. Here $A=\frac{\sqrt2}2$, $B=1-\frac{\sqrt2}2$, $C=\frac{\sqrt2-1}2$.}\label{t:ten}
+\input{tables/ten}
+\end{table}
+
+\begin{proposition}\label{p:ten}
+For all sufficiently small $t>0$ this folding satisfies \textup{(0)} and \textup{(a)}. The resulting polygonal band has an unknotted core and ten half-twists, and
+\[\lambda(t)=2+2\sqrt2+\frac{43-9\sqrt2}2\,t+O(t^2).\]
+\end{proposition}
+\begin{proof}
+All quantities are power series in $t$ with coefficients in $\mathbf Q(\sqrt2)$. For each of the $46$ pairs $(c_i,P_q)$ in (a) the program exhibits a separating direction whose coordinates are such series. Every condition is a strict inequality, and it holds for small $t>0$ because the first nonzero coefficient of the corresponding series is positive. The program computes finitely many coefficients exactly. As the ramps of Lemma~\ref{l:layers} become narrower, the core and the two boundary curves tend to polygons with a vertical edge at every crease. By the argument in the proof of that lemma these limit polygons are still simple and disjoint, so they have the same link type. We may also move the vertices of the core inside the creases, together with the vertical edges; the core then stays in the embedded limit surface, away from its boundary. In a generic projection, again with power series, the core has linking number $5$ with each of the two boundary curves, up to a common sign. It is reduced to a triangle by $21$ triangle moves, whose conditions are checked in the same way.
+\end{proof}
+
+By Corollary~\ref{c:bound} we get $\lambda_{10}\le2+2\sqrt2$.
+
+\section{The other bands}\label{s:rest}
+
+We write a unit vector as $(\pm\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2})$ with rational $t$ and mark the minus sign by a bar over $t$. Table~\ref{t:exact} gives the foldings with $3$, $4$, $5$ and $6$ half-twists. Their layers have a global order. We use the ramps of Lemma~\ref{l:layers} with cuts whose end points are shifted by $10^{-5}$ along the strip against those of the crease.
+
+\begin{table}[ht]
+\caption{The foldings with $3$ to $6$ half-twists. The two lengths marked $*$ are determined by $\sum L_id_i=0$.}\label{t:exact}
+\small\renewcommand{\arraystretch}{1.12}
+\input{tables/exact}
+\end{table}
+
+For $7$, $9$ and $11$ half-twists the layers go around in circles, and we need tilted parts. Table~\ref{t:rounded} shows the shapes. The exact fractions, the positions of the cuts and the heights at the ends of all creases and cuts are too long to print. They are in the file \texttt{polybands.json}, together with the data of the other bands. For every band the file lists the $t_i$ with a mark for the bar and the $L_i$; for every piece the coordinates $x$ of the right and the left ends of its cuts; and for every cut and crease, in the order along the strip, the heights at its right and its left end, as seen from the piece that contains the cut or ends at the crease. The list \texttt{moves} gives the triangle moves for the core. The program \texttt{verify\_bands.py} describes the format in detail. The SHA-256 hash of the file is
+\begin{center}\texttt{\small\input{tables/hash}}\end{center}
+
+\begin{table}[ht]
+\caption{The foldings with $7$, $9$ and $11$ half-twists, rounded: directions $d_i$ in degrees, lengths $L_i$, numbers of cuts.}\label{t:rounded}
+\footnotesize\setlength{\tabcolsep}{2.7pt}
+\input{tables/rounded}
+\end{table}
+
+\begin{proposition}\label{p:rest}
+Each row of Table~\ref{t:checks} belongs to an embedded polygonal band over a flat folding of length $\lambda$ with unknotted core and $n$ half-twists.
+\end{proposition}
+\begin{proof}
+All coordinates are rational. The program \texttt{verify\_bands.py} checks in exact arithmetic that the polygon closes, that the parts are flat quadrilaterals that tile the strip, that \eqref{e:emb} holds, by exhibiting a separating plane for every pair of parts, and that the linking numbers in two generic projections are $\pm n$ or $\pm n/2$. It reduces the core to a triangle by triangle moves: a vertex of a polygon in space may be removed if the triangle that it spans with its two neighbours meets the rest of the polygon only in these neighbours. The same statements are proved in Lean (Section~\ref{s:check}).
+\end{proof}
+
+\begin{table}[ht]
+\caption{The nine polygonal bands: numbers of creases, of parts, of pairs of parts that are separated by a plane, and of triangle moves. The rows for $n=8$ and $n=10$ are single members near the families above.}\label{t:checks}
+\input{tables/checks}
+\end{table}
+
+With Corollary~\ref{c:bound} this proves the remaining bounds of Theorem~\ref{t:main}. The corollary after the theorem follows, since $5.1860^2<27$.\qed
+
+\section{Numerical observations}\label{s:num}
+
+Nothing in this section is used in the proofs.
+
+\emph{The search.} The foldings were found by simulated annealing over closed polygons, about $22\,000$ runs with $3$ to $13$ creases, followed by a descent that keeps only local conditions on the layers, and by jumps between local minima. The heights of the tilted parts were found by linear programming. For $n\ge7$ we also listed the foldings of length at most $6$ in which all pieces are triangles and the angles between creases and strip are multiples of $180^\circ/N$, for $4\le N\le10$ with $7$ to $12$ creases and for some larger $N$ with fewer. In this list no band with $8$ or $10$ half-twists and unknotted core is shorter than $4$ or $2+2\sqrt2$.
+
+\emph{Knotted cores.} There is a folding of length $2+2\sqrt2$ with only $8$ creases that has $10$ half-twists by the count of signs. Its core is a trefoil. So it is not one of our bands, and a search has to test this.
+
+\emph{More creases.} For $n=3,4,5,6,9,11$ our shortest foldings contain a few narrow pleats with nearly parallel creases. In our search every two further creases made the band a little shorter: for $n=3$ we found $2.9253$, $2.8575$, $2.8352$ and $2.8219$ with $5$, $7$, $9$ and $11$ creases. So we expect that for these $n$ no folding with finitely many creases is optimal. For $n=8$ additional pleats did not help.
+
+\emph{Twelve half-twists.} We found nothing below the known bound $5.38$; our shortest limit folding has length $6$.
+
+\section{Questions}
+
+Is $\lambda_8=4$? Is $\lambda_{10}=2+2\sqrt2$? In our table the bands with $6$, $8$ and $10$ half-twists are shorter than those with $5$, $7$ and $9$. Is $\lambda_{n+1}<\lambda_n$ for $n=5,7,9$? What is the limit of the pleated foldings? A folding whose layers go around in circles must satisfy (a) for every crease, with the obvious meaning of ``between'', and no three pieces with a common point may lie over each other in a circle. Is there always an embedded polygonal band over such a folding?
+
+\section{How to check this paper, and how it was made}\label{s:check}
+
+All programs and data are public: \begin{center}\repository, folder \texttt{more-twists}\end{center} The programs \texttt{verify\_bands.py} (Table~\ref{t:checks}) and \texttt{families.py} (Propositions~\ref{p:eight} and~\ref{p:ten}, for all sufficiently small $t$) need only Python and its standard library. They use exact numbers in every decision, reject deliberately broken examples, and run in about a minute. The interval $(0,\frac1{200}]$ in Proposition~\ref{p:eight} is checked by \texttt{eight\_family\_sturm.py}, which uses the computer algebra system SymPy. For Theorem~\ref{t:main} the statement for small $t$ is enough.
+
+The finite part is also formalised in Lean~4, without additional axioms and without \texttt{sorry}. For the nine bands of Table~\ref{t:checks} the Lean files prove that the polygon closes, that the parts are flat quadrilaterals with positive sides on the edges of the strip, condition \eqref{e:emb} for all rational points of the parts (this is enough, because polygons with rational vertices that meet have a common rational point, and their intersection is spanned by such points), the crossing sums of core and boundary, the reduction of the core to a triangle, and the bounds in the last column. For $n=8$ and $n=10$ this gives $4.0121$ and $4.8300$. The limits $4$ and $2+2\sqrt2$, Lemma~\ref{l:smooth} and the topological facts it relies on are proved in this paper, not in Lean.
+
+\subsection*{Use of AI} The search programs, the exact checks, the Lean files, the proofs, the figures and the text were produced with Claude (Anthropic, model Opus~5.6). A separate instance of the same model acted as a hostile referee in two rounds. It read the text and the data file and wrote its own checks; in the second round it read the corrected passages and the program \texttt{families.py}. It did not read the other programs or the Lean files. It found no serious error; its remarks, among them a wrong detail in Step~4 of the smoothing lemma and an incomplete count of half-twists for $n=10$, have been taken into account. After the second round only a few words were changed.
+The author posed the problem, set the rules for the verification and takes responsibility for the paper. The author declares an understanding of some parts of it, not of all. No human expert has checked the paper so far.
+
+\subsection*{Acknowledgement} This work continues that of Brienne Brown, Elizabeth Denne, Aidan Hennessey, Timi Patterson and Richard Schwartz, who asked the questions and built the examples from which we started.
+
+\begin{thebibliography}{MS}
+\bibitem[BS]{BS} B.~E. Brown and R.~E. Schwartz, \emph{The crisscross and the cup: Two short 3-twist paper Moebius bands}, \href{https://arxiv.org/abs/2310.10000}{arXiv:2310.10000}.
+\bibitem[DP]{DP} E.~Denne and T.~Patterson, \emph{Bounded ribbonlength for knot families and multi-twist M\"obius bands}, \href{https://arxiv.org/abs/2509.18370v2}{arXiv:2509.18370v2}.
+\bibitem[H]{H} A.~Hennessey, \emph{Constructing many-twist M\"obius bands with small aspect ratios}, C.~R. Math. Acad. Sci. Paris \textbf{362} (2024), 1837--1845, \href{https://doi.org/10.5802/crmath.690}{doi:10.5802/crmath.690}.
+\bibitem[MS]{MS} N.~Montgomery and R.~E. Schwartz, \emph{The optimal twisted paper cylinder}, \href{https://arxiv.org/abs/2309.14033}{arXiv:2309.14033}.
+\bibitem[S]{S} R.~E. Schwartz, \emph{The optimal paper Moebius band}, Ann. of Math. (2) \textbf{201} (2025), no.~1, 291--305, \href{https://arxiv.org/abs/2308.12641}{arXiv:2308.12641}.
+\bibitem[Y]{Y} M.~Yaromych, \emph{Short paper Moebius bands with three, five and seven half-twists}, 2026, \href{https://hexagonmath.org/2612.08299v1}{hexagon:2612.08299v1}.
+\end{thebibliography}
+\end{document}
