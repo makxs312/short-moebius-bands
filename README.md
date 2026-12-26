@@ -2,6 +2,8 @@
 
 Data, exact checks, Lean proofs, figures and paper templates for the article [paper/paper.pdf](paper/paper.pdf) by Maksym Yaromych (Yaromych Discovery Lab, [ORCID 0009-0005-3299-6695](https://orcid.org/0009-0005-3299-6695)).
 
+Українською: [переклад статті](docs/paper_uk.pdf) і [пояснення для тих, хто не математик](docs/explanation_uk.pdf).
+
 ![The strips with their fold lines, and the folded bands](figures/fig1_strips.png)
 
 Take a strip of paper of width 1, give it *n* half-twists and join the ends. The paper may bend, but not stretch. How short can the strip be?
@@ -47,7 +49,7 @@ Print a template at 100% on A4: [3](templates/template_3_half_twists.pdf), [5](t
 | `scripts/` | programs that draw the figures, the templates and the viewer |
 | `search/` | the search program, the local descent, the path from the crisscross |
 | `review/` | report and scripts of an AI referee |
-| `docs/` | long proof and one-page summary in Ukrainian |
+| `docs/` | in Ukrainian: translation of the article, explanation for non-mathematicians, long proof, one-page summary |
 
 `bands.json` has the foldings of Sections 4 and 5, `bands_short.json` those of Section 6, `bands_paper.json` those of the templates, `bands_original.json` the first ones that the search found, `bands_control.json` a known band with 2 half-twists. `verify.py`, `paper/check_tables.py`, `lean/make_lean.py`, `search/check_path.py` and the exact scripts of the referee need only the standard library. The other programs need `numpy`, `scipy`, `matplotlib` or `sympy`, and `search/band_search.cpp` a C++ compiler.
 

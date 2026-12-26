@@ -118,8 +118,8 @@ def save(fig, name):
 def legend(ax, x, y, dx, leg, fs=8.5):
     for k, (c, ls, t) in enumerate(((VALLEY, (0, (4, 2)), leg[0]), (MOUNT, '-', leg[1]), ('#555', (0, (1, 1.5)), leg[2]))):
         ax.plot([x+dx[k], x+dx[k]+.35], [y, y], color=c, ls=ls, lw=1.4); ax.text(x+dx[k]+.42, y, t, va='center', fontsize=fs)
-EN = dict(ht='{} half-twists', fo='{} half-twists, folded', i={'THREE': 'instead of 3', 'FIVE': 'instead of 5', 'SEVEN': 'instead of 3√3 ≈ 5.196'}, leg=('valley fold', 'mountain fold', 'shortest published or conjectured'), e1='on the band: {} segments', e2='after {} triangle moves: {} segments')
-UK = dict(ht='{} півобертів', fo='складена, {} півобертів', i={'THREE': 'замість 3', 'FIVE': 'замість 5', 'SEVEN': 'замість 3√3 ≈ 5,196'}, leg=('згин на себе', 'згин від себе', 'найкоротша досі'), e1='на стрічці: {} відрізків', e2='після {} рухів: {} відрізків')
+EN = dict(ht='{} half-twists', fo='{} half-twists, folded', i={'THREE': 'instead of 3', 'FIVE': 'instead of 5', 'SEVEN': 'instead of 3√3 ≈ 5.196'}, leg=('valley fold', 'mountain fold', 'shortest published or conjectured'), e1='on the band: {} segments', e2='after {} triangle moves: {} segments', ab=('from above', 'from below'), l=('piece $i$', 'piece $i+1$', 'crease', 'length $w_i$', 'a rounded crease, side view', 'the paper with a rectangle inserted at every crease, and the strip that is kept'))
+UK = dict(ht='{} півобертів', fo='складена, {} півобертів', i={'THREE': 'замість 3', 'FIVE': 'замість 5', 'SEVEN': 'замість 3√3 ≈ 5,196'}, leg=('згин на себе', 'згин від себе', 'найкоротша досі'), e1='на стрічці: {} відрізків', e2='після {} рухів: {} відрізків', ab=('згори', 'знизу'), l=('шматок $i$', 'шматок $i+1$', 'згин', 'довжина $w_i$', 'заокруглений згин збоку', 'папір із прямокутником на кожному згині та смужка, яку лишаємо'))
 def figures(T=EN, suf=''):
     B = {k: load('bands.json', k) for k in NAMES}; w3 = lambda s: s.replace('3 півобертів', '3 півоберти')
     # 1. strips and folded bands
@@ -132,14 +132,13 @@ def figures(T=EN, suf=''):
     for r, k in enumerate(NAMES):
         a = fig.add_axes([.03+.33*r, .0, .28, .37]); folded(a, B[k], num=False); a.set_title(w3(T['fo'].format(B[k]['n'])), fontsize=9, pad=3)
     save(fig, 'fig1_strips'+suf)
-    # 2. from above and from below (article only)
-    for k in NAMES if T is EN else ():
-        fig, a = plt.subplots(1, 2, figsize=(6.0, 2.9)); folded(a[0], B[k]); folded(a[1], B[k], below=True); a[0].set_title('from above', fontsize=9); a[1].set_title('from below', fontsize=9); save(fig, f'fig2_folded_{k.lower()}')
+    # 2. from above and from below
+    for k in NAMES:
+        fig, a = plt.subplots(1, 2, figsize=(6.0, 2.9)); folded(a[0], B[k]); folded(a[1], B[k], below=True); a[0].set_title(T['ab'][0], fontsize=9); a[1].set_title(T['ab'][1], fontsize=9); save(fig, f'fig2_folded_{k.lower()}'+suf)
     # 3. layers pulled apart
-    if T is EN: fig, a = plt.subplots(1, 3, figsize=(6.8, 4.3), gridspec_kw=dict(width_ratios=(1, 1, 1)))
-    if T is EN:
-        for x, k in zip(a, NAMES): exploded(x, B[k], H=.52 if k == 'THREE' else .42 if k == 'FIVE' else .36, fs=8); x.set_title(f"{B[k]['n']} half-twists", fontsize=9)
-        save(fig, 'fig3_layers')
+    fig, a = plt.subplots(1, 3, figsize=(6.8, 4.3))
+    for x, k in zip(a, NAMES): exploded(x, B[k], H=.52 if k == 'THREE' else .42 if k == 'FIVE' else .36, fs=8); x.set_title(w3(T['ht'].format(B[k]['n'])), fontsize=9)
+    save(fig, 'fig3_layers'+suf)
     # 4. the boundary: on the band, and simplified by exact triangle moves
     import json, simplify_edge as se, verify as v
     E = json.load(open('figures/edge_three.json')); K = se.edge('THREE'); n0 = len(K)
@@ -147,22 +146,21 @@ def figures(T=EN, suf=''):
     G = np.array([[float(x) for x in p] for p in K])*[1, 1, E['H']] @ np.array(E['view']).T
     fig, a = plt.subplots(1, 2, figsize=(6.0, 3.1)); exploded(a[0], B['THREE'], H=.5, edge=True, num=False, alpha=.75); a[0].set_title(T['e1'].format(n0), fontsize=9)
     n = knot_diagram(a[1], G, (0, 0), gap=.06); a[1].set_title(T['e2'].format(len(E['moves']), len(K)), fontsize=9); assert n == 3; save(fig, 'fig4_edge'+suf)
-    if T is not EN: return
     # 5. for the lemma: profile of a fold and the unfolding with inserted rectangles
     u = np.linspace(0, 1, 2001); k = np.where((u > 0) & (u < 1), np.exp(-1/np.clip(u*(1-u), 1e-9, None)), 0); cum = lambda f: np.r_[0, np.cumsum((f[1:]+f[:-1])/2)]*(u[1]-u[0])
     th = cum(k); th *= math.pi/th[-1]; px, py = cum(np.cos(th)), cum(np.sin(th))
     fig = plt.figure(figsize=(6.6, 2.5)); ax = fig.add_axes([0, .05, .27, .85])
     ax.plot([-.75, 0], [0, 0], color=VALLEY, lw=2); ax.plot([-.75, 0], [py[-1]]*2, color=VALLEY, lw=2); ax.plot(px, py, color=MOUNT, lw=2); ax.plot([0, 0], [0, py[-1]], color='#555', ls=(0, (2, 1.5)), lw=1)
-    ax.text(-.4, -.035, 'piece $i$', ha='center', va='top', fontsize=8); ax.text(-.4, py[-1]+.03, 'piece $i+1$', ha='center', va='bottom', fontsize=8); ax.text(-.03, py[-1]/2, 'crease', ha='right', va='center', fontsize=8); ax.text(px.max()+.03, py[-1]/2, 'length $w_i$', va='center', fontsize=8)
-    ax.set_xlim(-.8, .85); ax.set_ylim(-.16, py[-1]+.16); ax.set_aspect('equal'); ax.axis('off'); ax.set_title('a rounded crease, side view', fontsize=9)
+    ax.text(-.4, -.035, T['l'][0], ha='center', va='top', fontsize=8); ax.text(-.4, py[-1]+.03, T['l'][1], ha='center', va='bottom', fontsize=8); ax.text(-.03, py[-1]/2, T['l'][2], ha='right', va='center', fontsize=8); ax.text(px.max()+.03, py[-1]/2, T['l'][3], va='center', fontsize=8)
+    ax.set_xlim(-.8, .85); ax.set_ylim(-.16, py[-1]+.16); ax.set_aspect('equal'); ax.axis('off'); ax.set_title(T['l'][4], fontsize=9)
     ax = fig.add_axes([.30, .05, .70, .85]); b = B['THREE']; m, lam = b['m'], b['lam']; w0 = .30; wd = [w0*abs(b['z'][(i+1) % m]-b['z'][i])/4 for i in range(m)]
     cr = [(b['strip'][-1][1]-lam, b['strip'][-1][0]-lam)] + b['strip']; t = np.zeros(2); W = sum(wd)
     for i in range(m):
-        (l0, h0), (l1, h1) = cr[i], cr[i+1]; T = np.array([[l0, -.5], [l1, -.5], [h1, .5], [h0, .5]]) + t; ax.add_patch(Polygon(T, closed=True, fc=FRONT, ec=INK, lw=.8)); x, y = pole(T); ax.text(x, y, str(i), ha='center', va='center', fontsize=8.5)
+        (l0, h0), (l1, h1) = cr[i], cr[i+1]; Tz = np.array([[l0, -.5], [l1, -.5], [h1, .5], [h0, .5]]) + t; ax.add_patch(Polygon(Tz, closed=True, fc=FRONT, ec=INK, lw=.8)); x, y = pole(Tz); ax.text(x, y, str(i), ha='center', va='center', fontsize=8.5)
         nu = np.array([1., -(h1-l1)]); nu /= np.hypot(*nu); R = np.array([[l1, -.5], [h1, .5]]) + t; t = t + wd[i]*nu; ax.add_patch(Polygon(np.vstack([R, (np.array([[h1, .5], [l1, -.5]]) + t)]), closed=True, fc='#e6b0a8', ec=INK, lw=.8))
     y0 = t[1]/2; q = .5 - max(abs(t[1]), .085); xs = np.array([-.05, lam + t[0] + .05])
     for s_ in (1, -1): ax.plot(xs, [y0 + s_*q]*2, color=VALLEY, lw=1.3, ls=(0, (4, 2)))
-    ax.autoscale_view(); ax.set_aspect('equal'); ax.axis('off'); ax.set_title('the paper with a rectangle inserted at every crease, and the strip that is kept', fontsize=9); save(fig, 'fig5_lemma')
+    ax.autoscale_view(); ax.set_aspect('equal'); ax.axis('off'); ax.set_title(T['l'][5], fontsize=9); save(fig, 'fig5_lemma'+suf)
 if __name__ == '__main__':
     if sys.argv[1] == 'fig': figures(); figures(UK, '_uk')
     else: import templates; templates.main()
