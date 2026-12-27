@@ -1,0 +1,16 @@
+name = "borromean_bands"
+defaultTargets = ["Folding", "Space", "Link", "Ten", "Family", "Stacks", "LinkControls"]
+[[lean_lib]]
+name = "Folding"
+[[lean_lib]]
+name = "Space"
+[[lean_lib]]
+name = "Link"
+[[lean_lib]]
+name = "Ten"
+[[lean_lib]]
+name = "Family"
+[[lean_lib]]
+name = "Stacks"
+[[lean_lib]]
+name = "LinkControls"
