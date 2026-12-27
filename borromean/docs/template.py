@@ -8,13 +8,13 @@ from draw import A, B, C, GREY, INK, LOW, SEQ, TOP
 
 W, T, TAB = 34., .08, 13.  # width of the strips in mm, slack in widths, glue tab in mm
 TXT = {'en': dict(name='template_A4', title='Borromean rings from three paper bands', print='Print on A4 at 100 % (no scaling). Strip width 34 mm. Printed side up at the start.', layer='layer', glue='glue', near='near you', far='far side', left='left', right='right',
-    legend=('fold towards you (printed sides meet)', 'fold away from you (plain sides meet)'), check='Check: cut any one band, and the other two fall apart.', side='Side view: the numbers are the heights, 0 is the bottom.',
-    steps=['1. Cut out the strips. Crease every line in the marked direction and open again.', '2. Lay layer 0 of the red strip on the table, printed side up. Put layer 1 of the yellow strip across it.', '3. Fold the red strip towards you: layer 2 covers layer 1.',
+    legend=('printed sides meet', 'plain sides meet'), check='Check: cut any one band, and the other two fall apart.', side='Side view: the numbers are the heights, 0 is the bottom.',
+    steps=['1. Cut out the strips. Crease every line as marked and open again.', '2. Lay layer 0 of the red strip on the table, printed side up. Put layer 1 of the yellow strip across it.', '3. Fold the red strip towards you: layer 2 covers layer 1.',
            '4. Fold it away again: layer 7. Tuck the rest under it: first layer 5 towards you,', '    then layer 3 away from you, below 5 and above 2. At the far side bring layer 8 over everything.', '5. Pass the free yellow end between 3 and 5 (layer 4) and glue the yellow ring. It holds layers 2 and 3.',
            '6. Blue strip: layer 6 goes between 5 and 7, layer 9 on top of 8. Glue the ring. It holds layers 7 and 8.', '7. Take the red tab at the end of layer 8 down at your side and glue it under layer 0.']),
        'uk': dict(name='shablon_A4', title='Кільця Борромео з трьох паперових стрічок', print='Друкувати на А4 у масштабі 100 %. Ширина стрічок 34 мм. На початку друкований бік угорі.', layer='шар', glue='клей', near='до тебе', far='від тебе', left='ліворуч', right='праворуч',
-    legend=('згин до себе (друковані боки разом)', 'згин від себе (чисті боки разом)'), check='Перевірка: розріж будь-яку одну стрічку, і дві інші розпадуться.', side='Вигляд збоку: числа означають висоту, 0 найнижчий.',
-    steps=['1. Виріж стрічки. Зігни кожну лінію в указаний бік і знову розправ.', '2. Поклади шар 0 червоної стрічки на стіл друкованим боком угору. Упоперек поклади шар 1 жовтої.', '3. Зігни червону стрічку до себе: шар 2 накриє шар 1.',
+    legend=('друковані боки разом', 'чисті боки разом'), check='Перевірка: розріж будь-яку одну стрічку, і дві інші розпадуться.', side='Вигляд збоку: числа означають висоту, 0 найнижчий.',
+    steps=['1. Виріж стрічки. Зігни кожну лінію так, як позначено, і знову розправ.', '2. Поклади шар 0 червоної стрічки на стіл друкованим боком угору. Упоперек поклади шар 1 жовтої.', '3. Зігни червону стрічку до себе: шар 2 накриє шар 1.',
            '4. Зігни її знову від себе: це шар 7. Решту підгорни під нього: спершу шар 5 до себе,', '    потім шар 3 від себе, нижче за 5 і вище за 2. З дальнього боку перекинь шар 8 поверх усього.', '5. Вільний кінець жовтої просунь між 3 і 5 (це шар 4) і склей кільце. Воно тримає шари 2 і 3.',
            '6. Синя стрічка: шар 6 між 5 і 7, шар 9 поверх 8. Склей кільце. Воно тримає шари 7 і 8.', '7. Клапан на кінці шару 8 опусти зі свого боку вниз і приклей під шар 0.'])}
 

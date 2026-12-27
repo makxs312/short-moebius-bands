@@ -2,7 +2,7 @@
 
 Data, exact checks, Lean proofs and figures for the article [paper/paper.pdf](paper/paper.pdf) by Maksym Yaromych (Yaromych Discovery Lab, [ORCID 0009-0005-3299-6695](https://orcid.org/0009-0005-3299-6695)). It continues [more-twists/](../more-twists/).
 
-Українською: [пояснення для тих, хто не математик](docs/explanation_uk.pdf) і [аркуш A4, щоб скласти модель](docs/shablon_A4.pdf).
+Українською: [переклад статті](docs/paper_uk.pdf), [пояснення для тих, хто не математик](docs/explanation_uk.pdf) і [аркуш A4, щоб скласти модель](docs/shablon_A4.pdf).
 
 ![The folding from two sides](paper/figures/fig1_sections.png)
 
@@ -38,7 +38,7 @@ cd lean && lake build
 | Path | Content |
 |---|---|
 | `paper/` | the article and the program that draws its figures |
-| `docs/` | in Ukrainian: explanation; templates to fold in English and Ukrainian (`template.py`) |
+| `docs/` | in Ukrainian: translation of the paper (compared with the original by `check_translation.py`) and an explanation for everyone (pictures: `pictures_uk.py`); templates to fold in English and Ukrainian (`template.py`) |
 | `links/` | polygonal bands with exact coordinates and triangle moves: 10 + 28t (`borromean_10_square`, the one of the article), a second folding 10 + 64t, the first construction 12 + 22t |
 | `family.py`, `verify_link.py`, `verify_moves.py`, `controls.py` | the exact checks |
 | `lean/` | the same in Lean 4 |
