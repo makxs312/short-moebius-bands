@@ -1,0 +1,4 @@
+name = "tube_lemma"
+defaultTargets = ["TubeLemma"]
+[[lean_lib]]
+name = "TubeLemma"

@@ -1,0 +1,346 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=2.4cm,vmargin=2cm]{geometry}
+\usepackage{booktabs,graphicx}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Rib}{\operatorname{Rib}}
+\newcommand{\Cr}{\operatorname{Cr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\inn}{\operatorname{int}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+
+\title{Bridge number bounds ribbonlength from below}
+\author{Maksym Yaromych}
+\address{Yaromych Discovery Lab}
+\urladdr{https://orcid.org/0009-0005-3299-6695}
+\subjclass[2020]{Primary 57K10; Secondary 49Q10, 53A05}
+\keywords{ribbonlength, folded ribbon knot, bridge number, crossing number, developable surface, paper band}
+\date{28 December 2026}
+
+\begin{document}
+\begin{abstract}
+A strip of paper of width $1$ and length $\ell$ is closed to a band whose centre line is a knot $K$. We prove that the bridge number satisfies $b(K)\le 4.4\,\ell+1$, both for smooth embedded paper bands and for ribbons folded flat in the plane. So the folded ribbonlength obeys $\Rib(K)\ge(b(K)-1)/4.4$. As far as we know this is the first lower bound for ribbonlength by a knot invariant that is unbounded. It answers a question of Denne and Patterson: for the torus knots $T(q+1,q)$ up to constant factors the ribbonlength grows like the square root of the crossing number. For connected sums of trefoils it grows linearly, so the exponent in the known linear upper bound is optimal. The proof chooses a random direction and a lazy curve in the band, which changes between up and down only when it is forced to.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How much paper is needed to tie a given knot? A \emph{smooth band} of length $\ell$ and width $1$ is the image of a $C^\infty$ isometric embedding into $\R^3$ of the strip $[0,\ell]\times[-\half,\half]$, where $(0,t)$ is identified with $(\ell,t)$ (an annulus) or with $(\ell,-t)$ (a Moebius band). Its \emph{core} is the image of $t=0$. A \emph{folded ribbon} is such a strip folded flat into the plane, with finitely many folds and a consistent order of the layers; the precise definition is in Section~\ref{s:folded}. The \emph{folded ribbonlength} $\Rib(K)$ of a knot or link is the infimum of the total lengths of all folded ribbons of width $1$ with core of type $K$ \cite{Ka,D,DP}.
+
+The \emph{bridge number} $b(L)$ of a link $L$ is the least number of local maxima of the height function on a curve of type $L$.
+
+\begin{theorem}\label{t:main}
+Let $L$ be a link with $m$ components.
+\begin{itemize}
+\item[(a)] If $L$ consists of the cores of $m$ pairwise disjoint smooth bands of width $1$ and total length $\ell$, then $b(L)\le4.4\,\ell+m$.
+\item[(b)] If $L$ is the link of a folded ribbon link of width $1$ and total length $\ell$, then $b(L)\le4.4\,\ell+m$. So $\Rib(L)\ge(b(L)-m)/4.4$.
+\end{itemize}
+\end{theorem}
+
+The constant is not optimal. What matters is that there is one: a knot of large bridge number cannot be tied in a short strip, however cleverly it is folded. The crossing number cannot play this role, because $\Rib(T(2,q))\le8\sqrt3$ for all odd $q\ge3$ \cite{DP}. These knots have bridge number $2$.
+
+\begin{corollary}\label{c:torus}
+For $q\ge2$ let $K_q$ be the torus knot $T(q+1,q)$. Then
+\[
+\tfrac1{7.63}\,\Cr(K_q)^{1/2}\;\le\;\frac{q-1}{4.4}\;\le\;\Rib(K_q)\;\le\;2q+2\;\le\;3.47\,\Cr(K_q)^{1/2}.
+\]
+\end{corollary}
+
+Denne and Patterson \cite[Open Question~30]{DP} asked for an infinite family of knots for which an inequality $c\Cr(K)^\alpha\le\Rib(K)$ holds with some $\alpha>0$, and whether $\alpha=\half$ is possible. The knots $K_q$ answer both parts: the inequality holds with $\alpha=\half$, and by the upper bound, which is due to Denne, Haden, Larsen and Meehan \cite{DHLM}, with no larger exponent. They had already noted that these knots would show a lower bound with the exponent $\half$ to be best possible.
+
+\begin{corollary}\label{c:sum}
+Let $S_n$ be the connected sum of $n$ right-handed trefoils. Then $\Cr(S_n)/13.2\le\Rib(S_n)\le2\Cr(S_n)$.
+\end{corollary}
+
+Kim, No and Yoo \cite{KNY} proved $\Rib(L)\le2.5\Cr(L)+1$ for all links, and Yoo \cite{Y2} proved $\Rib(L)\le2\Cr(L)$ for non-split nontrivial links. By Corollary~\ref{c:sum} the exponent $1$ in these bounds cannot be lowered.
+
+\begin{corollary}\label{c:pretzel}
+Let $P$ be a pretzel link $P(p_1,\dots,p_n)$ with $n\ge3$, all $|p_i|\ge2$ and $m$ components. Then $(n-m)/4.4\le\Rib(P)\le(18n+1)/\sqrt3$.
+\end{corollary}
+
+The upper bound is due to Denne \cite{D2}. For pretzel knots, $m=1$, both bounds are linear in the number $n$ of strands and do not depend on the numbers $p_i$.
+
+\subsection*{What was known} Diao and Kusner conjectured that $c_1\Cr^{1/2}\le\Rib\le c_2\Cr$. The upper bound is now a theorem \cite{KNY}; the lower one fails in general \cite{DP}. Denne's survey \cite{D} states that no lower bounds in terms of the crossing number had been proved. For unknots with a prescribed framing there are lower bounds, among them Schwartz's theorem that a paper Moebius band is longer than $\sqrt3$ \cite{S,DL}. The papers on ribbonlength from 2026 that we found give upper bounds; one of them \cite{Y1} also discusses the exact value for the Hopf link. For \emph{ropelength} the analogous statement is known. According to \cite[Section~1]{Di}, Diao, Ernst and Thistlethwaite \cite{DET} used that ropelength is bounded below by a multiple of the bridge number; Diao \cite{Di} proved the same for the braid index. Those arguments use the thickness of the rope. A folded strip has no thickness, so they do not apply. Ayala, Kirszenblat and Rubinstein \cite{AKR} bound the number of crossings by the length for flat ribbons \emph{without} folds, which is a different problem.
+
+We searched arXiv, OpenAlex, Crossref and the web, but not MathSciNet. In 2020 it was reported that Diao and Kusner had work in progress on the exponent $\half$ \cite[Section~1]{DHLM}. We have found no published text.
+
+\subsection*{Idea of the proof} The band is a union of straight segments, the \emph{bends}, which run from edge to edge. Every curve that crosses each bend once is isotopic to the core. So we may slide the core along the bends in order to remove maxima of the height. In the direction $v$ the curve may choose its height freely in a ``tube'', which is thin where the bend is almost horizontal. If the tube is wide the curve can rest, and it has to turn only when an edge of the tube pushes it. The main lemma (Lemma~\ref{l:tube}) says that, averaged over directions, the number of turns is bounded by a multiple of the length. Averaging maxima over directions is the idea of Milnor's theorem that the total curvature of a curve is at least $2\pi b$ \cite{M}. The total curvature itself does not help here, because a short band can have a core of large total curvature. For folded ribbons we use directions $v$ \emph{parallel to the paper}. Then the heights are those of the flat picture, and it only remains to lift the picture to space (Lemma~\ref{l:lift}). No smoothing is needed.
+
+Section~\ref{s:tube} contains the main lemma, Section~\ref{s:bends} the geometry of the bends. Sections~\ref{s:smooth} and~\ref{s:folded} prove the two parts of Theorem~\ref{t:main}. The corollaries are proved in Section~\ref{s:cor}. Section~\ref{s:limits} discusses limits and questions, and Section~\ref{s:check} says what was checked by computer and how AI was used.
+
+\section{The tube and the lazy curve}\label{s:tube}
+
+Let $h,F\colon[a,b]\to\R$ be Lipschitz functions with $|F'|\le|h'|$ almost everywhere, and suppose that $[a,b]$ is a finite union of intervals on each of which $h$ is strictly monotone. For $x\in\R$ consider the \emph{tube}
+\[
+\{(s,g):\ |g-h(s)|\le|F(s)-x|\}.
+\]
+Where $h$ increases, both edges $h\pm|F-x|$ of the tube are nondecreasing, because $|F'|\le|h'|$; where $h$ decreases they are nonincreasing. The \emph{lazy curve} $g_x$ starts at $g_x(a)=h(a)$ and moves only when an edge pushes it. So on an interval $[s_0,s_1]$ on which $h$ increases only the lower edge can push, and
+\begin{equation}\label{e:push}
+g_x(s)=\max\bigl(g_x(s_0),\,h(s)-|F(s)-x|\bigr),
+\end{equation}
+and where $h$ decreases, $g_x(s)=\min(g_x(s_0),h(s)+|F(s)-x|)$. By induction $g_x$ is continuous and stays in the tube. (This is the solution of the Skorokhod problem in a moving interval, see \cite{BKR}.) Let $T(x)$ be the number of its \emph{turns}, that is, how often it starts to move in the direction opposite to its last movement (Figure~\ref{f:tube}).
+
+\begin{figure}[t]
+\includegraphics{fig_tube}
+\caption{The function $h$ (dashed), the tube for one value of $x$ (shaded) and the lazy curve $g=g_x$ (thick). Here $h$ has seven turns and $g$ has two. Where $F=x$ the tube is a single point.}\label{f:tube}
+\end{figure}
+
+\begin{lemma}\label{l:tube}
+$\displaystyle\int_\R T(x)\,dx\le2\Var(h)$, where $\Var(h)$ is the total variation.
+\end{lemma}
+
+\begin{proof}
+Write $\Gamma_s(x)=g_x(s)$. The function $\Gamma_a$ is constant, and by \eqref{e:push} each step takes a maximum or minimum with a $1$-Lipschitz function of $x$. So every $\Gamma_s$ is $1$-Lipschitz. The points $x$ that are pushed during one monotonicity interval form an open set, and at its end $\Gamma$ equals there an edge of the tube, $h\mp|F-x|$. So at the end of every interval $\Gamma$ has slope $\pm1$ at almost every $x$ that has moved before. Only a bounded set of $x$ ever moves.
+
+For such $x$ let $\sigma=\pm1$ be the slope of $\Gamma_s$ at $x$, and let $\theta=+1$ if the last movement was upwards and $\theta=-1$ if it was downwards. Call $x$ \emph{loaded} at time $s$ if $\theta\,\sigma\,(F(s)-x)<0$, and let $\Phi(s)$ be the measure of the set of loaded points. If $x$ is pushed up during an interval that ends at $s$, then $\Gamma_s=h(s)-|F(s)-x|$ near $x$, so $\theta=1$ and $\sigma$ is the sign of $F(s)-x$. So \emph{a point that was just pushed is not loaded}. The reflections $(h,\Gamma)\to(-h,-\Gamma)$ and $(F,x)\to(-F,-x)$ do not change the property of being loaded.
+
+Consider one interval $[s_0,s_1]$ and write $h_i=h(s_i)$, $F_i=F(s_i)$, $\Gamma_i=\Gamma_{s_i}$, $\Phi_i=\Phi(s_i)$. By the reflections we may assume $h_1>h_0$ and $F_1\ge F_0$. We have $F_1-F_0\le h_1-h_0$. A point turns at most once in this interval, and it turns if and only if it is pushed and had $\theta=-1$ before.
+
+(i) \emph{Points $x<F_0$.} If $x$ is pushed, then $\Gamma_0(x)-x<h_1-F_1$, while $\Gamma_0(x)-x\ge h_0-F_0$ because $\Gamma_0$ lies in the tube. The function $\Gamma_0(x)-x$ is nonincreasing and has slope $-2$ where $\sigma=-1$. So the turning points with $\sigma=-1$ have measure at most $\half((h_1-F_1)-(h_0-F_0))$. The turning points with $\sigma=+1$ were loaded at time $s_0$, since $\theta=-1$.
+
+(ii) \emph{Points $x>F_1$.} In the same way the turning points with $\sigma=+1$ have measure at most $\half((h_1+F_1)-(h_0+F_0))$, and those with $\sigma=-1$ were loaded at time $s_0$.
+
+(iii) \emph{Points $F_0<x<F_1$.} A point that has turned is not loaded at time $s_1$. So the measure of the turning points plus the measure of the points loaded at time $s_1$ is at most $F_1-F_0$.
+
+Outside $[F_0,F_1]$ the state of a point that is not pushed does not change, and a pushed point is not loaded afterwards. So the loaded measure outside $[F_0,F_1]$ decreases at least by the measure of the turning points that were loaded. Adding (i), (ii) and (iii) we find that the measure of all points that turn in $[s_0,s_1]$ is at most
+\[
+(h_1-h_0)+(F_1-F_0)-(\Phi_1-\Phi_0)\le2(h_1-h_0)-(\Phi_1-\Phi_0).
+\]
+Sum over all intervals. Since $\Phi(a)=0$ and $\Phi(b)\ge0$, the lemma follows.
+\end{proof}
+
+\begin{remark}
+If the edges of two tubes and the starting points of two lazy curves differ by at most $\eps$, then so do the curves: the first can move away from the second only when an edge pushes it, and the second is on the same side of an edge that is $\eps$-close. So the lazy curve depends continuously on all data, and the number of turns is lower semicontinuous. This gives the measurability needed for the averages below.
+\end{remark}
+
+\section{Bends}\label{s:bends}
+
+This section treats smooth bands and folded ribbons together. Let $A$ be the strip $[0,\ell]\times[-\half,\half]$ with its ends glued, and let $F\colon A\to\R^3$ be the smooth isometric embedding, or $F\colon A\to\R^2$ the folding map. In the second case $A$ is cut by disjoint segments, the folds, into trapezoids, the faces; $F$ is an isometry on each face and maps the two faces at a fold to the same side of the fold line.
+
+A \emph{bend} is a segment in $A$ that joins the two edges of $A$ and is mapped isometrically onto a straight segment. The strip is a union of bends with disjoint interiors, one through every point $(s,0)$ of the core, and they depend continuously on $s$. For a folding we take the folds and fill every face with segments that interpolate linearly between its two folds. For a smooth band this is classical \cite{HN}; see \cite[Section~2.1]{S}, where it is proved for Moebius bands, with the same proof for annuli. Through a point with nonzero second fundamental form passes exactly one bend, the tangent plane is constant along it, and the remaining open set consists of planar trapezoids, or triangles with a vertex on an edge, which we fill by interpolation. (A straight segment parallel to the edges would never end, and a closed curve in space is not straight.)
+
+Let $\varphi(s)\in(0,\pi)$ be the angle between the core and the bend through $(s,0)$. The ends of the bend are at the parameters $s\pm\half\cot\varphi(s)$ on the edges. The interiors are disjoint, so
+\begin{equation}\label{e:cot}
+|\cot\varphi(s)-\cot\varphi(s')|\le2|s-s'|.
+\end{equation}
+Let $x(s)=F(s,0)$, and let $u(s)$ be the unit vector along the image of the bend, chosen continuously. All points $x+\tau u$ with $|\tau|<\half$ are images of interior points of $A$, because half of the bend has the length $1/(2\sin\varphi)\ge\half$. Let $\nu(s)$ be a unit vector orthogonal to $u$ in the tangent plane, or in the plane of the paper for a folding.
+
+\begin{lemma}\label{l:deriv}
+For almost all $s$ and fixed $|\tau|\le\half$, the derivative of $x(s)+\tau u(s)$ lies in the span of $u$ and $\nu$, and its $\nu$-component is $\mp\sin\varphi\,(1+\tau\sin\varphi\,(\cot\varphi)')$, where the sign does not depend on $\tau$. If $\nu$ is chosen continuously, the sign is constant along a smooth band, and for a folding it is constant on every face. The absolute value lies between $\sin\varphi\,(1-2|\tau|)$ and $1+2|\tau|$. The derivative $u'$ is a multiple of $\nu$, and $|u'|\le2$.
+\end{lemma}
+
+\begin{proof}
+For a smooth band the component of $u'$ and $x'$ normal to the surface does not matter for the first claim: $x'$ is tangent, and the normal component of $u'$ is the second fundamental form of $x'$ and $u$, which vanishes since $u$ is a direction of zero normal curvature of a developable surface. So we can compute in the flat strip, where $u=(\cos\varphi,\sin\varphi)$, $\nu=\pm(-\sin\varphi,\cos\varphi)$ and $\varphi'=-\sin^2\varphi\,(\cot\varphi)'$. The same holds on every face of a folding. The rest follows from \eqref{e:cot}.
+\end{proof}
+
+\subsection*{Short pieces} Fix the constants
+\[
+d=0.38,\quad c_0=1-\tfrac{d^2}2=0.9278,\quad \tau_0=\tfrac d{2c_0}<0.2048,\quad r_1=c_0(\half-\tau_0)=0.2739,\quad r=0.2738 .
+\]
+Let $I$ be a parameter interval of length at most $d$ with midpoint $s_0$, and let $u_0=u(s_0)$. For $s\in I$ let $y(s)$ be the point of the line $x(s)+\R u(s)$ with $(y(s)-x(s_0))\cdot u_0=0$, and let $U(s)=u(s)/(u(s)\cdot u_0)$.
+
+\begin{lemma}\label{l:piece}
+For $s\in I$ these are defined, and for almost all $s\in I$ the following holds.
+\begin{itemize}
+\item[(a)] If $|\sigma|\le r_1$, then $y+\sigma U=x+\tau u$ with $|\tau|\le\half$; if $|\sigma|\le r$, then $|\tau|<\half$.
+\item[(b)] $y'$ and $U'$ are orthogonal to $u_0$ and lie in the span of $u$ and $\nu$, and $0<|y'|\le1.5193$.
+\item[(c)] $U'=k\,y'$ with $|k|\le1/r_1$. In particular $r|k|<1$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:deriv}, $|u-u_0|\le2\cdot\frac d2=d$, so $u\cdot u_0\ge c_0$. Since $|x(s)-x(s_0)|\le\frac d2$, we have $y=x+\tau u$ with $|\tau|\le\tau_0$. This gives (a), because $\tau_0+r_1/c_0=\half$.
+
+We have $y\cdot u_0$ and $U\cdot u_0$ constant, so $y'$ and $U'$ are orthogonal to $u_0$, and both lie in the span of $u,\nu$ by Lemma~\ref{l:deriv}. The $\nu$-component $\beta$ of $y'$ satisfies $0<|\beta|\le1+2\tau_0$, because $\tau_0<\half$. A vector $\alpha u+\beta\nu$ orthogonal to $u_0$ has the length $|\beta|\bigl((u\cdot u_0)^2+(\nu\cdot u_0)^2\bigr)^{1/2}/(u\cdot u_0)\le|\beta|/c_0$. So $|y'|\le(1+2\tau_0)/c_0\le1.5193$.
+
+Since $u\cdot u_0\ne0$, the vectors in the span of $u,\nu$ that are orthogonal to $u_0$ form a line. So $U'=ky'$, and $(y+\sigma U)'=(1+\sigma k)y'$. For $|\sigma|\le r_1$ the $\nu$-component of the left side is, by (a) and Lemma~\ref{l:deriv}, zero or of the same sign as that of $y'$. So $1+\sigma k\ge0$ for $|\sigma|\le r_1$, which is (c).
+\end{proof}
+
+\subsection*{Heights} Let $w$ be a unit vector orthogonal to $u_0$, let $H\in\R$, and $v=(w+Hu_0)/\sqrt{1+H^2}$. With $h=w\cdot y$ and $f=w\cdot U$ we get
+\begin{equation}\label{e:height}
+\sqrt{1+H^2}\;v\cdot(y+\sigma U)=h+\sigma(f+H)+\text{const},\qquad f'=kh',\quad r|k|<1 .
+\end{equation}
+So as $\sigma$ runs through $[-r,r]$, the height fills the tube $|g-h|\le|rf+rH|$. If $h$ is piecewise strictly monotone, Lemma~\ref{l:tube} applies with $F$ replaced by $rf$ and $x=-rH$. For the number $T(H)$ of turns of the lazy curve we get
+\begin{equation}\label{e:TH}
+\int_\R T(H)\,dH\le\frac2r\Var(h).
+\end{equation}
+
+\subsection*{Gluing} Cut the core of a band of length $\ell$ into $N\le\ell/d+1$ intervals of length at most $d$. We call $v$ \emph{generic} if $v\cdot u\ne0$ at all cuts and if on each piece $h$ is piecewise strictly monotone and $f+H$ has only finitely many zeros, none of them at a turning point of $h$.
+
+\begin{proposition}\label{p:glue}
+Let $v$ be generic and let $T_1,\dots,T_N$ be the numbers of turns of the lazy curves on the pieces. Then there is a closed curve $c$ in the interior of $A$, isotopic to the core in $A$, such that the height $v\cdot F$ along $c$ has at most $\half\sum T_i+N$ local maxima. It consists of finitely many strictly monotone arcs and finitely many arcs of constant height, and a horizontal arc with lower neighbours counts as one maximum.
+\end{proposition}
+
+\begin{proof}
+On a piece put $\sigma=(g-h)/(f+H)$ where $f+H\ne0$; then $|\sigma|\le r$. Let $s_*$ be a zero of $f+H$ and choose $s_1<s_*<s_2$ so close to it that $h$ is strictly monotone on $[s_1,s_2]$. Keep $\sigma$ constant, equal to $\sigma(s_1)$, on $[s_1,s_*]$ and equal to $\sigma(s_2)$ on $[s_*,s_2]$. By \eqref{e:height} the height then has the derivative $h'(1+\sigma k)$, so it moves strictly in the direction of $h$. At $s_*$ the bend is horizontal, and we slide along it from one value of $\sigma$ to the other. The new curve has the same heights as the lazy curve at $s_1$ and $s_2$ and goes from one to the other in one direction, so there are no new turns.
+
+At a cut the curves of the two pieces end on the same bend, which is not horizontal. We join them along it. This adds at most two turns. Altogether there are at most $\sum T_i+2N$ turns, and a closed curve has half as many maxima as turns. (If the height is constant we count one maximum, and $N\ge1$.) The curve $c$ meets every bend in a point or a segment, and it meets the bends in their cyclic order. So we can contract it to the core along the bends, and this extends to an isotopy of $A$ that is fixed near the edges.
+
+By \eqref{e:height}, again since $r|k|<1$, the edges $h\pm r|f+H|$ of the tube are strictly monotone wherever $h$ is. So on every monotonicity interval of $h$ the lazy curve first rests and then moves strictly, and there are only finitely many horizontal arcs.
+\end{proof}
+
+\begin{lemma}\label{l:slab}
+Let $\gamma\subset\R^3$ be a tame link that consists of finitely many arcs on which the height $v$ is strictly monotone and finitely many arcs of constant height. If it has $M$ maxima in the above sense, and at least one on every component, then $b(\gamma)\le M$.
+\end{lemma}
+
+\begin{proof}
+At each of the finitely many heights at which there are horizontal arcs, cut space along the plane of this height and insert a slab $\R^2\times[0,\omega]$. Every other strand that crosses the plane crosses the slab vertically. Take the horizontal arcs maximal. A horizontal arc is replaced by an arc over the same track in $\R^2$. If its neighbours lie on different sides of the plane, this arc rises strictly from one side of the slab to the other; if they lie on the same side, it gets exactly one interior maximum or minimum. A component of constant height is replaced by a curve over the same track with one maximum and one minimum. All tracks are disjoint, so the result is a link. It has the type of $\gamma$: since $\gamma$ is tame, each horizontal arc with short pieces of its neighbours is an unknotted arc in a thin box over a disc around its track, and the change takes place in these disjoint boxes. Now all arcs are strictly monotone and there are $M$ maxima. Between two consecutive critical heights the link is a path in the configuration space of finitely many points of the plane, which can be deformed to a polygonal path. Close to an extremum two strands come together, and any twisting of these two can be undone by rotating small horizontal discs. So $\gamma$ is isotopic to a polygonal link with $M$ maxima.
+\end{proof}
+
+\section{Smooth bands}\label{s:smooth}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}(a)]
+Cut the cores of all bands into pieces as above. There are at most $N\le\ell/d+m$ pieces. Consider one piece, of length $d_i\le d$. The directions $v=(w+Hu_0)/\sqrt{1+H^2}$, where $w$ runs through the circle of unit vectors orthogonal to $u_0$ and $H\in\R$, cover the sphere except for two points exactly once, and the area element is $(1+H^2)^{-3/2}\,dH\,dw\le dH\,dw$.
+
+\emph{Almost all $v$ are generic.} By Lemma~\ref{l:piece}, $y'(s)$ spans the line of intersection of the tangent plane with $u_0^\perp$. So $y'=\lambda e$ with a Lipschitz unit vector $e(s)$ and a function $\lambda$ that is not zero and does not change its sign, because the $\nu$-component of $y'$ does not. By Banach's indicatrix theorem $w\cdot e$ has finitely many zeros for almost all $w$, and between them $h=w\cdot y$ is strictly monotone. For such $w$ the Lipschitz function $f$ takes almost every value $-H$ finitely often, and only finitely many $H$ give a zero at a turning point of $h$. Finally, $v\cdot u=0$ at a cut only for a null set of $v$.
+
+\emph{The average.} We have $\int|w\cdot y'|\,dw=4|y'|$. By \eqref{e:TH} and Lemma~\ref{l:piece} the mean of the number $T_i$ of turns over the sphere is at most
+\[
+\frac1{4\pi}\cdot\frac2r\int\Var(w\cdot y)\,dw=\frac1{4\pi}\cdot\frac2r\cdot4\int|y'|\,ds\le\frac{2\cdot1.5193}{\pi\cdot0.2738}\,d_i\le3.533\,d_i .
+\]
+So there is a generic $v$ with $\sum T_i\le3.533\,\ell$. We use this $v$ for all components. By Proposition~\ref{p:glue} the curves $c$ on the bands have together at most
+\[
+\tfrac{3.533}2\,\ell+N\le\Bigl(1.7665+\frac1{0.38}\Bigr)\ell+m\le4.4\,\ell+m
+\]
+maxima. The bands are embedded and disjoint, so the isotopies of Proposition~\ref{p:glue} extend to space. The images of the curves form a tame link of type $L$, and Lemma~\ref{l:slab} completes the proof.
+\end{proof}
+
+\section{Folded ribbons}\label{s:folded}
+
+\subsection*{Layer orders} Let $F\colon A\to\R^2$ be a folding as in Section~\ref{s:bends}, now of a strip $A$ with $m\ge1$ components. Two faces $f,g$ \emph{overlap} if $\inn F(f)\cap\inn F(g)\neq\emptyset$; this set is convex. A \emph{layer order} assigns to each pair of overlapping faces which of the two is above the other, once for the whole overlap, such that
+\begin{itemize}
+\item[(L1)] for every $x\in\R^2$ the faces $f$ with $x\in\inn F(f)$ are totally ordered;
+\item[(L2)] if $\inn F(g)$ meets the relative interior of the image of a fold, then $g$ is not between the two faces at this fold;
+\item[(L3)] if two folds lie on the same line, their images overlap in a segment, and their faces lie on the same side of the line, then the two pairs of faces do not interleave: they are separated, or one pair is \emph{nested} between the two faces of the other.
+\end{itemize}
+These are the usual conditions for flat origami; see \cite[Section~2]{E}, where a realisation in space is sketched. They express what is meant by the ``consistent crossing information'' of a folded ribbon link \cite{D,DHLM}: no layer passes through a fold or through another layer. Nested folds on the same line are allowed, and the short ribbons in the literature use them. (For knots, (b) also follows from (a) and the approximation of folded ribbons by smooth bands in \cite[Lemma~3]{DP}, of which an outline of the proof is given there. We do not use this.)
+
+\subsection*{The lift} We now construct a surface in space that lies exactly over the folded picture, except very close to the folds.
+
+\begin{lemma}\label{l:rank}
+There are numbers $\rho_i\ge0$, one for each fold, such that $\rho_i>\rho_j$ whenever the fold $i$ is nested inside the fold $j$.
+\end{lemma}
+
+\begin{proof}
+We have to show that nesting has no directed cycles. Take a shortest one. Its folds lie on one line and on one side of it, and the images of consecutive folds overlap. Two folds are not nested in both orders, so the cycle has at least three members. Let $j$ be a fold in the cycle whose right end is leftmost, and let $i$ be nested inside $j$ and $j$ inside $k$ in the cycle. The images of all three folds contain the points just to the left of the right end of $j$. Near such a point all six faces are present, and by (L1) $i$ is nested inside $k$. So there is a shorter cycle, or, if the length was three, $i$ and $k$ are nested in both orders. Both are impossible.
+\end{proof}
+
+Fix a small $\eta>0$ and let $A'\subset A$ be the part $|t|\le(1-\eta)/2$. For $\delta>0$ put $\delta_i=\delta(1+\rho_i)$ with the numbers $\rho_i$ of Lemma~\ref{l:rank}. The \emph{collar} of the $i$-th fold is the set of points of $A'$ in its two faces whose distance from the line of the fold is less than $\delta_i$. For small $\delta$ the closed collars are disjoint. For a face $f$ let $P_f$ be the image of $f\cap A'$ without the collars. It is compact and contained in $\inn F(f)$. Near a fold use coordinates $(p,q)$ in $A$, where $p$ is the signed distance from the fold and $q$ runs along it, such that $F(p,q)=(|p|,q)$. Let $F_\delta=F$ outside the collars and $F_\delta(p,q)=(\delta_i,q)$ on the collar of the fold $i$. So the ribbon turns back a little before it reaches the fold line, and nested folds turn back earlier than those around them.
+
+For a face $g$ and $x\in\R^2$ let $\mu_g(x)=\dist(x,\R^2\setminus\inn F(g))$. This is continuous and vanishes outside $\inn F(g)$. Put
+\begin{equation}\label{e:z}
+z_f(x)=\sum_g\eps(f,g)\,\mu_g(x),
+\end{equation}
+where $\eps(f,g)$ is $1$ if $f$ is above $g$, $-1$ if $f$ is below $g$, and $0$ if $f=g$ or if they do not overlap. If $x\in\inn F(f)\cap\inn F(g)$ and $f$ is above $g$, then
+\begin{equation}\label{e:gap}
+z_f(x)-z_g(x)=\sum_{f'}\bigl(\eps(f,f')-\eps(g,f')\bigr)\mu_{f'}(x)\ \ge\ \mu_f(x)+\mu_g(x)>0 .
+\end{equation}
+Indeed only faces $f'$ with $x\in\inn F(f')$ contribute. By (L1) no term is negative, and the terms for $f'=f$ and $f'=g$ are $\mu_f(x)$ and $\mu_g(x)$.
+
+Define $\Psi=(F_\delta,z)\colon A'\to\R^3$, where $z=z_f\circ F$ on the part of the face $f$ outside the collars. On the collar of a fold with faces $f,g$, for fixed $q$, let $z$ run strictly monotonically from $z_f(\delta_i,q)$ to $z_g(\delta_i,q)$. So the collar becomes a vertical \emph{wall}. For small $\delta$ all points under a wall lie in the interiors of the images of its two faces.
+
+\begin{lemma}\label{l:lift}
+For fixed $\eta$ and all sufficiently small $\delta$ the map $\Psi$ is an embedding.
+\end{lemma}
+
+\begin{proof}
+\emph{Claim. Let $x$ lie under the wall of the fold $i$, which has the faces $f_1,f_2$. Let $g\ne f_1,f_2$ be a face such that $x\in P_g$ or $x$ lies under a wall of $g$. If $\delta$ is small, then $g$ is not between $f_1$ and $f_2$.} Suppose this fails for a sequence $\delta\to0$. We may assume that $i$ and $g$ are fixed and that $x$ converges to a point $x_0$. Then $x_0$ is in the image of the fold $i$, and it is not an end, because we work in $A'$. By (L2) $x_0\notin\inn F(g)$. But $x_0$ is the image of a point of $g\cap A'$, so this point is on a fold $j$ of $g$ and is not an end of it. Near $x_0$ the set $F(g)$ is a half-disc bounded by the image of the fold $j$. If the lines of the folds $i$ and $j$ were different, the image of $i$ would enter $\inn F(g)$, contrary to (L2). So the lines coincide, and $F(g)$ is on the same side as $F(f_1)$, because the points $x$ are. Let $g'$ be the other face at the fold $j$. It is not $f_1$ or $f_2$, since $F$ is injective on a face and so two folds of the same face have disjoint images. Since $g$ is between $f_1$ and $f_2$, by (L3) $g'$ is between them as well, that is, $j$ is nested inside $i$. So $\delta_j>\delta_i$. But near $x_0$ all points of $P_g$ and all points under the walls of $g$ have distance at least $\delta_j$ from the line, and $x$ has distance $\delta_i$. This is a contradiction.
+
+Now let $x\in\R^2$ be arbitrary. By \eqref{e:gap} the faces $f$ for which $x\in P_f$ or $x$ lies under a wall of $f$ have different heights $z_f(x)$, in the given order. A wall over $x$ is the interval between the heights of its two faces, and by the claim no other face has a height in this interval. If two walls lie over $x$, their four faces are different, because $F$ is injective on each face and the collars are disjoint. By the claim no end of one interval lies in the other one. So the intervals are disjoint, and $\Psi$ is injective on the compact set $A'$.
+\end{proof}
+
+We parametrise the walls such that $\Psi$ is piecewise linear and preserves $q$. The curves $\Psi(\text{core})$ project to the polygonal diagram of the ribbon with its corners cut off, and at the crossings the layer order says which strand is above. So they form the link $L$ of the folded ribbon. (If the diagram is not regular, for example if edges overlap, this is how $L$ is defined. It does not depend on the choices: the functions $z$ that respect the order form a convex set.)
+
+\begin{proof}[Proof of Theorem~\ref{t:main}(b)]
+Cut the cores into $N\le\ell/d+m$ pieces; if we shift the cuts a little, none of them is at a fold. Now $v$ runs through the unit circle \emph{in the plane of the paper}. For one piece let $e$ be a unit vector in the plane orthogonal to $u_0$. Then $w=\pm e$, and $v=\pm(e+Hu_0)/\sqrt{1+H^2}$. The function $h=e\cdot y$ is strictly monotone on every face, since the $\nu$-component of $y'$ has constant sign there. On every face $\cot\varphi$ is an affine function of $s$, so $u$ is constant or turns strictly in one direction by less than $\pi$. Hence $f+H$, which vanishes where $v\cdot u=0$, has at most one zero on a face unless $v$ is orthogonal to a constant $u$. So all but finitely many $v$ are generic and satisfy in addition $v\cdot u\ne0$ at all folds. The element of angle is $dH/(1+H^2)\le dH$, and $v$ and $-v$ have the same number of turns. So the mean number of turns on a piece of length $d_i$ is at most
+\[
+\frac1{2\pi}\cdot2\cdot\frac2r\Var(h)\le\frac{2\cdot1.5193}{\pi\cdot0.2738}\,d_i\le3.533\,d_i ,
+\]
+the same number as for smooth bands. As there, Proposition~\ref{p:glue} gives a direction $v$ and closed curves $c$ in the interior of $A$ such that $v\cdot F$ has at most $4.4\,\ell+m$ maxima on them.
+
+It remains to pass from $F$ to $\Psi$. Let $\eta$ be so small that $c$ is in the interior of $A'$. In the coordinates $(p,q)$ near the fold $i$ let $v=(v_1,v_2)$, where $v_2\ne0$ since $v\cdot u\ne0$ at the fold. In the collar move the point $(p,q)$ to $(p,\,q+\tfrac{v_1}{v_2}(|p|-\delta_i))$. This shear is the identity at the boundary $|p|=\delta_i$ of the collar and moves points by at most $\delta_i|v_1/v_2|$. For small $\delta$ it takes $c$ to a curve $c'$ in $A'$ that is isotopic to $c$ and to the core. And
+\[
+v\cdot F_\delta(p,q+\tfrac{v_1}{v_2}(|p|-\delta_i))=v_1\delta_i+v_2q+v_1(|p|-\delta_i)=v\cdot F(p,q).
+\]
+So the height $(v,0)\cdot\Psi$ along $c'$ is the same as $v\cdot F$ along $c$. By Lemma~\ref{l:lift} the isotopy from $c'$ to the core extends to space, so the link $\Psi(c')$ is tame and has the type $L$ of $\Psi(\text{core})$, and by Lemma~\ref{l:slab} $b(L)\le4.4\,\ell+m$. The statement about $\Rib$ follows by taking the infimum.
+\end{proof}
+
+\section{Proofs of the corollaries}\label{s:cor}
+
+\emph{Corollary~\ref{c:torus}.} By Schubert \cite{Sb}, $b(T(p,q))=\min(p,q)$. So $b(K_q)=q$, and Theorem~\ref{t:main} gives the lower bound. The upper bound is \cite[Theorem~4]{DHLM}. The crossing number is $\Cr(T(p,q))=\min(p(q-1),q(p-1))$, see \cite{DHLM}, so $\Cr(K_q)=q^2-1$. For $q\ge2$ we have $(q-1)^2/(q^2-1)=(q-1)/(q+1)\ge\frac13$ and $(2q+2)^2/(q^2-1)=4(q+1)/(q-1)\le12$, and $4.4\sqrt3<7.63$, $\sqrt{12}<3.47$.
+
+\emph{Corollary~\ref{c:sum}.} By Schubert \cite{Sb}, see also Schultens \cite{Su}, $b(K\#K')=b(K)+b(K')-1$. So $b(S_n)=n+1$. The usual diagram of $S_n$ is reduced and alternating, so $\Cr(S_n)=3n$ \cite{Kau,Th}. Theorem~\ref{t:main} gives $\Rib(S_n)\ge n/4.4=\Cr(S_n)/13.2$. The upper bound is \cite{Y2}.
+
+\emph{Corollary~\ref{c:pretzel}.} By Boileau and Zieschang \cite{BZ} the bridge number of a Montesinos link with $n\ge3$ rational tangles, none of them integral, is $n$. The upper bound is \cite[Theorem~5]{D2}.\qed
+
+\section{Limits and questions}\label{s:limits}
+
+\emph{What the method does not see.} The theorem says nothing about $2$-bridge knots, and nothing about links with $b(L)=m$, such as the ``fat'' Hopf links in \cite{D1}, although their ribbonlength may well be unbounded. It is not known to us whether the ribbonlength of $2$-bridge knots is bounded.
+
+\emph{The constant in Theorem~\ref{t:main}.} More than half of the constant $4.4$ comes from cutting the core into pieces, which should be unnecessary. Let $c_*$ be the largest number such that $\Rib(K)\ge c_*\,b(K)-C$ for some $C$ and all knots $K$. We have shown $c_*\ge1/4.4$, and the knots $T(q+1,q)$ give $c_*\le2$. What is $c_*$?
+
+\emph{The constant in Lemma~\ref{l:tube}.} We do not know an example with $\int T>\Var(h)$. A zigzag function $h$ with $n$ monotone pieces of equal height, except that the first one has half this height, and with constant $F$ has $\int T/\Var(h)=(n-1)/(n-\half)$, which tends to $1$. A numerical search (hill climbing from random data, up to $64$ pieces) found the same values for $n\le6$ and smaller ones for larger $n$. So the constant $2$ can perhaps be replaced by $1$. This is an observation, not a theorem, and for large $n$ the search was too weak to find even the zigzag.
+
+\emph{Connected sums.} Is $\Rib(K\#K')\le\Rib(K)+\Rib(K')+C$ with a universal constant $C$?
+
+\section{What was checked, and how this paper was made}\label{s:check}
+
+\emph{Proved} in this paper: Theorem~\ref{t:main}, and the lower bounds in the corollaries, given the quoted values of $b$ and $\Cr$. \emph{Quoted}: all upper bounds, the values of $b$ and $\Cr$, and the foliation of smooth bands by bends. \emph{Observed}: the remarks on the constant of Lemma~\ref{l:tube}. The following computations are tests; the proofs do not depend on them. The programs are in the folder \texttt{ribbonlength} of
+\begin{center}\url{https://github.com/makxs312/short-moebius-bands}.\end{center}
+They need only Python and its standard library. The program \texttt{code/run\_all.py} repeats everything in the table in about a minute.
+
+\begin{center}
+\smallskip\small
+\begin{tabular}{@{}p{.24\textwidth}p{.70\textwidth}@{}}
+\toprule
+\texttt{tube\_lemma.py} & Lemma~\ref{l:tube} in exact integer arithmetic for $60\,000$ random polygonal data with $1\,296\,879$ monotone steps. On every step the estimates (i)--(iii) and the bookkeeping with $\Phi$ were tested separately, and $300\,000$ values of the lazy curve were compared with a second computation. No violation.\\
+\texttt{strip\_geometry.py}, \texttt{constants.py} & The constants of Section~\ref{s:bends}, in exact fractions, and in floating point on $3000$ random developable strips.\\
+\texttt{folded\_test.py} & Section~\ref{s:folded} from end to end, in floating point, for $210$ random folded knots, for all $120+242$ layer orders of ribbons over the pentagram with two different widths, and for the ribbons of \cite[Theorem~4]{DHLM} for $T(3,2)$, $T(4,3)$, $T(5,4)$, $T(6,5)$. The lift had positive gaps, and the curves $\Psi(c')$ had the prescribed heights and the same values of the Alexander polynomial as the core. In up to $360$ directions per ribbon, no curve across the bends had fewer maxima than a known lower bound for $b(K)$ (from $3$-colourings, or $q$ for $T(q+1,q)$); this bound was at least $2$ for $59$ of the ribbons. For the torus knots the least number was $q+1$. All $80$ tested orders that violate (L1)--(L3) were rejected.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lemma~\ref{l:tube} for piecewise linear functions $h$ and $F$ is also proved in Lean~4, without Mathlib and with the standard axioms only (file \texttt{lean/TubeLemma.lean}). There the data are scaled to integers divisible by $4$, and the integral of $T$ is written as twice the sum of $T$ over the odd integers. That these agree, because $T$ is constant between neighbouring even integers, is not part of the Lean file. Nothing else in this paper is formalised.
+
+For $122$ of the $242$ layer orders over the narrower pentagram ribbon the faces are ordered cyclically, so they cannot be placed at constant heights. This is why \eqref{e:z} uses heights that vary over a face. A first version of the last test did not notice inadmissible orders; a control with such orders revealed this, and the numbers above are from the corrected version.
+
+\subsection*{Use of AI} The proofs, the programs, the Lean file, the figure and the text were produced with Claude (Anthropic, Opus~5.6). A first proof of part~(a), with the constant $10$, came out of a conversation of the author with Claude. A second session of the same model was asked to refute it. It found no error but several incomplete steps, closed them, improved the constant, found the argument for folded ribbons, and searched the literature. A separate instance of the model, which saw only the text and $13$ of the cited papers, then acted as a referee. It found no serious problem and six minor ones, among them a gap in the proof of Lemma~\ref{l:lift}; all have been taken into account. Such reviews are not independent, because the same model may repeat its own mistakes. The author directed the work, set the rules for the verification and takes responsibility for the paper. The author has checked and understood only the question and the conclusions, that is, what Theorem~\ref{t:main} and Corollaries~\ref{c:torus} to~\ref{c:pretzel} say. No human expert has checked the proofs so far.
+
+\begin{thebibliography}{DHLM}
+\bibitem[AKR]{AKR} J.~Ayala, D.~Kirszenblat and J.~H. Rubinstein, \emph{Immersed flat ribbon knots}, Israel J. Math. \textbf{270} (2025), 257--292, \href{https://arxiv.org/abs/2005.13168}{arXiv:2005.13168}.
+\bibitem[BZ]{BZ} M.~Boileau and H.~Zieschang, \emph{Nombre de ponts et g\'en\'erateurs m\'eridiens des entrelacs de Montesinos}, Comment. Math. Helv. \textbf{60} (1985), 270--279.
+\bibitem[BKR]{BKR} K.~Burdzy, W.~Kang and K.~Ramanan, \emph{The Skorokhod problem in a time-dependent interval}, Stochastic Process. Appl. \textbf{119} (2009), 428--452, \href{https://arxiv.org/abs/0712.2863}{arXiv:0712.2863}.
+\bibitem[D1]{D} E.~Denne, \emph{Folded ribbon knots in the plane}, \href{https://arxiv.org/abs/1807.00691}{arXiv:1807.00691}.
+\bibitem[D2]{D1} E.~Denne, \emph{Ribbonlength and crossing number for folded ribbon knots}, J. Knot Theory Ramifications \textbf{30} (2021), 2150028, \href{https://arxiv.org/abs/2010.03611}{arXiv:2010.03611}.
+\bibitem[D3]{D2} E.~Denne, \emph{Ribbonlength bounds for pretzel links and knots with $\le9$ crossings}, \href{https://arxiv.org/abs/2512.12830}{arXiv:2512.12830}.
+\bibitem[DHLM]{DHLM} E.~Denne, J.~C. Haden, T.~Larsen and E.~Meehan, \emph{Ribbonlength of families of folded ribbon knots}, Involve \textbf{15} (2022), 591--628, \href{https://arxiv.org/abs/2010.04188}{arXiv:2010.04188}.
+\bibitem[DL]{DL} E.~Denne and T.~Larsen, \emph{Linking number and folded ribbon unknots}, J. Knot Theory Ramifications \textbf{32} (2023), 2350003, \href{https://arxiv.org/abs/2208.03239}{arXiv:2208.03239}.
+\bibitem[DP]{DP} E.~Denne and T.~Patterson, \emph{Bounded ribbonlength for knot families and multi-twist M\"obius bands}, \href{https://arxiv.org/abs/2509.18370}{arXiv:2509.18370}.
+\bibitem[Di]{Di} Y.~Diao, \emph{Braid index bounds ropelength from below}, J. Knot Theory Ramifications \textbf{29} (2020), 2050019, \href{https://arxiv.org/abs/1901.10663}{arXiv:1901.10663}.
+\bibitem[DET]{DET} Y.~Diao, C.~Ernst and M.~Thistlethwaite, \emph{The linear growth in the length of a family of thick knots}, J. Knot Theory Ramifications \textbf{12} (2003), 709--715.
+\bibitem[E]{E} D.~Eppstein, \emph{Computational complexities of folding}, \href{https://arxiv.org/abs/2410.07666}{arXiv:2410.07666}.
+\bibitem[HN]{HN} P.~Hartman and L.~Nirenberg, \emph{On spherical image maps whose Jacobians do not change sign}, Amer. J. Math. \textbf{81} (1959), 901--920.
+\bibitem[Ka]{Ka} L.~H. Kauffman, \emph{Minimal flat knotted ribbons}, in: Physical and numerical models in knot theory, Ser. Knots Everything \textbf{36}, World Scientific, 2005, 495--506.
+\bibitem[Kau]{Kau} L.~H. Kauffman, \emph{State models and the Jones polynomial}, Topology \textbf{26} (1987), 395--407.
+\bibitem[KNY]{KNY} H.~Kim, S.~No and H.~Yoo, \emph{Linear upper bounds on ribbonlength of knots and links}, Algebr. Geom. Topol. \textbf{26} (2026), 553--563, \href{https://arxiv.org/abs/2409.13572}{arXiv:2409.13572}.
+\bibitem[M]{M} J.~W. Milnor, \emph{On the total curvature of knots}, Ann. of Math. (2) \textbf{52} (1950), 248--257.
+\bibitem[Sb]{Sb} H.~Schubert, \emph{\"Uber eine numerische Knoteninvariante}, Math. Z. \textbf{61} (1954), 245--288.
+\bibitem[Su]{Su} J.~Schultens, \emph{Additivity of bridge number of knots}, \href{https://arxiv.org/abs/math/0111032}{arXiv:math/0111032}.
+\bibitem[S]{S} R.~E. Schwartz, \emph{The optimal paper Moebius band}, Ann. of Math. (2) \textbf{201} (2025), 291--305, \href{https://arxiv.org/abs/2308.12641}{arXiv:2308.12641}.
+\bibitem[Th]{Th} M.~B. Thistlethwaite, \emph{A spanning tree expansion of the Jones polynomial}, Topology \textbf{26} (1987), 297--309.
+\bibitem[Y1]{Y1} H.~Yoo, \emph{New upper bounds on the ribbonlength of alternating links with bipartite dual graphs}, Topology Appl. \textbf{386} (2026), 109827, \href{https://arxiv.org/abs/2601.10278}{arXiv:2601.10278}.
+\bibitem[Y2]{Y2} H.~Yoo, \emph{Four-page index and linear upper bounds for ribbonlength}, J. Knot Theory Ramifications \textbf{35} (2026), 2650037, \href{https://arxiv.org/abs/2602.13973}{arXiv:2602.13973}.
+\end{thebibliography}
+\end{document}
