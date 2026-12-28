@@ -1,0 +1,55 @@
+RIBBONS (exact fractions; the length is rounded up)
+Hopf link        b=2 comps=2 J= 1680 panels= 15532 length<6.9724  2sqrt3*b=6.9282 rise=1.004807 crossings=   2 D=no   determinant p; Kauffman bracket of the 4-plat
+3_1              b=2 comps=1 J= 1680 panels= 15534 length<6.9780  2sqrt3*b=6.9282 rise=1.004807 crossings=   4 D=no   Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+4_1              b=2 comps=1 J= 1680 panels= 15538 length<6.9891  2sqrt3*b=6.9282 rise=1.004807 crossings=   8 D=no   Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+5_2              b=2 comps=1 J= 1680 panels= 15542 length<7.0002  2sqrt3*b=6.9282 rise=1.004807 crossings=  12 D=no   Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+Whitehead link   b=2 comps=2 J= 1680 panels= 15544 length<7.0058  2sqrt3*b=6.9282 rise=1.004807 crossings=  14 D=no   determinant p; Kauffman bracket of the 4-plat
+6_1              b=2 comps=1 J= 1680 panels= 15546 length<7.0114  2sqrt3*b=6.9282 rise=1.004807 crossings=  16 D=no   Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+6_3              b=2 comps=1 J= 1680 panels= 15554 length<7.0337  2sqrt3*b=6.9282 rise=1.004807 crossings=  24 D=no   Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+K(29/12)         b=2 comps=1 J= 3360 panels= 31106 length<7.0259  2sqrt3*b=6.9282 rise=1.002483 crossings=  56 D=no   determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+K(89/34)         b=2 comps=1 J= 8400 panels= 77786 length<7.0346  2sqrt3*b=6.9282 rise=1.001089 crossings= 176 D=no   determinant p; Hartley-Minkus
+K(233/89)        b=2 comps=1 J= 8400 panels= 78074 length<7.1950  2sqrt3*b=6.9282 rise=1.001089 crossings= 464 D=no   determinant p; Hartley-Minkus
+Borromean rings  b=3 comps=3 J= 8400 panels=116460 length<10.4299  2sqrt3*b=10.3923 rise=1.001089 crossings=  38 D=no   same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+8_18             b=3 comps=1 J= 8400 panels=116528 length<10.4678  2sqrt3*b=10.3923 rise=1.001089 crossings= 106 D=no   Alexander polynomial from the tables; same Alexander polynomial and linking numbers as the closed braid
+8_19 = T(4,3)    b=3 comps=1 J= 3360 panels= 46590 length<10.4427  2sqrt3*b=10.3923 rise=1.002483 crossings=   9 D=no   Alexander polynomial from the tables; same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+T(3,3)           b=3 comps=3 J= 3360 panels= 46588 length<10.4399  2sqrt3*b=10.3923 rise=1.002483 crossings=   6 D=no   same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+P(-2,3,7)        b=3 comps=1 J= 3360 panels= 46600 length<10.4566  2sqrt3*b=10.3923 rise=1.002483 crossings=  20 D=no   Alexander polynomial from the tables; same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+T(20,3)          b=3 comps=1 J= 3360 panels= 46622 length<10.4873  2sqrt3*b=10.3923 rise=1.002483 crossings=  57 D=no   same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+Hopf link        b=2 comps=2 J=  168 panels=  1564 length<7.9179  2sqrt3*b=6.9282 rise=1.046634 crossings=   2 D=yes  determinant p; Kauffman bracket of the 4-plat
+3_1              b=2 comps=1 J=  168 panels=  1566 length<8.2511  2sqrt3*b=6.9282 rise=1.046634 crossings=   4 D=yes  Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+4_1              b=2 comps=1 J=  168 panels=  1570 length<8.9175  2sqrt3*b=6.9282 rise=1.046634 crossings=   8 D=yes  Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+5_2              b=2 comps=1 J=  168 panels=  1574 length<9.5839  2sqrt3*b=6.9282 rise=1.046634 crossings=  12 D=yes  Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+Whitehead link   b=2 comps=2 J=  168 panels=  1576 length<9.9171  2sqrt3*b=6.9282 rise=1.046634 crossings=  14 D=yes  determinant p; Kauffman bracket of the 4-plat
+6_1              b=2 comps=1 J=  168 panels=  1578 length<10.2503  2sqrt3*b=6.9282 rise=1.046634 crossings=  16 D=yes  Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+6_3              b=2 comps=1 J=  168 panels=  1586 length<11.5830  2sqrt3*b=6.9282 rise=1.046634 crossings=  24 D=yes  Alexander polynomial from the tables; determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+K(29/12)         b=2 comps=1 J=  168 panels=  1618 length<16.9141  2sqrt3*b=6.9282 rise=1.046634 crossings=  56 D=yes  determinant p; Hartley-Minkus; Kauffman bracket of the 4-plat
+K(89/34)         b=2 comps=1 J=  168 panels=  1738 length<36.9055  2sqrt3*b=6.9282 rise=1.046634 crossings= 176 D=yes  determinant p; Hartley-Minkus
+Borromean rings  b=3 comps=3 J=  168 panels=  2388 length<39.4436  2sqrt3*b=10.3923 rise=1.046634 crossings=  38 D=yes  same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+8_19 = T(4,3)    b=3 comps=1 J=  168 panels=  2358 length<21.5895  2sqrt3*b=10.3923 rise=1.046634 crossings=   9 D=yes  Alexander polynomial from the tables; same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+T(3,3)           b=3 comps=3 J=  168 panels=  2356 length<20.3992  2sqrt3*b=10.3923 rise=1.046634 crossings=   6 D=yes  same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+P(-2,3,7)        b=3 comps=1 J=  168 panels=  2368 length<27.5409  2sqrt3*b=10.3923 rise=1.046634 crossings=  20 D=yes  Alexander polynomial from the tables; same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+T(20,3)          b=3 comps=1 J=  168 panels=  2390 length<40.6339  2sqrt3*b=10.3923 rise=1.046634 crossings=  57 D=yes  same Alexander polynomial and linking numbers as the closed braid; same Kauffman bracket
+
+FAMILIES (coarse step, 62 folds; all conditions, with (D))
+K(p/q), all p odd, 3 <= p <= 37, all q: 292 ribbons, Alexander polynomials as in the formula of Hartley and Minkus,
+     for p <= 23 also the Kauffman brackets of the 4-plats
+random plats on 4, 6, 8 strands: 400 ribbons, Kauffman brackets as for the diagram of the plat
+
+CONTROLS
+the undamaged ribbon                                           accepted
+rise below 1                                                   F2: a panel between the two panels at fold 386 of strip 0 meets the fold
+rise exactly 1, the floors touch                               F2: a panel between the two panels at fold 386 of strip 0 meets the fold
+rise 1 + 10^-9 or less                                         accepted
+fans with sigma = 0, folds meet at the edge                    F1: folds 0 and 1 meet in the strip
+one fold tilted too far                                        F1: folds 5 and 6 meet in the strip
+length changed by 1/1000                                       closing: the strip does not close up
+two folds missing                                              closing: the strip does not close up
+two panels at the same height                                  heights: two panels have the same height
+steps over the same place                                      images: the images of two folds meet
+steps side by side, with (D)                                   accepted
+heights of two panels exchanged, 91 ways                       83 rejected, as by a test of all pairs
+sweep for (D) on 3000 random sets of segments                  agrees with the test of all pairs, 365 sets with a meeting
+K(5/1) offered as K(5/2)                                       the Alexander polynomials differ
+Borromean rings with one crossing changed                      the Kauffman brackets differ
+Kauffman brackets of 3_1, 4_1, linking numbers                 as in the tables
+braid relations for the arcs, 3000 random words                hold

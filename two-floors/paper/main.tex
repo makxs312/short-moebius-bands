@@ -1,0 +1,300 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=2.4cm,vmargin=1.9cm]{geometry}
+\usepackage{booktabs,graphicx}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Rib}{\operatorname{Rib}}
+\newcommand{\Cr}{\operatorname{Cr}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+
+\title{Bridge number bounds ribbonlength from above}
+\author{Maksym Yaromych}
+\address{Yaromych Discovery Lab}
+\urladdr{https://orcid.org/0009-0005-3299-6695}
+\subjclass[2020]{Primary 57K10; Secondary 49Q10}
+\keywords{ribbonlength, folded ribbon knot, bridge number, two-bridge knot, crossing number, paper band}
+\date{28 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove that every link $L$ with bridge number $b(L)$ can be tied in a folded paper ribbon of width $1$ and total length less than $2\sqrt3\,b(L)+\eps$, for every $\eps>0$. So the folded ribbonlength satisfies $\Rib(L)\le2\sqrt3\,b(L)$, and the same bound holds for smooth paper bands. For example, all two-bridge links have ribbonlength at most $4\sqrt3<6.93$. An earlier article gives a lower bound of the same kind, so for nontrivial knots the ribbonlength equals the bridge number up to a constant factor. The construction puts the lower arcs of a bridge presentation on one floor and the upper arcs on a second floor above it. Walls on a floor cost almost no paper, and one step from floor to floor costs $\sqrt3$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A \emph{folded ribbon} is a long strip of paper, closed to a band and folded flat into the plane. Its core, the image of the centre line, is a knot. How short can the strip be for a given knot, if its width is $1$? The infimum of the total length over all folded ribbons of width $1$ with core of type $L$ is the \emph{folded ribbonlength} $\Rib(L)$ of the knot or link $L$ \cite{Ka,D}. The \emph{bridge number} $b(L)$ is the least number of local maxima of the height function on a curve of type $L$.
+
+\begin{theorem}\label{t:main}
+Let $L$ be a link.
+\begin{itemize}
+\item[(a)] For every $\eps>0$ there is a folded ribbon link of width $1$, of type $L$ and of total length less than $2\sqrt3\,b(L)+\eps$. So $\Rib(L)\le2\sqrt3\,b(L)$.
+\item[(b)] For every $\eps>0$ there are pairwise disjoint smooth embedded paper bands of width $1$ and total length less than $2\sqrt3\,b(L)+\eps$ whose cores form a link of type $L$.
+\end{itemize}
+In both cases all bands can be chosen to be annuli.
+\end{theorem}
+
+The definitions are in Sections~\ref{s:model} and~\ref{s:smooth}. In the other direction, $\Rib(L)\ge(b(L)-m)/4.4$ for a link with $m$ components \cite{Ya}. For a nontrivial knot $b\ge2$ and so $b-1\ge b/2$. This gives
+
+\begin{corollary}\label{c:two}
+Every nontrivial knot $K$ satisfies $b(K)/8.8\le\Rib(K)\le2\sqrt3\,b(K)$. So the ribbonlength is bounded on a set of knots if and only if the bridge number is.
+\end{corollary}
+
+For links there is no such equivalence with these two bounds. The unlink with $m$ components has $b=m$ and $\Rib=0$, and for links with $b(L)=m$ the lower bound says nothing.
+
+In \cite{Ya} we asked whether the ribbonlength of two-bridge knots is bounded. It is. Table~\ref{t:known} compares Theorem~\ref{t:main} with upper bounds from the literature.
+
+\begin{table}[t]
+\caption{Upper bounds for $\Rib$. By $T_n$ we denote the twist knot with $n$ half-twists.}\label{t:known}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+links & known before & Theorem~\ref{t:main}\\
+\midrule
+two-bridge knots & $2\Cr+2$ \cite{KNY2}, $2\Cr$ \cite{Y2} & $4\sqrt3<6.93$\\
+$T(2,q)$ & $8\sqrt3<13.86$ for odd $q$ \cite{DP}, $q+3$ \cite{CDPP} & $4\sqrt3$\\
+$T_n$ & $17.59$ and $15.86$ for odd and even $n$ \cite{DP}, $n+6$ \cite{CDPP} & $4\sqrt3$\\
+$6_1$, $7_2$, $7_4$ & $5\sqrt3<8.67$ \cite{Ya2} & $4\sqrt3$\\
+pretzel links with $n\ge2$ strands & $(18n+1)/\sqrt3$ \cite{D2} & $6n/\sqrt3=2\sqrt3\,n$\\
+$T(p,q)$ with $p\ge q\ge2$ & $2p$ \cite{DHLM} & $2\sqrt3\,q$\\
+closed braids with $n$ strands & & $2\sqrt3\,n$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the trefoil and the Hopf link Theorem~\ref{t:main} is weaker than the bounds $3\sqrt3$ and $2\sqrt3$ of Yoo \cite{Y1}, for the figure-eight knot and $5_2$ it gives the same value as \cite{Ya2}, and for $T(q+1,q)$ it is weaker than $2q+2$ for all $q\ge2$. So $2\sqrt3$ is not the best possible factor for each link.
+
+\begin{corollary}\label{c:torus}
+Let $p>q\ge2$ be coprime. Then $(q-1)/4.4\le\Rib(T(p,q))\le\min(2p,2\sqrt3\,q)$.
+\end{corollary}
+
+So up to constant factors the ribbonlength of a torus knot is the smaller of its two parameters. Denne and Patterson \cite[end of Section~5]{DP} did not expect their methods to extend from $T(2,q)$ to other torus knots, and asked whether $c\Cr^{1/2}\le\Rib$ holds for torus links. For the knots $T(q+1,q)$ it does hold \cite{Ya}. But for fixed $q$ and $p\to\infty$ the crossing number $p(q-1)$ is unbounded and $\Rib$ stays bounded, so for all torus knots together no such inequality with a positive exponent holds. For $q=2$ this is already in \cite{DP}.
+
+\begin{corollary}\label{c:cr}
+A non-split link satisfies $\Rib(L)\le\sqrt3\Cr(L)+2\sqrt3$. For $\Cr(L)\ge13$ this is less than $2\Cr(L)$.
+\end{corollary}
+
+The bound $\Rib(L)\le2\Cr(L)$ for non-split nontrivial links is due to Yoo \cite{Y2}; for alternating links with an alternating diagram whose dual graph is bipartite he also proved $\Rib\le\sqrt3\Cr$ \cite{Y1}. Corollary~\ref{c:cr} uses Ohyama's inequality between the crossing number and the braid index \cite{O}. A conjecture of Fox \cite{F} says that $b(K)-1\le\Cr(K)/3$ for all knots, see \cite[Section~4]{O} and \cite{I}. If this is true, then $\Rib(K)\le\frac2{\sqrt3}\Cr(K)+2\sqrt3$. For connected sums of $n$ trefoils this holds, because $b=n+1$ and $\Cr=3n$.
+
+\begin{corollary}\label{c:sum}
+For all knots $\Rib(K\#K')\le15.3\,(\Rib(K)+\Rib(K'))+2\sqrt3$.
+\end{corollary}
+
+\subsection*{The idea} Consider the three coordinates $x$, $y$ and $h$, where the paper lies in the $xy$-plane and $h$ is the height of a layer. The paper has no thickness, so $h$ is free. A plane curve $\gamma$ in the $xh$-plane gives a wall $\gamma\times[-\half,\half]$. This is a strip whose folds are all parallel to the $y$-axis, and its length is the way that $\gamma$ goes in the direction $x$. We can compress $x$ as much as we like. So \emph{walls cost nothing}, however long and entangled their ground plan is. A link with $b$ bridges consists of $b$ disjoint arcs in one plane, $b$ disjoint arcs in a parallel plane, and $2b$ segments that join them. We build walls over the first arcs on floor~1, walls over the other arcs on floor~2, and need $2b$ steps from one floor to the other (Figure~\ref{f:floors}). A step has to raise the strip by its own width. This costs $\sqrt3$, because the right triangle with the sides $1$ and $\sqrt3$ has the hypotenuse $2$ (Figure~\ref{f:step}).
+
+\begin{figure}[t]
+\includegraphics[width=\textwidth]{fig_floors.pdf}
+\caption{The figure-eight knot on two floors. Left: the ground plans in the $xh$-plane. The dots are the places of the four steps. Right: the walls, with $y$ upwards. In the ribbon the direction $x$ is compressed, and the steps (grey) are as in Figure~\ref{f:step}. The plans are not yet in the form (A1) to (A3) of Section~\ref{s:floors}.}\label{f:floors}
+\end{figure}
+
+\subsection*{What was known} That the number of half-twists between two strands does not matter was discovered for paper Moebius bands by Hennessey \cite{H} and used for knots by Denne and Patterson \cite{DP}. Their tool, the \emph{escape accordion}, is a step with parallel folds. An accordion with fold angle $\theta$ that moves the strip by its own width has the length $2/\sin\theta\ge2$ \cite[Lemma~6]{DP}. The step below has folds with varying directions, and this lowers the cost to $\sqrt3$. We searched arXiv and Hexagon for ribbonlength, and read the introductions and the open questions of \cite{DP,D2,CDPP,Y1,Y2}. We found no upper bound by the bridge number and no uniform bound for two-bridge knots. This is not a proof that there is none.
+
+\section{Folded ribbons}\label{s:model}
+
+Let $A$ be a finite union of closed strips, each of them $[0,\ell]\times[-\half,\half]$ with coordinates $(s,t)$ and with its two ends glued. It is cut by finitely many \emph{folds}, segments that join the two edges of the strip, into \emph{panels}. A \emph{folding map} $F\colon A\to\R^2$ is an isometry on every panel, and it maps the two panels at a fold to the same side of the line of the fold. We number the panels by distinct real numbers, their \emph{heights}, and require
+\begin{itemize}
+\item[(F1)] the folds are pairwise disjoint;
+\item[(F2)] if the height of a panel $g$ is strictly between the heights of the two panels at a fold $f$, then $F(f)\cap F(g)=\emptyset$.
+\end{itemize}
+Folds and panels are closed sets here. This is a special case of the usual definition \cite{D,DHLM}, in which one asks for a consistent order of the layers where they overlap: if two different points of $A$ have the same image, the panels that contain the first one are all below or all above those that contain the second one. In the wording of \cite[Section~4]{Ya} the conditions (L1) to (L3) follow. For (L3), suppose that two folds have intersecting images and that the intervals between their heights have a common inner point. Then an end of one interval is strictly inside the other one, or both intervals have the same ends. The first is excluded by (F2), because a fold is contained in its panels. In the second case both folds belong to the same panel, on which $F$ is injective.
+
+By the same argument the following set in $\R^2\times\R$ is an embedded band for every strip, and the bands of different strips are disjoint: the images of the panels, each at its height, together with a vertical \emph{wall} over the image of every fold, between the heights of its two panels. We call it the \emph{polygonal band} of the ribbon. Its core is a polygonal link, and the ribbon is said to be of its type. Its projection to the plane is the core of the folded ribbon, and at the crossings the higher panel is above.
+
+\section{The step}\label{s:step}
+
+\begin{figure}[t]
+\includegraphics[width=.84\textwidth]{fig_step.pdf}
+\caption{The step for $N=8$. Left: the folds on the strip, two fans and a slab of width $w$ between them, which is narrower here than in the proof. The first fan opens from the vertical to the hypotenuse of a triangle with the sides $1$, $\sqrt3$, $2$. Right: the folded image, seen from above. A fan becomes a thin column, and the hypotenuse becomes vertical.}\label{f:step}
+\end{figure}
+
+\begin{lemma}\label{l:step}
+For every $\eta>0$ there are $\ell<\sqrt3+\eta$, $0<a<\eta$, $c>1$ and a folding map $F$ of a strip $[0,\ell]\times[-\half,\half]$ with the following properties.
+\begin{itemize}
+\item[(a)] The folds are pairwise disjoint, the first one is $s=0$ and the last one is $s=\ell$.
+\item[(b)] $F(0,t)=(0,t)$ and $F(\ell,t)=(-a,c+t)$. A strip that comes from $x<0$ in the direction of increasing $x$ on the floor $|y|\le\half$ continues, after the last fold, in the direction of increasing $x$ on the floor $|y-c|\le\half$.
+\item[(c)] The image is contained in $[-a,0]\times[-\half,c+\half]$.
+\item[(d)] The images of the folds are pairwise disjoint.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $N\ge2$ be even, $\varphi=\pi/(3N)$, $\sigma=\varphi/N^2$, $w=10\varphi$ and $\ell=\sqrt3+w+2N\sigma$. For $0\le k\le N$ let the fold $f_k$ start at the point $(k\sigma,-\half)$ of the lower edge and make the angle $k\varphi$ with the $t$-axis. So it ends at $(k\sigma+\tan k\varphi,\half)$. Let $f_{2N+1-k}$ be the image of $f_k$ under the point reflection $(s,t)\mapsto(\ell-s,-t)$. The lower ends of $f_0,\dots,f_N$ increase, and so do their upper ends. The fold $f_{N+1}$ is $f_N$ shifted by $w$ along the strip. This proves (a), and $\ell\to\sqrt3$ for $N\to\infty$.
+
+\emph{The first fan.} Let the panel $k$ lie between $f_{k-1}$ and $f_k$, where the panel $0$ is the strip that comes in, on which $F$ is the identity. The direction $(\sin\theta,\cos\theta)$ in the strip is mapped to $(\sin(\theta-2j\varphi),\cos(\theta-2j\varphi))$ on the panel $2j$ and to $(-\sin(\theta-2j\varphi),\cos(\theta-2j\varphi))$ on the panel $2j+1$, for $0\le j\le N/2$. This follows by induction, since the two formulas agree for the direction $\theta=2j\varphi$ of $f_{2j}$, and the formulas for the panels $2j+1$ and $2j+2$ agree for the direction $\theta=(2j+1)\varphi$ of $f_{2j+1}$. So
+\begin{itemize}
+\item[(i)] the images of $f_0,f_2,\dots,f_N$ are vertical, and those of $f_1,f_3,\dots,f_{N-1}$ are parallel to $(-\sin\varphi,\cos\varphi)$;
+\item[(ii)] the axis direction $(1,0)$ of the strip becomes $(\pm\cos2j\varphi,\sin2j\varphi)$, with $+$ on the panel $2j$ and $-$ on the panel $2j+1$.
+\end{itemize}
+Consecutive lower ends of the folds are $\sigma$ apart. By (ii) the image of the lower end of $f_{2j+1}$ is $\sigma\cos2j\varphi$ to the left of that of $f_{2j}$, and the image of the lower end of $f_{2j+2}$ is $\sigma\cos(2j+2)\varphi$ to the right of that of $f_{2j+1}$. So the lower end of $f_{2j}$ has the coordinate $x=-\sigma(1-\cos2j\varphi)$, and the lower end of every $f_{2j+1}$ has $x=-\sigma$. The $y$-coordinates of the lower ends start with $-\half$ and do not decrease, and they increase from $f_{2j-1}$ to $f_{2j+1}$. The one of $f_N$ is $-\half+e$ with $0\le e\le N\sigma$.
+
+The folds with even index have the images on different vertical lines with $-\sigma/2\le x\le0$. The folds with odd index have parallel images, which start at different points of the line $x=-\sigma$ and go to the left. So all these images are disjoint. They have length at most $1/\cos60^\circ=2$ and lie in the region $-\sigma-2\sin\varphi\le x\le0$, $-\half\le y\le\frac32+e$. In particular the image of $f_N$ is the vertical segment of length $2$ from $(-\sigma/2,-\half+e)$ to $(-\sigma/2,\frac32+e)$.
+
+\emph{The slab and the second fan.} On the panel $N+1$ the axis direction is mapped to $(-\half,\frac{\sqrt3}2)$ by (ii). So the image of $f_{N+1}$ is that of $f_N$ shifted by $w(-\half,\frac{\sqrt3}2)$. The centre $(\ell/2,0)$ of the strip is the centre of this panel, and its image is
+\[
+z=\bigl(-\tfrac\sigma2-\tfrac w4,\ \half+e+\tfrac{\sqrt3}4w\bigr).
+\]
+Since the folds are symmetric and $F$ is an isometry on the panel $N+1$, we have $F(\ell-s,-t)=2z-F(s,t)$ on the whole strip. So $F(\ell,t)=2z-(0,-t)=(-a,c+t)$ with
+\[
+a=\sigma+\tfrac w2,\qquad c=1+2e+\tfrac{\sqrt3}2w>1 .
+\]
+In the same way $F(s,t)=(s-\ell-a,c+t)$ for the strip after the last fold, $s\ge\ell$, which proves (b). The images of the second fan are the reflected images of the first fan. They lie in $-a\le x\le-a+\sigma+2\sin\varphi$ and $c-\frac32-e\le y\le c+\half$. Since $a=\sigma+5\varphi>2\sigma+4\sin\varphi$, the two fans have disjoint images, which proves (d). Since $c-\frac32-e>-\half$ and $\frac32+e<c+\half$, we get (c), because every panel is the convex hull of its two folds. Finally $a\to0$.
+\end{proof}
+
+\begin{remark}
+\emph{The cost $\sqrt3$ is optimal for a step.} Let a piece of a strip begin and end with cuts perpendicular to its edges, and let a folding map take these cuts to vertical segments whose $y$-intervals are $[-\half,\half]$ and $[c-\half,c+\half]$ with $c\ge1$. A folding map does not increase distances. If $y$ increases with $t$ on both cuts, then the corners $(0,-\half)$ and $(\ell,\half)$ have distance $\sqrt{\ell^2+1}$, and their images have distance at least $c+1\ge2$. So $\ell\ge\sqrt3$. The same holds if $y$ decreases with $t$ on both cuts. If the two cuts differ in this respect, two corners on the same edge have images at distance at least $2$, and $\ell\ge2$. So a better constant needs a different idea than two separate floors.
+\end{remark}
+
+\section{Two floors}\label{s:floors}
+
+\subsection*{Bridge presentations} Let $b=b(L)$. There are a set $Q$ of $2b$ points in the plane, a union $\alpha$ of $b$ disjoint simple arcs and a union $\beta$ of $b$ disjoint simple arcs in the plane, both with the set of end points $Q$, such that $L$ is isotopic to
+\begin{equation}\label{e:bridge}
+\alpha\times\{0\}\ \cup\ Q\times[0,1]\ \cup\ \beta\times\{1\} .
+\end{equation}
+This is classical, see \cite{Sb,BZH}. In short: move all maxima above all minima, so that $L$ is a braid with $2b$ strands closed by $b$ caps at the top and $b$ cups at the bottom. Let $\beta$ be the shadows of the caps. Carry the braid into the cups. The isotopy of the plane that belongs to the braid takes the shadows of the cups to $\alpha$.
+
+We call the plane that contains $\alpha$ and $\beta$ the $xh$-plane, and the third coordinate in \eqref{e:bridge} becomes $y$. The coordinate systems $(x,h,y)$ and $(x,y,h)$ have opposite orientations. So we start with a presentation \eqref{e:bridge} of the mirror image of $L$, which has the same bridge number, and get $L$ itself in the end. An isotopy of the plane that fixes $Q$ may be applied to $\beta$ alone, or to $\alpha$ alone, without changing the type of \eqref{e:bridge}. So we can bring both into the following form.
+\begin{itemize}
+\item[(A1)] Every arc consists of horizontal and vertical segments in turn and begins and ends with horizontal ones. At a vertical segment the two neighbouring horizontal ones lie on the same side: the arc makes a U-turn.
+\item[(A2)] At a point $p\in Q$ the arc of $\alpha$ is on the left of $p$, and the arc of $\beta$ is on the right.
+\item[(A3)] The $2b$ points of $Q$ and all vertical segments have different coordinates $x$. The horizontal segments have different coordinates $h$, except that at every $p\in Q$ the last segment of $\alpha$ and the first segment of $\beta$ have the same $h$ as $p$.
+\end{itemize}
+Indeed, we first turn the arcs near $Q$ to the correct sides. A rotation of a small disc around $p$ that is constant near $p$ and fades out towards the boundary does this. Then we approximate the arcs by polygons with horizontal and vertical segments and make the coordinates generic. If a vertical segment from the height $h_1$ to $h_2$ is not a U-turn, we replace it by a small zigzag: go a little too far at the height $h_1$, turn, go back a little too far at a height between $h_1$ and $h_2$, turn again and go on at the height $h_2$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}(a)]
+Compress the coordinate $x$ until the total length of all horizontal segments is less than $\eps/2$. Then choose $\rho>0$ smaller than half of every distance between two different numbers among the coordinates $x$ in (A3) and between two different numbers among the coordinates $h$. For $p=(x_p,h_p)\in Q$ let $R_p=[x_p-\rho,x_p+\rho]\times[h_p-\rho,h_p+\rho]$. No vertical segment of $\alpha$ or $\beta$ has a coordinate $x$ in $[x_p-\rho,x_p+\rho]$, and the only horizontal segments with a height in $[h_p-\rho,h_p+\rho]$ are the two that end at $p$. Choose a step as in Lemma~\ref{l:step} with $\eta<\rho$ and $\eta<\eps/(8b)$.
+
+\emph{The panels.} Every horizontal segment $[x_1,x_2]\times\{h\}$ of $\alpha$ gives the panel $[x_1,x_2]\times[-\half,\half]$ of height $h$, and every horizontal segment of $\beta$ gives the panel $[x_1,x_2]\times[c-\half,c+\half]$ of height $h$, with one change: a segment of $\beta$ that starts at $p\in Q$ begins at $x=x_p-a$ instead of $x_p$ and gets the height $h_p+\rho$. Between the panel of $\alpha$ and the panel of $\beta$ that end at $p$ we insert the panels of the step, shifted by $x_p$ in the direction $x$. We give them increasing heights in the open interval from $h_p$ to $h_p+\rho$, in the order of the strip. Folds are the images of the vertical segments and the folds of the steps. By Lemma~\ref{l:step}(b) consecutive panels fit together, so we get a folding map of closed strips. In all panels over $\alpha$ and $\beta$ the coordinate $y-t$ is constant. So the strips are annuli. The $2b$ steps have a total length less than $2b(\sqrt3+\eta)$ and the other panels less than $\eps/2+2b\eta$, together less than $2\sqrt3\,b+\eps$.
+
+\emph{Condition} (F1) holds because the panels over $\alpha$ and $\beta$ have positive length, and by Lemma~\ref{l:step}(a).
+
+\emph{Condition} (F2). Let $f$ be a fold. If $f$ belongs to a step, its panels have consecutive heights and there is nothing to show. Otherwise $f$ comes from a vertical segment $\{x_0\}\times[h_1,h_2]$ of $\alpha$, say, and its image is $\{x_0\}\times[-\half,\half]$. Let $g$ be a panel with a height strictly between $h_1$ and $h_2$. If $g$ comes from a segment of $\alpha$, then this segment does not meet the vertical segment, because $\alpha$ is a union of disjoint simple arcs. So $x_0$ is not in the projection of $g$ to the $x$-axis. If $g$ comes from $\beta$, then $y\ge c-\half>\half$ on the image of $g$. If $g$ belongs to a step at $p$, then its image lies over $[x_p-\rho,x_p]$, which does not contain $x_0$. For a vertical segment of $\beta$ the argument is the same, because the changed heights do not change the order of the heights of the segments of $\beta$, and the ends of panels were moved only within the rectangles $R_p$. If the arc of $\beta$ turns downwards at its first vertical segment after $p$, then the heights between the two panels now include $h_p$ and the heights of the step at $p$. But the panel of $\alpha$ at $p$ lies on floor~1, and the step lies over $[x_p-\rho,x_p]$, which does not contain $x_0$.
+
+\emph{The type of the core.} The core of the polygonal band contains the parts of $\alpha$ and $\beta$ outside the rectangles $R_p$, in the planes $y=0$ and $y=c$. The box $R_p\times[-\half,c+\half]$ contains exactly one strand of it: the end of the arc of $\alpha$, the core of the step and the beginning of the arc of $\beta$. These boxes are disjoint, and by the choice of $\rho$ no other part of the core enters them. The height $h$ does not decrease along the strand, and different horizontal pieces have different heights. So after a small change it increases strictly. The same is true for the strand that goes straight from $(x_p,0,h_p)$ to $(x_p-a,c,h_p+\rho)$ instead of the core of the step. Two arcs in a convex box with the same ends on which $h$ is strictly increasing are isotopic, by linear interpolation at every height. So the core is isotopic to the image of \eqref{e:bridge} under $(x,h,y)\mapsto(x,y,h)$ and has the type $L$.
+\end{proof}
+
+The number $c-1$ can be arbitrarily small. For $c=1$ condition (F2) would fail, because a fold of floor~2 would touch panels of floor~1 that it has to go around, and panels are closed. The construction does not give the length $2\sqrt3\,b(L)$ itself, since $\ell>\sqrt3$ and the panels on the floors have positive length.
+
+\section{Regular diagrams and smooth bands}\label{s:smooth}
+
+\subsection*{Regular diagrams} The core of the ribbon constructed above is a polygon that goes back and forth on two lines. Some authors want the core to be a regular polygonal diagram, and some want the folds to be disjoint in the plane and not only on the strip. Both can be achieved.
+
+\begin{proposition}\label{p:regular}
+The ribbons in Theorem~\ref{t:main}\textup{(a)} can be chosen such that the images of the folds are pairwise disjoint in the plane and the core is a regular polygonal link diagram.
+\end{proposition}
+
+\begin{proof}
+In the construction of Section~\ref{s:floors} the images of the folds are disjoint. Different vertical segments have different coordinates $x$, none of them is over $[x_p-\rho,x_p+\rho]$, the images of steps at different $p$ are disjoint, and for one step we have Lemma~\ref{l:step}(d).
+
+A folded ribbon of width $1$ is determined by its core. If $v$ is a vertex and $e,e'$ are the unit vectors along the edges before and after it, then the fold at $v$ lies on the line through $v$ orthogonal to $e-e'$. For our ribbons $e-e'\ne0$ at all vertices. So the folds, the panels and their images depend continuously on the vertices of the polygon. The conditions (F1), (F2) and the disjointness of the images of the folds say that finitely many pairs of compact sets are disjoint. So they stay true if we move the vertices a little, with the same heights. The polygonal bands remain embedded and disjoint during this motion, and the type of the core does not change. The length changes as little as we like, and a generic choice of the vertices gives a regular diagram.
+\end{proof}
+
+\subsection*{Smooth bands} A smooth paper band of length $\ell$ and width $1$ is the image of a $C^\infty$ isometric embedding into $\R^3$ of the flat annulus or Moebius band that arises from $[0,\ell]\times[-\half,\half]$. That folded ribbons can be approximated by smooth bands is \cite[Lemma~3]{DP}, there with an outline of the proof; a proof with explicit estimates for one Moebius band is in \cite{Ya0}. Because our panels have constant heights, there is a short argument that does not even change the length.
+
+\begin{lemma}\label{l:smooth}
+Let a folded ribbon link satisfy \textup{(F1)} and \textup{(F2)}. Then there are pairwise disjoint smooth paper bands of the same lengths and of the same topological types whose cores form a link of the same type.
+\end{lemma}
+
+\begin{proof}
+Let $d>0$, and for a fold $f$ let $N_f$ be the set of points of the strip whose distance from the line of $f$, measured in the two panels at $f$, is at most $d$. For small $d$ the sets $N_f$ are pairwise disjoint. Use coordinates $(u,q)$ on $N_f$, where $u\in[-d,d]$ is the signed distance from the fold and $q$ runs along it. So $F(u,q)$ has the distance $|u|$ from the line of the fold and the coordinate $q$ along it.
+
+Let $\kappa>0$ be small, and put the panel of height $h$ into the plane of height $\kappa h$. Outside the sets $N_f$ we use the map $(F,\kappa h)$. On $N_f$ let $h<h'$ be the heights of its two panels, with $u<0$ on the one of height $h$. Choose a smooth function $\theta\colon[-d,d]\to[0,\pi]$ that is $0$ near $-d$ and $\pi$ near $d$, does not decrease, and satisfies $\theta(-u)=\pi-\theta(u)$ and $\int\sin\theta\,du=\kappa(h'-h)$. This is possible for small $\kappa$: make the turn fast. We map $(u,q)$ to the point with the coordinate $q$ along the fold, the distance $\xi(u)=d-\int_{-d}^u\cos\theta$ from its line, on the side of the paper, and the height $\kappa h+\int_{-d}^u\sin\theta$. The curve $(\xi,\text{height})$ has unit speed. By symmetry it returns to $\xi(d)=d$, and the height is then $\kappa h'$. Near $u=\pm d$ it agrees with $\xi=|u|$. So we get a $C^\infty$ isometric immersion of the original strips, with no change of length.
+
+It is injective for small $d$ and suitable $\kappa$. Since $0<\xi\le d$, the image of $N_f$ projects into a neighbourhood of $F(f)$ that shrinks to $F(f)$ for $d\to0$, uniformly in $\kappa$. The panels strictly between the two panels at $f$ have a positive distance from $F(f)$ by (F2). If $f$ and $f'$ are two folds whose height intervals have a common inner point, then $F(f)$ and $F(f')$ are disjoint by the argument in Section~\ref{s:model}, and also if they have a common panel, because $F$ is injective on it. In all other cases the two pieces of surface have different heights, except in a common panel, where the map is injective.
+
+The core changes only over the sets $N_f$. There the core of the smooth band and that of the polygonal band, scaled by $\kappa$, are arcs with the same ends on which the height does not decrease, and for small $d$ no other part of the link comes near. So they are isotopic as in Section~\ref{s:floors}.
+\end{proof}
+
+Theorem~\ref{t:main}(b) follows from (a) and Lemma~\ref{l:smooth}. The lower bound of \cite{Ya} is also valid for smooth bands. So Corollary~\ref{c:two} holds for the infimum of the lengths of smooth bands as well.
+
+\section{Proofs of the corollaries}\label{s:cor}
+
+\emph{Corollary~\ref{c:two}} was proved in the introduction.
+
+\emph{Table~\ref{t:known}.} The bridge number of a closed braid with $n$ strands is at most $n$, and the standard diagram of a pretzel link with $n$ strands has $n$ maxima. For $p\ge q$ the link $T(p,q)$ is a closed braid with $q$ strands. Twist knots, $T(2,q)$, $6_1$, $7_2$ and $7_4$ have bridge number $2$.
+
+\emph{Corollary~\ref{c:torus}.} By Schubert \cite{Sb}, $b(T(p,q))=q$. The bound $2p$ is \cite[Theorem~4]{DHLM}.
+
+\emph{Corollary~\ref{c:cr}.} Ohyama \cite[Theorem~3.8]{O} proved $\Cr(L)\ge2(\operatorname{braid}(L)-1)$ for the braid index of a non-split link. The braid index is at least the bridge number, so $b(L)\le\Cr(L)/2+1$. We have $\sqrt3\Cr+2\sqrt3<2\Cr$ if and only if $\Cr>2\sqrt3/(2-\sqrt3)=12.92\dots$
+
+\emph{Connected sums of trefoils.} We have $b(K\#K')=b(K)+b(K')-1$ by Schubert \cite{Sb}, see also \cite{Su}. For the crossing number of a sum of trefoils see \cite{Ya}.
+
+\emph{Corollary~\ref{c:sum}.} By \cite{Ya}, $b(K\#K')\le(4.4\Rib(K)+1)+(4.4\Rib(K')+1)-1$, and $2\sqrt3\cdot4.4<15.3$.\qed
+
+\section{Questions}\label{s:questions}
+
+\emph{The best constant.} Let $C_*$ be the least number with $\Rib(L)\le C_*\,b(L)$ for all links. We know $1/4.4\le C_*\le2\sqrt3$; the lower bound comes from \cite{Ya} and connected sums of many knots. The ratio $\Rib/b$ is at most $\sqrt3$ for the Hopf link and at most $\frac32\sqrt3$ for the trefoil \cite{Y1}, at most $\frac53\sqrt3$ for the three-bridge knots $9_{46}$ and $10_{145}$ \cite{Ya2}, and at most $2+2/q$ for $T(q+1,q)$ \cite{DHLM}. We do not know a link for which $2\sqrt3$ per bridge is necessary. Yoo \cite[Theorem~2]{Y1} states that $\Rib=2\sqrt3$ for the Hopf link, which would give $C_*\ge\sqrt3$. The argument there uses Schwartz's theorem on paper Moebius bands \cite{S}, and we do not see how it covers ribbons in which a component is an annulus. What is $C_*$?
+
+\emph{Two-bridge knots.} Is there a two-bridge knot with $\Rib$ close to $4\sqrt3$? What is the least upper bound of $\Rib$ for two-bridge knots?
+
+\emph{Links.} Is there a lower bound for non-split links with $b(L)=m$ components, for example for $T(n,n)$, that is linear in $b(L)$?
+
+\section{What was checked, and how this paper was made}\label{s:check}
+
+\emph{Proved} here: Theorem~\ref{t:main}, Lemmas~\ref{l:step} and~\ref{l:smooth}, Proposition~\ref{p:regular}, and the corollaries, given the quoted results. \emph{Quoted}: the lower bound $\Rib(L)\ge(b(L)-m)/4.4$, which is by the same author and has not been checked by a human expert either, and the results on bridge number, braid index and crossing number. Lemma~\ref{l:step} for a fixed $N$ is also proved in Lean~4, see below. Nothing else is formalised.
+
+The programs are in the folder \texttt{two-floors} of
+\begin{center}\url{https://github.com/makxs312/short-moebius-bands}.\end{center}
+They need only Python and its standard library, and run in about half a minute. One program builds ribbons on two floors from a bridge presentation. A second one, which does not use how a ribbon was built, checks (F1), (F2), the closing of the strips and, if wanted, the disjointness of the images of the folds, all in exact fractions. It then computes the crossings of the core polygon from an exact projection. The steps in the program differ slightly from those in Lemma~\ref{l:step}. The folds $f_{2j}$ have the angles $2\arctan(j/J)$ with $0\le j\le97J/168$, the other folds of a fan bisect, and the distances $\sigma$ vary. Then all coordinates are fractions with small denominators. Table~\ref{t:examples} lists the examples. There $K(p/q)$ is the two-bridge link with the fraction $p/q$, whose determinant is $p$, and $P(-2,3,7)$ is a pretzel knot. We do not distinguish a link from its mirror image, which has the same ribbonlength.
+
+\begin{table}[t]
+\caption{Ribbons that were checked in exact arithmetic. Lengths are rounded up. The last column gives the number of crossings of the core in the projection along the $y$-axis.}\label{t:examples}
+\small
+\begin{tabular}{@{}lrrrr@{\qquad}lrrrr@{}}
+\toprule
+link & $b$ & folds & length & cr. & link & $b$ & folds & length & cr.\\
+\midrule
+Hopf link & 2 & 15532 & 6.9724 & 2 & $K(89/34)$ & 2 & 77786 & 7.0346 & 176\\
+$3_1$ & 2 & 15534 & 6.9780 & 4 & $K(233/89)$ & 2 & 78074 & 7.1950 & 464\\
+$4_1$ & 2 & 15538 & 6.9891 & 8 & Borromean rings & 3 & 116460 & 10.4299 & 38\\
+$5_2$ & 2 & 15542 & 7.0002 & 12 & $8_{18}$ & 3 & 116528 & 10.4678 & 106\\
+Whitehead link & 2 & 15544 & 7.0058 & 14 & $8_{19}=T(4,3)$ & 3 & 46590 & 10.4427 & 9\\
+$6_1$ & 2 & 15546 & 7.0114 & 16 & $T(3,3)$ & 3 & 46588 & 10.4399 & 6\\
+$6_3$ & 2 & 15554 & 7.0337 & 24 & $P(-2,3,7)$ & 3 & 46600 & 10.4566 & 20\\
+$K(29/12)$ & 2 & 31106 & 7.0259 & 56 & $T(20,3)$ & 3 & 46622 & 10.4873 & 57\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The core was compared with a second description of the link, a $4$-plat for two bridges and a closed braid or a $6$-plat for three. (A $2b$-plat is a braid with $2b$ strands that is closed by $b$ caps at the top and $b$ cups at the bottom.) We compared the Kauffman brackets if the core has fewer than $60$ crossings, and the Alexander polynomials of knots. For two-bridge knots we also used the formula of Hartley and Minkus \cite{Ha,M} for the latter. With a coarse step the same formula was tested for all $292$ fractions $p/q$ with odd $p\le37$, and the Kauffman bracket for $400$ random plats with $4$, $6$ or $8$ strands. In these runs, and for $14$ of the links in the table with a coarser step, the images of the folds were disjoint as well. SnapPy \cite{SP} is not part of the exact check. For the eleven hyperbolic links in the table it found an isometry between the complement of the core of a ribbon with a coarser step and that of the expected link. The checker rejected all damaged ribbons that we gave it: floors that touch or overlap, folds that meet, wrong lengths, missing folds, equal heights. It also noticed wrong knots.
+
+The file \texttt{lean/Step.lean} proves Lemma~\ref{l:step} for a fixed fan in Lean~4, without Mathlib and with the standard axioms only. There the numbers belong to any ordered field, the strip is $[0,\ell]\times[0,1]$, and two elements $C>0$ and $S>0$ with $C^2+S^2=1$ play the roles of $\cos\varphi$ and $\sin\varphi$. The assumptions are that the element for $\cos k\varphi$, defined by the addition formulas, is positive for $0\le k\le N$ and equal to $\half$ for $k=N$, and that $w>2\sigma+8S$. The conclusions are (a) to (d), where (c) is stated for the images of the folds, with $c>1$, $a=\sigma+\frac w2$ and $\ell=r+w+2N\sigma$, where $r>0$ and $r^2=3$. That the real numbers contain such elements $C$ and $S$ for every even $N$, and that $S\to0$, is not part of the file.
+
+\subsection*{Use of AI} The idea of the two floors, a first version of the step and a floating point test with nine two-bridge knots came from a conversation of the author with Claude (Anthropic). A second session of Claude (Opus~5.6) was asked to look for errors as if the proof were someone else's. It found no error in the construction. It replaced the approximate step by the one in Lemma~\ref{l:step}, gave all panels constant heights, which removes a possible problem with the order of the layers, added Section~\ref{s:smooth}, restricted the two-sided statement to knots, searched the literature, and wrote the programs, the figures and the text. It also wrote the Lean file. A separate instance of the model, which saw only the text and ten of the cited papers, then acted as a referee, in one pass. It found no serious problem and eight minor ones, among them the orientation of the coordinates in Section~\ref{s:floors}; all have been taken into account. Such checks are not independent, because the same model may repeat its own mistakes. The author posed the task and set the rules for the verification. No human expert has checked the work so far.
+
+\begin{thebibliography}{DHLM}
+\bibitem[BZH]{BZH} G.~Burde, H.~Zieschang and M.~Heusener, \emph{Knots}, 3rd ed., De Gruyter Studies in Mathematics \textbf{5}, De Gruyter, 2014.
+\bibitem[CDPP]{CDPP} Z.~Chen, E.~Denne, K.~Patterson and T.~Patterson, \emph{Ribbonlength upper bounds for small crossing knots and links}, \href{https://arxiv.org/abs/2510.16190}{arXiv:2510.16190}.
+\bibitem[SP]{SP} M.~Culler, N.~M. Dunfield, M.~Goerner and J.~R. Weeks, \emph{SnapPy, a computer program for studying the geometry and topology of $3$-manifolds}, version 3.3.2, \url{https://snappy.computop.org}.
+\bibitem[D1]{D} E.~Denne, \emph{Folded ribbon knots in the plane}, \href{https://arxiv.org/abs/1807.00691}{arXiv:1807.00691}.
+\bibitem[D2]{D2} E.~Denne, \emph{Ribbonlength bounds for pretzel links and knots with $\le9$ crossings}, \href{https://arxiv.org/abs/2512.12830}{arXiv:2512.12830}.
+\bibitem[DHLM]{DHLM} E.~Denne, J.~C. Haden, T.~Larsen and E.~Meehan, \emph{Ribbonlength of families of folded ribbon knots}, Involve \textbf{15} (2022), 591--628, \href{https://arxiv.org/abs/2010.04188}{arXiv:2010.04188}.
+\bibitem[DP]{DP} E.~Denne and T.~Patterson, \emph{Bounded ribbonlength for knot families and multi-twist M\"obius bands}, \href{https://arxiv.org/abs/2509.18370}{arXiv:2509.18370}.
+\bibitem[F]{F} R.~H. Fox, \emph{On the total curvature of some tame knots}, Ann. of Math. (2) \textbf{52} (1950), 258--260.
+\bibitem[Ha]{Ha} R.~Hartley, \emph{On two-bridged knot polynomials}, J. Austral. Math. Soc. Ser. A \textbf{28} (1979), 241--249.
+\bibitem[H]{H} A.~Hennessey, \emph{Constructing many-twist M\"obius bands with small aspect ratios}, C.~R. Math. Acad. Sci. Paris \textbf{362} (2024), 1837--1845, \href{https://doi.org/10.5802/crmath.690}{doi:10.5802/crmath.690}.
+\bibitem[Ka]{Ka} L.~H. Kauffman, \emph{Minimal flat knotted ribbons}, in: Physical and numerical models in knot theory, Ser. Knots Everything \textbf{36}, World Scientific, 2005, 495--506.
+\bibitem[KNY]{KNY2} H.~Kim, S.~No and H.~Yoo, \emph{Folded ribbonlength of $2$-bridge knots}, \href{https://arxiv.org/abs/2208.03669}{arXiv:2208.03669}.
+\bibitem[M]{M} J.~Minkus, \emph{The branched cyclic coverings of $2$ bridge knots and links}, Mem. Amer. Math. Soc. \textbf{35} (1982), no.~255.
+\bibitem[O]{O} Y.~Ohyama, \emph{On the minimal crossing number and the braid index of links}, Canad. J. Math. \textbf{45} (1993), 117--131, \href{https://doi.org/10.4153/CJM-1993-007-x}{doi:10.4153/CJM-1993-007-x}.
+\bibitem[Sb]{Sb} H.~Schubert, \emph{\"Uber eine numerische Knoteninvariante}, Math. Z. \textbf{61} (1954), 245--288.
+\bibitem[Su]{Su} J.~Schultens, \emph{Additivity of bridge number of knots}, \href{https://arxiv.org/abs/math/0111032}{arXiv:math/0111032}.
+\bibitem[S]{S} R.~E. Schwartz, \emph{The optimal paper Moebius band}, Ann. of Math. (2) \textbf{201} (2025), 291--305, \href{https://arxiv.org/abs/2308.12641}{arXiv:2308.12641}.
+\bibitem[T]{I} K.~Taniyama, \emph{Pairs of knot invariants}, \href{https://arxiv.org/abs/2404.09283}{arXiv:2404.09283}.
+\bibitem[Ya1]{Ya0} M.~Yaromych, \emph{Short paper Moebius bands with three, five and seven half-twists}, \href{https://hexagonmath.org/2612.08299}{hexagon:2612.08299}.
+\bibitem[Ya2]{Ya} M.~Yaromych, \emph{Bridge number bounds ribbonlength from below}, \href{https://hexagonmath.org/2612.10171}{hexagon:2612.10171}.
+\bibitem[Ya3]{Ya2} M.~Yaromych, \emph{Folded ribbonlength of the figure-eight knot}, \href{https://hexagonmath.org/2612.10204}{hexagon:2612.10204}.
+\bibitem[Y1]{Y1} H.~Yoo, \emph{New upper bounds on the ribbonlength of alternating links with bipartite dual graphs}, Topology Appl. \textbf{386} (2026), 109827, \href{https://arxiv.org/abs/2601.10278}{arXiv:2601.10278}.
+\bibitem[Y2]{Y2} H.~Yoo, \emph{Four-page index and linear upper bounds for ribbonlength}, J. Knot Theory Ramifications \textbf{35} (2026), 2650037, \href{https://arxiv.org/abs/2602.13973}{arXiv:2602.13973}.
+\end{thebibliography}
+\end{document}

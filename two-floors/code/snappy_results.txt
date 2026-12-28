@@ -1,0 +1,33 @@
+SnapPy 3.3.2
+Hopf link        volume 0, not hyperbolic; Generators:
+   a,b
+Relators:
+   abAB
+3_1              volume 0, not hyperbolic; Generators:
+   a,b
+Relators:
+   aabbb
+4_1              volume 2.029883  isometric to rational link 2/5: True, 4_1: True
+5_2              volume 2.828122  isometric to rational link 3/7: True, 5_2: True
+Whitehead link   volume 3.663862  isometric to rational link 3/8: True, L5a1: True
+6_1              volume 3.163963  isometric to rational link 2/9: True, 6_1: True
+6_3              volume 5.693021  isometric to rational link 5/13: True, 6_3: True
+K(29/12)         volume 8.935857  isometric to rational link 12/29: True
+K(89/34)         volume 13.716076  isometric to rational link 34/89: True
+K(233/89)        volume 17.772411  isometric to rational link 89/233: True
+Borromean rings  volume 7.327725  isometric to L6a4: True
+8_18             volume 12.350906  isometric to 8_18: True
+8_19 = T(4,3)    volume 0, not hyperbolic; Generators:
+   a,b
+Relators:
+   aaabbbb
+T(3,3)           volume 0, not hyperbolic; Generators:
+   a,b,c
+Relators:
+   aBAb
+   bCBc
+P(-2,3,7)        volume 2.828122  isometric to K12n242: True
+T(20,3)          volume 0, not hyperbolic; Generators:
+   a,b
+Relators:
+   aaaaaaaaaaaaaaaaaaaabbb
