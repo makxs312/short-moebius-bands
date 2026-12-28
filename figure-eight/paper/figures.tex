@@ -1,0 +1,189 @@
+% All coordinates are local to the drawings. No external image files.
+\definecolor{ink}{HTML}{172F46}
+\definecolor{upper}{HTML}{006D67}
+\definecolor{lower}{HTML}{314F9B}
+\definecolor{middle}{HTML}{AC4214}
+\definecolor{rulegrey}{HTML}{BFCBCC}
+\definecolor{soft}{HTML}{E7F4F1}
+\tikzset{strand/.style={ink,line width=1.25pt,line cap=round,line join=round},
+ high/.style={strand,upper,preaction={draw=white,line width=4.3pt}},
+ tag/.style={font=\footnotesize,inner sep=1pt,text=ink},
+ labelink/.style={font=\scriptsize,inner sep=.5pt,text=middle}}
+\newcommand{\initialGrid}{%
+\begin{tikzpicture}[x=17.2pt,y=17.2pt]
+\draw[strand,rounded corners=4pt,line width=1.7pt] (3,4)--(3,0)--(4,0)--(4,7)--(2,7)--(2,3)--(6,3)--(6,6)--(0,6)--(0,2)--(5,2)--(5,5)--(1,5)--(1,1)--(7,1)--(7,4)--cycle;
+\fill[white] (4,4) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (3.76,4)--(4.24,4);
+\node[labelink,text=ink] at (4.35,3.65) {A};
+\fill[white] (3,3) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (2.76,3)--(3.24,3);
+\node[labelink,text=ink] at (3.35,2.65) {B};
+\fill[white] (6,4) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (6,3.76)--(6,4.24);
+\node[labelink,text=ink] at (6.35,3.65) {C};
+\fill[white] (3,2) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (3,1.76)--(3,2.24);
+\node[labelink,text=ink] at (3.35,1.65) {D};
+\fill[white] (5,4) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (4.76,4)--(5.24,4);
+\node[labelink,text=ink] at (5.35,3.65) {E};
+\fill[white] (3,1) circle(2.75pt);
+\draw[strand,middle,line width=1.7pt] (2.76,1)--(3.24,1);
+\node[labelink,text=middle] at (3.35,0.65) {F};
+\fill[white] (4,3) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (3.76,3)--(4.24,3);
+\node[labelink,text=ink] at (4.35,2.65) {G};
+\fill[white] (4,6) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (3.76,6)--(4.24,6);
+\node[labelink,text=ink] at (4.35,5.65) {H};
+\fill[white] (4,2) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (4,1.76)--(4,2.24);
+\node[labelink,text=ink] at (4.35,1.65) {I};
+\fill[white] (4,5) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (3.76,5)--(4.24,5);
+\node[labelink,text=ink] at (4.35,4.65) {J};
+\fill[white] (4,1) circle(2.75pt);
+\draw[strand,middle,line width=1.7pt] (3.76,1)--(4.24,1);
+\node[labelink,text=middle] at (4.35,0.65) {K};
+\fill[white] (2,6) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (2,5.76)--(2,6.24);
+\node[labelink,text=ink] at (2.35,5.65) {L};
+\fill[white] (5,3) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (4.76,3)--(5.24,3);
+\node[labelink,text=ink] at (5.35,2.65) {M};
+\fill[white] (2,5) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (1.76,5)--(2.24,5);
+\node[labelink,text=ink] at (2.35,4.65) {N};
+\fill[white] (1,2) circle(2.75pt);
+\draw[strand,ink,line width=1.7pt] (1,1.76)--(1,2.24);
+\node[labelink,text=ink] at (1.35,1.65) {O};
+\end{tikzpicture}}
+\newcommand{\stripdrawing}{%
+\begin{tikzpicture}[x=38pt,y=38pt]
+% Even i, with q exaggerated. Horizontal coordinate is t/sqrt(3).
+\fill[soft] (-.289,.5)--(1.38,.5)--(.802,-.5)--(.289,-.5)--cycle;
+\draw[strand] (-1.05,.5)--(2.14,.5) (-1.05,-.5)--(2.14,-.5);
+\draw[ink,dashed] (-1.05,0)--(2.14,0);
+\draw[strand,upper] (-.289,.5)--(.289,-.5) (.802,-.5)--(1.38,.5);
+\fill (0,0) circle(1.55pt) (1.091,0) circle(1.55pt);
+\node[tag,above] at (-.289,.53) {fold $i-1$};
+\node[tag,above] at (1.38,.53) {fold $i$};
+\node[tag] at (.545,.23) {$i$};
+\draw[<->,ink] (-1.27,-.5)--node[tag,left] {$1$}(-1.27,.5);
+\draw[<->,ink] (0,-.75)--node[tag,below] {$q_i/\sqrt3$}(1.091,-.75);
+\begin{scope}[xshift=188pt]
+\fill[soft] (.289,-.5)--(-.289,.5)--(1.38,.5)--(.802,-.5)--cycle;
+\draw[strand] (.289,-.5)--(.802,-.5) (-.289,.5)--(1.38,.5);
+\draw[strand,upper] (-.289,.5)--(.289,-.5) (.802,-.5)--(1.38,.5);
+\draw[strand,->] (0,0)--(.74,0);
+\draw[strand] (.67,0)--(1.091,0);
+\draw[strand,->] (1.091,0)--(.618,.82);
+\fill (0,0) circle(1.55pt) (1.091,0) circle(1.55pt);
+\node[tag,below left] at (0,0) {$C_{i-1}$};
+\node[tag,right] at (1.22,0) {$C_i$};
+\node[tag,above] at (.48,0) {$E_i$};
+\node[tag,above right] at (.62,.75) {$E_{i+1}$};
+\node[tag,below] at (1,-.65) {reflected direction};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\bridge}[5]{%
+\begin{scope}[yshift={-#1*32pt}]
+\draw[upper,line width=1pt] (#2,0) .. controls (#2,{.95*#4}) and (#3,{.95*#4}) .. (#3,0);
+\fill[upper] (#2,0) circle(1.45pt) (#3,0) circle(1.45pt);
+\node[labelink,fill=white] at ({(#2+#3)/2},{.7125*#4}) {#5};
+\end{scope}}
+\newcommand{\arcdrawing}{%
+\begin{tikzpicture}[x=26pt,y=11pt]
+\foreach \x in {0,...,11}{\node[tag] at (\x,3.1) {\x};}
+\node[tag,left] at (-.35,3.1) {rank};
+\foreach \i in {0,1,2}{%
+\begin{scope}[yshift={-\i*32pt}]
+\draw[rulegrey] (0,0)--(11,0);
+\foreach \x in {0,...,11}{\fill[rulegrey] (\x,0) circle(1.15pt);}
+\node[tag,left] at (-.35,0) {side \i};
+\end{scope}}
+\arcRows
+\end{tikzpicture}}
+\newcommand{\turn}[4]{%
+\draw[strand] (.05,#2)--(#1,#2)--(#1,4.94);
+\fill[upper] (#1,#2) circle(1.7pt);
+\draw[ink,->,line width=1pt] (.05,#2)--(.52,#2);
+\draw[ink,->,line width=1pt] (#1,4.45)--(#1,4.99);
+\node[tag,left] at (-.04,#2) {#3};
+\node[tag,above] at (#1,5.06) {#4};}
+\newcommand{\showX}[4]{%
+\fill[white] (#1,#2) circle(3pt);
+\ifnum#4=1
+ \draw[strand] ({#1-.24},#2)--({#1+.24},#2);
+\else
+ \draw[strand] (#1,{#2-.24})--(#1,{#2+.24});
+\fi
+\node[labelink] at ({#1+.32},{#2-.32}) {#3};}
+\newcommand{\corners}{%
+\begin{tikzpicture}[x=18pt,y=17pt]\cornerData\end{tikzpicture}}
+
+% The eight local disk replacements. Coordinates increase upwards.
+\newcommand{\framepair}{%
+\path[use as bounding box] (-30,-20) rectangle (104,20);
+\draw[->,ink] (31,0)--(43,0);}
+\newcommand{\bigonpair}[3]{%
+\begin{tikzpicture}[x=1pt,y=.94pt,baseline=-2.5pt]
+\framepair
+\begin{scope}[yscale=#3]
+\draw[strand,lower,->] (-23,-12) .. controls (-8,13.6) and (8,13.6) .. (23,-12);
+\draw[strand,lower,->] (51,-12)--(97,-12);
+\draw[high,->] (-23,0)--(23,0);
+\draw[strand,upper,->] (51,0)--(97,0);
+\node[labelink] at (-18,7) {#1};
+\node[labelink] at (18,7) {#2};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\curlpair}{%
+\begin{tikzpicture}[x=1pt,y=.94pt,baseline=-2.5pt]
+\framepair
+\draw[strand,upper,->] (-22,-10) .. controls (-12,-10) and (-8,-8) .. (0,0)
+ .. controls (20,21) and (-20,21) .. (0,0)
+ .. controls (8,-8) and (12,-10) .. (22,-10);
+\draw[high] (-3,-3)--(3,3);
+\node[labelink] at (10,1) {A};
+\draw[strand,upper,->] (52,-10)--(96,-10);
+\end{tikzpicture}}
+\newcommand{\lowpair}{%
+\draw[strand,lower,->] (-17,-16)--(17,16);
+\draw[high,middle,->] (17,-16)--(-17,16);}
+\newcommand{\slidepair}[3]{%
+\begin{tikzpicture}[x=1pt,y=.94pt,baseline=-2.5pt]
+\framepair
+\lowpair
+\draw[high,->] (-27,0) .. controls (-20,0) and (-20,-8) .. (-15,-8)
+ --(15,-8) .. controls (20,-8) and (20,0) .. (27,0);
+\node[labelink] at (-6.4,-14.5) {#1};
+\node[labelink] at (6.4,-14.5) {#2};
+\node[labelink] at (0,8.3) {#3};
+\begin{scope}[xshift=74pt]
+\lowpair
+\draw[high,->] (-27,0) .. controls (-20,0) and (-20,8) .. (-15,8)
+ --(15,8) .. controls (20,8) and (20,0) .. (27,0);
+\node[labelink] at (-6.4,14.5) {#2};
+\node[labelink] at (6.4,14.5) {#1};
+\node[labelink] at (0,-8.3) {#3};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\terminal}{%
+\begin{tikzpicture}[x=22pt,y=22pt]
+\draw[upper,line width=2.1pt,rounded corners=6pt] (2,4)--(4,4)--(4,1)--(1,1)
+ --(1,3)--(3,3)--(3,2)--(0,2)--(0,0)--(2,0)--cycle;
+\foreach \x/\y in {1/2,2/3,2/1}{
+\draw[white,line width=6pt] (\x,{\y-.27})--(\x,{\y+.27});
+\draw[upper,line width=2.1pt] (\x,{\y-.33})--(\x,{\y+.33});}
+\draw[white,line width=6pt] (1.73,2)--(2.27,2);
+\draw[upper,line width=2.1pt] (1.67,2)--(2.33,2);
+\foreach \x/\y/\d in {1/1.5/90,1.5/3/0,3/2.5/-90,1.5/2/180,1/0/0,2/1.5/90,2/2.5/90,3/1/180}{
+\begin{scope}[shift={(\x,\y)},rotate=\d]
+\fill[upper] (.16,0)--(-.12,.117)--(-.12,-.117)--cycle;
+\end{scope}}
+\foreach \x/\y/\t in {0.68/1.48/1,1.5/3.34/2,3.37/2.49/3,1.47/2.35/4,1/-.33/5,2.33/1.5/6,2.33/2.52/7,3/.67/8}
+ {\node[labelink] at (\x,\y) {\t};}
+\foreach \x/\y/\t in {.65/2.35/M,2.3/3.35/L,1.66/1.65/J,2.34/.67/N}
+ {\node[tag] at (\x,\y) {\t};}
+\end{tikzpicture}}

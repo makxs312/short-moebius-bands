@@ -1,0 +1,440 @@
+% Standalone article. Compile main.tex twice with pdfLaTeX, or run Tectonic.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,booktabs,graphicx,tikz}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=.87in,bottom=.91in]{geometry}
+\usepackage[colorlinks=true,linkcolor=upper,citecolor=upper,urlcolor=upper]{hyperref}
+\input{figures.tex}
+\input{data.tex}
+\newcommand{\paperTitle}{Folded ribbonlength of the figure-eight knot}
+\newcommand{\paperAuthor}{Maksym Yaromych}
+\hypersetup{pdftitle={\paperTitle},pdfauthor={\paperAuthor},
+ pdfkeywords={folded ribbonlength, figure-eight knot, three-page presentation}}
+\newcommand{\Rib}{\operatorname{Rib}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\done}{\unskip\nobreak\hfill\hbox{\rule{4.5pt}{4.5pt}}\par}
+\newcommand{\partitle}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\fcap}[2]{\par\smallskip{\small\noindent\textbf{Figure #1.} #2\par}}
+\newcommand{\source}[1]{\href{https://arxiv.org/abs/#1}{arXiv\hspace{.25em}#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\entry}[4]{\par\vspace{6pt}\hrule height .3pt\relax\vspace{3pt}%
+\noindent\makebox[32pt][l]{$#1$}\textnormal{Last word}\enspace\texttt{#4}\hfill
+\textnormal{Read}\enspace\texttt{#2}\qquad\textnormal{Tuple order}\enspace\texttt{#3}\par}
+\newcommand{\values}[2]{\noindent\makebox[21pt][l]{\normalfont\small $#1$}\texttt{#2}\par}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{plain}
+\raggedbottom
+\DeclareMathSizes{8}{8}{7}{5}
+\DeclareMathSizes{9}{9}{7}{5}
+\title{\paperTitle}
+\author{\paperAuthor}
+\date{}
+\begin{document}
+% Scale the same Latin Modern cuts at all heading sizes.
+\DeclareFontShape{T1}{lmr}{m}{it}{<->ec-lmri10}{}
+\DeclareFontShape{T1}{lmr}{m}{n}{<->ec-lmr10}{}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<->ec-lmbx10}{}
+\DeclareFontShape{T1}{lmr}{b}{n}{<->ec-lmbx10}{}
+\begin{center}
+{\LARGE\bfseries\color{ink}\paperTitle\par}
+\vspace{10pt}
+{\large\paperAuthor\par}
+\end{center}
+\begin{abstract}
+We construct a family of unit-width folded annuli whose cores represent
+the figure-eight knot. The twelve fold segments are pairwise disjoint.
+The lengths tend to $4\sqrt3$, giving a counterexample to Conjecture~12
+of Chen, Denne, K.~Patterson and T.~Patterson. We verify the knot type
+by eight Reidemeister moves on the actual polygonal core. The same
+construction gives upper bounds for six other knot types.
+\end{abstract}
+
+\section{The bound and the model}
+
+Chen, Denne, K.~Patterson and T.~Patterson exhibit a folded ribbon of
+ratio $8$ for the figure-eight knot $T_2=4_1$ and conjecture that this is
+the infimum \cite[Corollary 11 and Conjecture 12]{CDPP}. We write
+$\Rib(K)$ for their $\Rib([K])$. Thus
+\[
+ \Rib(K)=\inf\bigl\{\len(D)/w:\ D\text{ is a polygonal diagram of } K
+ \text{ admitting a folded ribbon of width }w>0\bigr\}.
+\]
+The infimum ranges over diagrams and compatible folding information.
+Either an annulus or a M\"obius band is allowed \cite[p.~2]{CDPP}.
+
+\begin{theorem}\label{main}
+For every $0<s\le1$ there is an allowed folded annulus of width one
+with core $4_1$ and length $4\sqrt3(1+s/100)$. Consequently
+\[
+ \Rib(4_1)\le 4\sqrt3 < 8.
+\]
+\end{theorem}
+
+Already $s=1$ gives $101\sqrt3/25<7$, since $3\cdot101^2<49\cdot25^2$.
+The existence statement in Corollary~11 is unaffected. Our bound does
+not establish whether the infimum is attained or determine its value.
+
+\partitle{Admissibility}
+We use the planar folded ribbon model of \cite[Definitions 2.2 and
+2.5--2.7]{DKTZ} and \cite[Definition 8]{DHLM}. Straight fold segments
+through successive vertices act as mirrors. The map is a piecewise linear
+path isometry, locally injective away from folds. The fold segments must
+be disjoint. On pairs of distinct material points with the same image,
+one needs a continuous comparison with values in $\{+1,-1\}$, antisymmetric
+and transitive, consistent with the folding choices and the crossings of
+the core. This is a zero-thickness model.
+
+\partitle{Relation to triangular stacks}
+The use of equilateral triangles in a rotated three-page presentation
+is due to Yoo \cite[Section 3, Lemma 4]{Yoo}. His length scale is
+$m\sqrt3$ for $3m$ arcs. We use that idea with an explicit layer order.
+If one simply superimposes the triangles, several folds coincide.
+We assign different displacements to their centres, so that outer folds
+clear every intervening panel. We then read the core directly from the
+resulting coordinates. This avoids any need to apply the alternating-link
+theorem with a bipartite dual graph in \cite{Yoo}.
+
+\begin{center}
+\begin{minipage}{.34\linewidth}\centering\initialGrid\end{minipage}%
+\begin{minipage}{.60\linewidth}
+\small\noindent\textbf{The core before simplification.}
+The figure shows a planar redrawing of the fifteen crossings of the
+twelve-panel example. The auxiliary right angles do not represent folds.
+The letters are those of Section~3. The first move cancels F and K.
+Five type~II moves, one type~I move and two type~III moves suffice to
+reach the four-crossing diagram. The only knot identification used in
+the proof of Theorem~1 is an explicit match of planar diagrams.
+\end{minipage}
+\end{center}
+\clearpage
+\section{Separating the folds}
+Index $n$ panels and their folds cyclically from zero, where $3\mid n$ and
+$n\ge6$. Fold $i$ joins panels $i$ and $i+1$. Its side is $i\bmod3$.
+A permutation $p$ lists the panels from bottom to top. Write $h_i$ for the
+rank of panel $i$, so $p_{h_i}=i$, and put
+\[
+ I_i=[\min(h_i,h_{i+1}),\max(h_i,h_{i+1})].
+\]
+Choose positive numbers $a_i$ and put $d_i=a_i+a_{i-1}$. On each side we require
+\begin{enumerate}
+\setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}
+\item the intervals to be disjoint or strictly nested in pairs,
+\item the $a_i$ to be distinct and the $d_i$ to be distinct,
+\item $d_i>d_k$ whenever $I_i$ strictly contains $I_k$ on that side.
+\end{enumerate}
+Let $E_i$ have length $1/\sqrt3$ and argument $2\pi i/3$.
+Write $F_i=E_i+E_{i+1}$ and $N_i=E_i-E_{i+1}$. For
+$0<2\delta\max_i a_i<1$, set
+\begin{equation}\label{centres}
+ r_i=\tfrac13+\delta a_i,\qquad C_i=r_iE_i-r_{i-1}E_{i+1},
+ \qquad S_i=C_i+[-1,1]F_i .
+\end{equation}
+\begin{lemma}\label{family}
+Under these conditions the $S_i$ are the folds of a unit-width ribbon
+with the prescribed order, core vertices $C_i$ and length
+$(n+3\delta\sum_i a_i)/\sqrt3$. The core is regular.
+\end{lemma}
+
+\noindent\emph{Proof.}
+Since $E_{i-1}+E_i+E_{i+1}=0$, subtraction gives
+\[
+ C_i-C_{i-1}=q_iE_i,\qquad q_i=r_i+r_{i-1}+r_{i-2}>1.
+\]
+The unit normal $N_i$ is perpendicular to $F_i$, and
+$N_i\cdot E_i=1/2$. Reflection in the line of $S_i$ sends $E_i$ to
+$E_{i+1}$. The interior angle is $60^\circ$ and $|S_i|=2/\sqrt3$.
+\begin{center}\stripdrawing\end{center}
+\fcap{1}{One even panel in the material strip and its planar image.
+The short edge is exaggerated. The dashed line is the material core.}
+
+\partitle{Material coordinates}
+Use $(t/\sqrt3,z)$, $|z|\le1/2$, and stations
+$b_0=0$, $b_{i+1}=b_i+q_i$. For $U_i$ the counterclockwise quarter-turn
+of $\sqrt3 E_i$, map panel $i$ by
+\begin{align*}
+ b_i-(-1)^iz \le t &\le b_{i+1}+(-1)^iz,\\
+ (t/\sqrt3,z)&\longmapsto C_{i-1}+(t-b_i)E_i+(-1)^izU_i .
+\end{align*}
+This is an isometry. The two longitudinal edges have lengths
+$(q_i\pm1)/\sqrt3$. Since $E_i+U_i=2F_i$ and $U_i-E_i=-2F_{i-1}$, both
+incident panels send fold $i$ to $C_i+2(-1)^izF_i$. After one period the
+coordinate $z$ acquires the factor $(-1)^n$. A perpendicular cut at
+$t=q_0/2$ lies inside panel zero and hence gives a rectangular strip
+closing to an annulus for even $n$ and a M\"obius band for odd $n$.
+Summing $q_i/\sqrt3$ gives the asserted length.
+
+\clearpage
+\partitle{Separation}
+The support $N_i\cdot C_i$ is $1/3+\delta d_i/2$. For $k\ne i$ and
+$g_{ik}=\min_{x\in S_k}N_i\cdot(C_i-x)$ one has
+\begin{equation}\label{gap}
+ \frac{2g_{ik}}{\delta} =
+ \begin{cases}
+ d_i-d_k & k\equiv i,\\
+ d_i+a_k & k\equiv i+1,\\
+ d_i+a_{k-1} & k\equiv i-1
+ \end{cases}
+ \qquad(\bmod\,3).
+\end{equation}
+Indeed $N_i$ has dot products $1/2,-1/2,0$ with $E_i,E_{i+1},E_{i-1}$.
+The first case separates parallel supports, and the other two are positive.
+Thus all fold segments are disjoint. If a rank is strictly inside $I_i$,
+either end fold of that panel on side $i\bmod 3$ must be nested in $I_i$
+by condition~1. Condition~3 then gives a positive gap. Both end folds and their convex hull lie in the open inner half-plane of $S_i$.
+
+\partitle{Continuity}
+Assign to a material point $x$ the closed interval $J(x)$ spanned by the
+ranks of all panels containing it. This is a singleton off the folds.
+If $x\ne y$ have the same image, $J(x)$ and $J(y)$ are disjoint. Indeed,
+each panel is injective, distinct folds do not meet, and intermediate panels
+miss the fold. Declare $x$ above $y$ when $\min J(x)>\max J(y)$.
+This order is transitive and gives an antisymmetric comparison.
+Because the closed panels form a finite family, all sufficiently nearby
+$x'$ have $J(x')\subseteq J(x)$. The comparison is therefore locally
+constant on coincident pairs of distinct points. It extends the stated
+panel order to every overlap, including fold endpoints.
+
+\partitle{Crossings}
+Fix a side $j$. In the positively oriented basis $(E_j,E_{j+1})$, translate
+the origin to $N_j/3$ and divide coordinates by $\delta$. For $i,k\equiv j\pmod3$,
+$C_i$ has coordinates $(a_i,-a_{i-1})$. Panel $i$ arrives from the left
+and panel $k+1$ leaves $C_k$ upwards. For $i\ne k$ they cross precisely if
+\begin{equation}\label{test}
+ a_i>a_k,\qquad a_{i-1}<a_{k-1}.
+\end{equation}
+The required travel from the two ends in $E$ units is
+$\delta(a_i-a_k)$ and $\delta(a_{k-1}-a_{i-1})$, each less than $1/2$.
+This accounts for every nonparallel pair in one order. Distinct coordinates
+on each side exclude coincident parallels and vertex contacts.
+The two end regions on a given panel are disjoint since $q_i>1$, so no
+triple point occurs. Crossing order is independent of $\delta$.\done
+
+\section{The twelve-panel example}
+Take $p=(\layerList)$, $\delta=s/\ScaleDen$, $0<s\le1$.
+Here are the ranks and offsets in index order.
+\begin{center}\small
+\begin{tabular}{@{}l*{12}{r}@{}}\toprule
+\rankRows\bottomrule\end{tabular}\par
+\vspace{6pt}\arcdrawing
+\end{center}
+\fcap{2}{An arc labelled $i$ joins the ranks of panels $i$ and $i+1$.
+The outer arc has larger $d$ in every nesting.}
+
+\clearpage
+The table and Figure~2 verify all three conditions of Lemma~\ref{family}.
+The smallest gap to an intermediate panel over the \middleCount\ incidences
+is $(d_8-d_2)\delta/2=\gapRatio\delta=s/\gapDen$ by~\eqref{gap}.
+Since $\sum a_i=\sumA$, the length is
+\[
+ (12+3\cdot\sumA\,s/\ScaleDen)/\sqrt3=4\sqrt3(1+s/100).
+\]
+It remains to identify the core.
+\begin{center}\corners\end{center}
+\fcap{3}{The three corners from~\eqref{test}, with coordinates spaced by
+rank. Match each outgoing panel number to the same incoming number at the
+next corner. Dots are fold centres. A break marks the lower strand.}
+
+\partitle{Recording a diagram}
+At each crossing the higher rank passes over. Name crossings A, B, \ldots\ by lexicographic order of the sorted pair of
+panel numbers. Read the oriented core in panel order, with capitals for
+overpasses and lowercase for underpasses. A crossing is positive here
+when $\det(\text{over},\text{under})>0$, equivalently when the horizontal
+strand in Figure~3 passes over. The word and its positive letters are
+\[
+ \texttt{\initialWord}\,,\qquad \texttt{\positive}.
+\]
+These data determine the whole diagram on the sphere. At a positive
+crossing the counterclockwise ports are over-out, under-out, over-in,
+under-in. At a negative crossing interchange the two under ports.
+
+\partitle{Verifying a local move}
+From an arrival port take the next counterclockwise port and follow that
+edge. This traces a face. Each set of two-letter blocks in Figure~4 forms
+one such circuit, reading an edge backwards if necessary. For example,
+in step~5 follow \texttt{MC} backwards, \texttt{me} forwards and
+\texttt{cE} backwards. The diagram is connected. Each indicated simple
+face bounds an empty disk on the sphere.
+
+A one-edge face is removed by type I. In each two-edge face one strand is
+over at both crossings and the other is under at both, allowing type II.
+In a three-edge face the blocks must be over-over, mixed and under-under.
+Slide the top strand past the lower crossing by type III. Delete the
+affected letters for types I and II. For type III reverse each of the
+three blocks in place, keeping every crossing sign. All words are cyclic.
+
+\partitle{Identification}
+Figure~4 gives \texttt{\lastWord}. Start at its fourth visit to obtain
+\texttt{\finalWord}, with M and N positive and J and L negative.
+Number incoming arcs from 1 in that order and read counterclockwise from
+each incoming underpass. For M, N, J, L the tuples are
+\[
+ \finalPD.
+\]
+They agree exactly with the planar diagram of $4_1$ in \cite{Atlas}.
+The matching preserves arc pairings, cyclic orders and overpasses,
+so extends over the faces of the sphere. This proves the identification
+without a knot-recognition oracle. Taking $s\downarrow0$ proves
+Theorem~\ref{main}. The degenerate case $s=0$ is excluded.\done
+
+\clearpage
+\begin{center}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrcll@{}}
+\toprule
+Step & Type & Local change & Face edges & Word after the move\\
+\midrule
+\moveRows
+\bottomrule
+\end{tabular}}
+\end{center}
+\fcap{4}{Eight Reidemeister moves on the core. Green passes above blue, with orange between
+them in the slides. The moves identify the core. The ribbon geometry stays fixed.}
+
+\begin{center}
+\begin{minipage}{.32\linewidth}\centering\terminal\end{minipage}%
+\begin{minipage}{.61\linewidth}
+\fcap{5}{Terminal diagram. Starting on arc 1, follow the arrows to
+read \texttt{\finalWord}. For example, the underpass at M runs from arc
+4 to 5 and the overpass runs from 1 to 2. This gives $(4,2,5,1)$.}
+\end{minipage}
+\end{center}
+
+\section{Further examples}
+For the appendix data take $\delta=ns/(300\sum a_i)$, $0<s\le1$.
+Then $2\delta\max a_i<1$ and the length is $n(1+s/100)/\sqrt3$.
+Lemma~\ref{family} and the listed moves give Table~1. Mirrors have the same bounds.
+\begin{center}\small
+\begin{tabular}{@{}lrrrcrrr@{}}
+\toprule
+Knot & $n$ & Bound & Gap at $s=1$ & Crossings & I & II & III\\
+\midrule
+\extraRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\noindent\textbf{Table 1.} Minimum clearance to an intermediate panel, initial crossings and move counts.}
+
+\clearpage
+\section{A finite enumeration of layer orders}
+To give the search context, consider only permutations whose three
+classes of intervals satisfy condition~1. Interpret these as a book
+diagram. Place the panels on the binding in rank order and connect
+$i$ to $i+1$ on page $i\bmod3$. Noninterleaving gives disjoint arcs
+on each page. These are combinatorial counts. The proof of
+Theorem~\ref{main} uses only its displayed example.
+
+\partitle{Counting convention}
+Identify permutations differing by adding a multiple of three to all
+labels modulo $n$. The action is free, as the bottom label shows.
+Adding an arbitrary constant permutes the pages cyclically, so one
+can anchor the bottom label at zero and then multiply the counts by
+three. Traversal reversal and height reversal are retained.
+We count knot types up to mirror image.
+
+\partitle{Procedure}
+Scan ranks from the bottom, trying each unused label. Maintain one stack
+of open intervals on each page. At the first endpoint of an interval
+push its label. At the second endpoint that label must be on top, so
+pop it or reject. An out-of-order closure is exactly an interleaving.
+This visits each allowed anchored order once.
+
+Compactify the binding to a circle. Draw two pages as chords inside,
+with the first page above the second, and draw the remaining page outside.
+Chords cross when their four endpoints alternate. For a chord from $u$ to $v$, read the endpoints of chords crossing it along the counterclockwise boundary arc from $u$ to $v$. This gives their crossing order because chords in the other page are disjoint. For the three choices of outside page select a diagram with
+fewest crossings. Search type I and II deletions and type III slides
+until reaching a reference diagram. Every order in these two sizes
+reached a reference.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$n$ & Anchored & Unknot & $3_1$ & $4_1$ & $5_2$ & Total\\
+\midrule
+\censusRows
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\noindent\textbf{Table 2.} The four knot columns count orders
+modulo shifts by three. They sum to three times the anchored column.}
+
+\partitle{Scope and reproducibility}
+The supplementary scripts \texttt{verify.py} and \texttt{count.py} use
+only the Python standard library. They are in the folder \texttt{figure-eight} of
+\url{https://github.com/makxs312/short-moebius-bands}. The first replays the geometric and
+diagram certificates. The second regenerates Table~2. The finite count
+gives no general lower bound for folded ribbonlength. We do not assert
+that all the counted orders admit the displacements in Lemma~\ref{family}.
+
+\partitle{Provenance and use of AI}
+Maksym Yaromych supplied the initial layer orders and proposed testing the figure-eight candidate. He attributes its discovery by enumeration to Claude Opus 5.6. The OpenAI assistant referred to as Astra developed
+the separated-fold coordinates, wrote checking software, verified the
+examples computationally and drafted the text and figures. All checks were internal to the project.
+In the last one Claude Opus 5.6 wrote its own exact checker from unlabelled input data
+before it read the paper. It obtained the same admissibility verdicts, knot types and counts.
+No human expert has reviewed the work.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{CDPP} Z.~Chen, E.~Denne, K.~Patterson and T.~Patterson.
+Ribbonlength upper bounds for small crossing knots and links.
+\source{2510.16190v1} (2025).
+\bibitem{DKTZ} E.~Denne, M.~Kamp, R.~Terry and X.~Zhu.
+Ribbonlength of folded ribbon unknots in the plane.
+\emph{Contemporary Mathematics} \textbf{689} (2017), 37--51.
+\source{1602.08084v2}.
+\bibitem{DHLM} E.~Denne, J.~C.~Haden, T.~Larsen and E.~Meehan.
+Ribbonlength of families of folded ribbon knots.
+\emph{Involve} \textbf{15} (2022), 591--628. \source{2010.04188}.
+\bibitem{Yoo} H.~Yoo. New upper bounds on the ribbonlength of alternating
+links with bipartite dual graphs. \source{2601.10278v1} (2026).
+\bibitem{Atlas} The Knot Atlas. \href{https://katlas.org/wiki/4_1}{Planar
+diagram presentations}, entries for the knots in Theorem~\ref{main} and
+Tables~1 and~2. Accessed 27 December 2026.
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\appendix
+\section{Certificates for the six other bounds}
+Each block lists the order $p$ from bottom to top, the offsets $a$ in
+panel order, and a sequence $R$ of moves. Use~\eqref{test} to generate
+the crossings. To name them, sort the two panel numbers at each crossing,
+then sort these pairs lexicographically. After Z use $\Psi,\Omega$,
+with lowercase $\psi,\omega$. The rank $h_i$ is the position of $i$
+in $p$ starting at zero.
+
+For a panel, read the crossings near its start from bottom to top in
+the corresponding corner, then the ones near its end from left to right.
+Concatenate in panel order, including all visits to panel zero first.
+On line $R$ a space separates moves. The slash separates the directed
+edges of one face. A move with one, two or three edges has the corresponding
+type. Use the face test and rules of Figure~4. When swapping a pair across
+the cyclic seam, exchange the first and last entries in place.
+
+Compare the last word with the Atlas diagram \cite{Atlas}. The number
+in the Read field is the starting visit, counted from one. The sign specifies
+forward or backward traversal. P reflects the plane and negates crossing
+signs. H reverses heights, swaps case and negates signs. The combination
+PH is a spatial rotation. Number the incoming arcs from one as in
+Figure~5. The last field gives the crossing names in the order of the Atlas
+tuples. This specifies the complete correspondence, including handedness.
+\par\smallskip
+\begingroup
+\setlength{\parskip}{0pt}
+\footnotesize
+\appendixRows
+\endgroup
+\par\medskip
+\noindent\textit{Example.} For $5_2$ the last word is
+\texttt{oCdIcOnDiN}. Reading forwards from visit seven gives
+\texttt{nDiNoCdIcO}. The five crossings in order N,I,O,C,D give
+\[
+ (1,4,2,5),\quad(3,8,4,9),\quad(5,10,6,1),\quad(9,6,10,7),\quad(7,2,8,3).
+\]
+\end{document}
