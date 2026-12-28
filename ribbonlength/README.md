@@ -2,6 +2,8 @@
 
 Programs and notes for the article [paper/paper.pdf](paper/paper.pdf) by Maksym Yaromych (Yaromych Discovery Lab, [ORCID 0009-0005-3299-6695](https://orcid.org/0009-0005-3299-6695)).
 
+Українською: [переклад статті](docs/paper_uk.pdf) і [пояснення для тих, хто не математик](docs/explanation_uk.pdf).
+
 How much paper is needed to tie a given knot? A strip of paper of width 1 and length *L* is closed to a band whose centre line is a knot *K*. The article proves
 
 > b(K) ≤ 4.4 L + 1,
@@ -37,6 +39,7 @@ cd lean && lake build
 | Path | Content |
 |---|---|
 | `paper/` | the article, the program that draws the figure, `build.sh` (needs `tectonic`, for the paper alternatively pdfLaTeX) |
+| `docs/` | in Ukrainian: translation of the paper (compared with the original by `check_translation.py`) and an explanation for everyone (pictures: `pictures_uk.py`) |
 | `lean/` | Lemma 5 for piecewise linear data in Lean 4 |
 | `code/tube_lemma.py` | the main lemma (Lemma 5) in integer arithmetic, with every estimate of the proof tested separately |
 | `code/constants.py`, `code/strip_geometry.py`, `code/convergence_check.py` | the constants of Section 3 and a test on random developable strips |
