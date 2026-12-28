@@ -2,6 +2,8 @@
 
 Article [paper/paper.pdf](paper/paper.pdf) by Maksym Yaromych ([ORCID 0009-0005-3299-6695](https://orcid.org/0009-0005-3299-6695)), with the data and exact checks.
 
+Українською: [переклад статті](docs/paper_uk.pdf) і [пояснення для тих, хто не математик](docs/explanation_uk.pdf).
+
 Fold a strip of paper of width 1 flat so that its centre line is a figure-eight knot. How short can the strip be? [Chen, Denne, K. Patterson and T. Patterson](https://arxiv.org/abs/2510.16190) found a folding of length 8 and conjectured that nothing shorter is possible (Conjecture 12). The article gives twelve-panel foldings of length
 
 > 4√3 (1 + s/100) for every 0 < s ≤ 1,
@@ -35,6 +37,7 @@ python3 -B count.py
 | Path | Content |
 |---|---|
 | `paper/` | the article; `main.tex` compiles with pdfLaTeX or Tectonic |
+| `docs/` | in Ukrainian: translation of the paper (compared with the original by `check_translation.py`) and an explanation for everyone (pictures: `pictures_uk.py`) |
 | `code/verify.py`, `code/diagrams.py`, `code/examples.json` | the checks and the foldings |
 | `code/count.py` | enumeration of the layer orders with 9 and 12 panels |
 | `code/atlas.json` | planar diagrams of the knots, copied from the Knot Atlas |
